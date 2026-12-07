@@ -31,6 +31,7 @@ class AiTaskArgs:
                  recurring_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -52,6 +53,7 @@ class AiTaskArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] recurring_days: If trigger is <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, this selects one or more day numbers inside a <span pulumi-lang-nodejs="`week`" pulumi-lang-dotnet="`Week`" pulumi-lang-go="`week`" pulumi-lang-python="`week`" pulumi-lang-yaml="`week`" pulumi-lang-java="`week`" pulumi-lang-hcl="`week`">`week`</span>, <span pulumi-lang-nodejs="`month`" pulumi-lang-dotnet="`Month`" pulumi-lang-go="`month`" pulumi-lang-python="`month`" pulumi-lang-yaml="`month`" pulumi-lang-java="`month`" pulumi-lang-hcl="`month`">`month`</span>, <span pulumi-lang-nodejs="`quarter`" pulumi-lang-dotnet="`Quarter`" pulumi-lang-go="`quarter`" pulumi-lang-python="`quarter`" pulumi-lang-yaml="`quarter`" pulumi-lang-java="`quarter`" pulumi-lang-hcl="`quarter`">`quarter`</span>, or <span pulumi-lang-nodejs="`year`" pulumi-lang-dotnet="`Year`" pulumi-lang-go="`year`" pulumi-lang-python="`year`" pulumi-lang-yaml="`year`" pulumi-lang-java="`year`" pulumi-lang-hcl="`year`">`year`</span> interval.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the 0-based weekdays used by the schedule.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone used by the AI Task schedule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day in HH:MM format for the AI Task schedule.
         :param pulumi.Input[_builtins.str] source: Source glob used with <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> for action-triggered AI Tasks.
@@ -82,6 +84,8 @@ class AiTaskArgs:
             pulumi.set(__self__, "schedule_days_of_weeks", schedule_days_of_weeks)
         if schedule_id is not None:
             pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes is not None:
+            pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone is not None:
             pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
         if schedule_times_of_days is not None:
@@ -240,6 +244,18 @@ class AiTaskArgs:
         pulumi.set(self, "schedule_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @schedule_interval_minutes.setter
+    def schedule_interval_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "schedule_interval_minutes", value)
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -331,6 +347,7 @@ class _AiTaskState:
                  recurring_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -357,6 +374,7 @@ class _AiTaskState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] recurring_days: If trigger is <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, this selects one or more day numbers inside a <span pulumi-lang-nodejs="`week`" pulumi-lang-dotnet="`Week`" pulumi-lang-go="`week`" pulumi-lang-python="`week`" pulumi-lang-yaml="`week`" pulumi-lang-java="`week`" pulumi-lang-hcl="`week`">`week`</span>, <span pulumi-lang-nodejs="`month`" pulumi-lang-dotnet="`Month`" pulumi-lang-go="`month`" pulumi-lang-python="`month`" pulumi-lang-yaml="`month`" pulumi-lang-java="`month`" pulumi-lang-hcl="`month`">`month`</span>, <span pulumi-lang-nodejs="`quarter`" pulumi-lang-dotnet="`Quarter`" pulumi-lang-go="`quarter`" pulumi-lang-python="`quarter`" pulumi-lang-yaml="`quarter`" pulumi-lang-java="`quarter`" pulumi-lang-hcl="`quarter`">`quarter`</span>, or <span pulumi-lang-nodejs="`year`" pulumi-lang-dotnet="`Year`" pulumi-lang-go="`year`" pulumi-lang-python="`year`" pulumi-lang-yaml="`year`" pulumi-lang-java="`year`" pulumi-lang-hcl="`year`">`year`</span> interval.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the 0-based weekdays used by the schedule.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone used by the AI Task schedule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day in HH:MM format for the AI Task schedule.
         :param pulumi.Input[_builtins.str] source: Source glob used with <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> for action-triggered AI Tasks.
@@ -397,6 +415,8 @@ class _AiTaskState:
             pulumi.set(__self__, "schedule_days_of_weeks", schedule_days_of_weeks)
         if schedule_id is not None:
             pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes is not None:
+            pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone is not None:
             pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
         if schedule_times_of_days is not None:
@@ -605,6 +625,18 @@ class _AiTaskState:
         pulumi.set(self, "schedule_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @schedule_interval_minutes.setter
+    def schedule_interval_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "schedule_interval_minutes", value)
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -707,6 +739,7 @@ class AiTask(pulumi.CustomResource):
                  recurring_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -744,6 +777,7 @@ class AiTask(pulumi.CustomResource):
                 3,
                 5,
             ],
+            schedule_interval_minutes=15,
             schedule_time_zone="Eastern Time (US & Canada)",
             schedule_times_of_days=["06:30"],
             source="*.pdf",
@@ -778,6 +812,7 @@ class AiTask(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] recurring_days: If trigger is <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, this selects one or more day numbers inside a <span pulumi-lang-nodejs="`week`" pulumi-lang-dotnet="`Week`" pulumi-lang-go="`week`" pulumi-lang-python="`week`" pulumi-lang-yaml="`week`" pulumi-lang-java="`week`" pulumi-lang-hcl="`week`">`week`</span>, <span pulumi-lang-nodejs="`month`" pulumi-lang-dotnet="`Month`" pulumi-lang-go="`month`" pulumi-lang-python="`month`" pulumi-lang-yaml="`month`" pulumi-lang-java="`month`" pulumi-lang-hcl="`month`">`month`</span>, <span pulumi-lang-nodejs="`quarter`" pulumi-lang-dotnet="`Quarter`" pulumi-lang-go="`quarter`" pulumi-lang-python="`quarter`" pulumi-lang-yaml="`quarter`" pulumi-lang-java="`quarter`" pulumi-lang-hcl="`quarter`">`quarter`</span>, or <span pulumi-lang-nodejs="`year`" pulumi-lang-dotnet="`Year`" pulumi-lang-go="`year`" pulumi-lang-python="`year`" pulumi-lang-yaml="`year`" pulumi-lang-java="`year`" pulumi-lang-hcl="`year`">`year`</span> interval.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the 0-based weekdays used by the schedule.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone used by the AI Task schedule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day in HH:MM format for the AI Task schedule.
         :param pulumi.Input[_builtins.str] source: Source glob used with <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> for action-triggered AI Tasks.
@@ -821,6 +856,7 @@ class AiTask(pulumi.CustomResource):
                 3,
                 5,
             ],
+            schedule_interval_minutes=15,
             schedule_time_zone="Eastern Time (US & Canada)",
             schedule_times_of_days=["06:30"],
             source="*.pdf",
@@ -868,6 +904,7 @@ class AiTask(pulumi.CustomResource):
                  recurring_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -897,6 +934,7 @@ class AiTask(pulumi.CustomResource):
             __props__.__dict__["recurring_days"] = recurring_days
             __props__.__dict__["schedule_days_of_weeks"] = schedule_days_of_weeks
             __props__.__dict__["schedule_id"] = schedule_id
+            __props__.__dict__["schedule_interval_minutes"] = schedule_interval_minutes
             __props__.__dict__["schedule_time_zone"] = schedule_time_zone
             __props__.__dict__["schedule_times_of_days"] = schedule_times_of_days
             __props__.__dict__["source"] = source
@@ -934,6 +972,7 @@ class AiTask(pulumi.CustomResource):
             recurring_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+            schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -964,6 +1003,7 @@ class AiTask(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] recurring_days: If trigger is <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, this selects one or more day numbers inside a <span pulumi-lang-nodejs="`week`" pulumi-lang-dotnet="`Week`" pulumi-lang-go="`week`" pulumi-lang-python="`week`" pulumi-lang-yaml="`week`" pulumi-lang-java="`week`" pulumi-lang-hcl="`week`">`week`</span>, <span pulumi-lang-nodejs="`month`" pulumi-lang-dotnet="`Month`" pulumi-lang-go="`month`" pulumi-lang-python="`month`" pulumi-lang-yaml="`month`" pulumi-lang-java="`month`" pulumi-lang-hcl="`month`">`month`</span>, <span pulumi-lang-nodejs="`quarter`" pulumi-lang-dotnet="`Quarter`" pulumi-lang-go="`quarter`" pulumi-lang-python="`quarter`" pulumi-lang-yaml="`quarter`" pulumi-lang-java="`quarter`" pulumi-lang-hcl="`quarter`">`quarter`</span>, or <span pulumi-lang-nodejs="`year`" pulumi-lang-dotnet="`Year`" pulumi-lang-go="`year`" pulumi-lang-python="`year`" pulumi-lang-yaml="`year`" pulumi-lang-java="`year`" pulumi-lang-hcl="`year`">`year`</span> interval.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the 0-based weekdays used by the schedule.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone used by the AI Task schedule.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day in HH:MM format for the AI Task schedule.
         :param pulumi.Input[_builtins.str] source: Source glob used with <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> for action-triggered AI Tasks.
@@ -992,6 +1032,7 @@ class AiTask(pulumi.CustomResource):
         __props__.__dict__["recurring_days"] = recurring_days
         __props__.__dict__["schedule_days_of_weeks"] = schedule_days_of_weeks
         __props__.__dict__["schedule_id"] = schedule_id
+        __props__.__dict__["schedule_interval_minutes"] = schedule_interval_minutes
         __props__.__dict__["schedule_time_zone"] = schedule_time_zone
         __props__.__dict__["schedule_times_of_days"] = schedule_times_of_days
         __props__.__dict__["source"] = source
@@ -1020,6 +1061,7 @@ class AiTask(pulumi.CustomResource):
             recurring_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+            schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1044,6 +1086,7 @@ class AiTask(pulumi.CustomResource):
         __props__["recurringDays"] = recurring_days
         __props__["scheduleDaysOfWeeks"] = schedule_days_of_weeks
         __props__["scheduleId"] = schedule_id
+        __props__["scheduleIntervalMinutes"] = schedule_interval_minutes
         __props__["scheduleTimeZone"] = schedule_time_zone
         __props__["scheduleTimesOfDays"] = schedule_times_of_days
         __props__["source"] = source
@@ -1180,6 +1223,14 @@ class AiTask(pulumi.CustomResource):
         If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
         """
         return pulumi.get(self, "schedule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> pulumi.Output[_builtins.int]:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
 
     @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")

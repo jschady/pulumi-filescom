@@ -240,12 +240,25 @@ namespace Jschady.Filescom
     ///             2,
     ///         },
     ///         ScheduleId = 1,
+    ///         SharedTriggerUserIds = new[]
+    ///         {
+    ///             1,
+    ///         },
+    ///         SharedTriggerGroupIds = new[]
+    ///         {
+    ///             1,
+    ///         },
+    ///         SharedTriggerPartnerIds = new[]
+    ///         {
+    ///             1,
+    ///         },
     ///         ScheduleDaysOfWeeks = new[]
     ///         {
     ///             0,
     ///             1,
     ///             3,
     ///         },
+    ///         ScheduleIntervalMinutes = 15,
     ///         ScheduleTimesOfDays = new[]
     ///         {
     ///             "7:30",
@@ -368,10 +381,22 @@ namespace Jschady.Filescom
         public Output<bool> AlwaysSerializeJobs { get; private set; } = null!;
 
         /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        [Output("applicationActions")]
+        public Output<object> ApplicationActions { get; private set; } = null!;
+
+        /// <summary>
         /// Automation type
         /// </summary>
         [Output("automation")]
         public Output<string> AutomationType { get; private set; } = null!;
+
+        /// <summary>
+        /// ID of this v1 Automation's converted v2 copy, when present.
+        /// </summary>
+        [Output("convertedAutomationId")]
+        public Output<int> ConvertedAutomationId { get; private set; } = null!;
 
         /// <summary>
         /// Automation v2 graph definition.
@@ -488,6 +513,12 @@ namespace Jschady.Filescom
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
+        /// </summary>
+        [Output("originalAutomationId")]
+        public Output<int> OriginalAutomationId { get; private set; } = null!;
+
+        /// <summary>
         /// If true, existing files will be overwritten with new files on Move/Copy automations.  Note: by default files will not be overwritten on Copy automations if they appear to be the same file size as the newly incoming file.  Use the &lt;span pulumi-lang-nodejs="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-dotnet="`AlwaysOverwriteSizeMatchingFiles`" pulumi-lang-go="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-python="`always_overwrite_size_matching_files`" pulumi-lang-yaml="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-java="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-hcl="`always_overwrite_size_matching_files`"&gt;`alwaysOverwriteSizeMatchingFiles`&lt;/span&gt; option in conjunction with &lt;span pulumi-lang-nodejs="`overwriteFiles`" pulumi-lang-dotnet="`OverwriteFiles`" pulumi-lang-go="`overwriteFiles`" pulumi-lang-python="`overwrite_files`" pulumi-lang-yaml="`overwriteFiles`" pulumi-lang-java="`overwriteFiles`" pulumi-lang-hcl="`overwrite_files`"&gt;`overwriteFiles`&lt;/span&gt; to override this behavior and overwrite files no matter what.
         /// </summary>
         [Output("overwriteFiles")]
@@ -548,6 +579,12 @@ namespace Jschady.Filescom
         public Output<int> ScheduleId { get; private set; } = null!;
 
         /// <summary>
+        /// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;. For v2 Automations, set this field in the Scheduled trigger's definition.
+        /// </summary>
+        [Output("scheduleIntervalMinutes")]
+        public Output<int> ScheduleIntervalMinutes { get; private set; } = null!;
+
+        /// <summary>
         /// Time zone for the schedule. If not set, times are interpreted as UTC.
         /// </summary>
         [Output("scheduleTimeZone")]
@@ -558,6 +595,24 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("scheduleTimesOfDays")]
         public Output<ImmutableArray<string>> ScheduleTimesOfDays { get; private set; } = null!;
+
+        /// <summary>
+        /// Groups whose members can start this Shared Workflow.
+        /// </summary>
+        [Output("sharedTriggerGroupIds")]
+        public Output<ImmutableArray<int>> SharedTriggerGroupIds { get; private set; } = null!;
+
+        /// <summary>
+        /// Partners whose users can start this Shared Workflow.
+        /// </summary>
+        [Output("sharedTriggerPartnerIds")]
+        public Output<ImmutableArray<int>> SharedTriggerPartnerIds { get; private set; } = null!;
+
+        /// <summary>
+        /// Users who can start this Shared Workflow.
+        /// </summary>
+        [Output("sharedTriggerUserIds")]
+        public Output<ImmutableArray<int>> SharedTriggerUserIds { get; private set; } = null!;
 
         /// <summary>
         /// Source path/glob.  See Automation docs for exact description, but this is used to filter for files in the &lt;span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`"&gt;`path`&lt;/span&gt; to find files to operate on. Supports globs, except on remote mounts.
@@ -608,7 +663,7 @@ namespace Jschady.Filescom
         public Output<int> Version { get; private set; } = null!;
 
         /// <summary>
-        /// If trigger is &lt;span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`"&gt;`webhook`&lt;/span&gt;, this is the URL of the webhook to trigger the Automation.
+        /// If trigger is &lt;span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`"&gt;`webhook`&lt;/span&gt;, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single &lt;span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`"&gt;`file`&lt;/span&gt; part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
         /// </summary>
         [Output("webhookUrl")]
         public Output<string> WebhookUrl { get; private set; } = null!;
@@ -853,6 +908,12 @@ namespace Jschady.Filescom
         public Input<int>? ScheduleId { get; set; }
 
         /// <summary>
+        /// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;. For v2 Automations, set this field in the Scheduled trigger's definition.
+        /// </summary>
+        [Input("scheduleIntervalMinutes")]
+        public Input<int>? ScheduleIntervalMinutes { get; set; }
+
+        /// <summary>
         /// Time zone for the schedule. If not set, times are interpreted as UTC.
         /// </summary>
         [Input("scheduleTimeZone")]
@@ -868,6 +929,42 @@ namespace Jschady.Filescom
         {
             get => _scheduleTimesOfDays ?? (_scheduleTimesOfDays = new InputList<string>());
             set => _scheduleTimesOfDays = value;
+        }
+
+        [Input("sharedTriggerGroupIds")]
+        private InputList<int>? _sharedTriggerGroupIds;
+
+        /// <summary>
+        /// Groups whose members can start this Shared Workflow.
+        /// </summary>
+        public InputList<int> SharedTriggerGroupIds
+        {
+            get => _sharedTriggerGroupIds ?? (_sharedTriggerGroupIds = new InputList<int>());
+            set => _sharedTriggerGroupIds = value;
+        }
+
+        [Input("sharedTriggerPartnerIds")]
+        private InputList<int>? _sharedTriggerPartnerIds;
+
+        /// <summary>
+        /// Partners whose users can start this Shared Workflow.
+        /// </summary>
+        public InputList<int> SharedTriggerPartnerIds
+        {
+            get => _sharedTriggerPartnerIds ?? (_sharedTriggerPartnerIds = new InputList<int>());
+            set => _sharedTriggerPartnerIds = value;
+        }
+
+        [Input("sharedTriggerUserIds")]
+        private InputList<int>? _sharedTriggerUserIds;
+
+        /// <summary>
+        /// Users who can start this Shared Workflow.
+        /// </summary>
+        public InputList<int> SharedTriggerUserIds
+        {
+            get => _sharedTriggerUserIds ?? (_sharedTriggerUserIds = new InputList<int>());
+            set => _sharedTriggerUserIds = value;
         }
 
         /// <summary>
@@ -951,10 +1048,22 @@ namespace Jschady.Filescom
         public Input<bool>? AlwaysSerializeJobs { get; set; }
 
         /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        [Input("applicationActions")]
+        public Input<object>? ApplicationActions { get; set; }
+
+        /// <summary>
         /// Automation type
         /// </summary>
         [Input("automation")]
         public Input<string>? AutomationType { get; set; }
+
+        /// <summary>
+        /// ID of this v1 Automation's converted v2 copy, when present.
+        /// </summary>
+        [Input("convertedAutomationId")]
+        public Input<int>? ConvertedAutomationId { get; set; }
 
         /// <summary>
         /// Automation v2 graph definition.
@@ -1083,6 +1192,12 @@ namespace Jschady.Filescom
         public Input<string>? Name { get; set; }
 
         /// <summary>
+        /// ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
+        /// </summary>
+        [Input("originalAutomationId")]
+        public Input<int>? OriginalAutomationId { get; set; }
+
+        /// <summary>
         /// If true, existing files will be overwritten with new files on Move/Copy automations.  Note: by default files will not be overwritten on Copy automations if they appear to be the same file size as the newly incoming file.  Use the &lt;span pulumi-lang-nodejs="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-dotnet="`AlwaysOverwriteSizeMatchingFiles`" pulumi-lang-go="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-python="`always_overwrite_size_matching_files`" pulumi-lang-yaml="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-java="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-hcl="`always_overwrite_size_matching_files`"&gt;`alwaysOverwriteSizeMatchingFiles`&lt;/span&gt; option in conjunction with &lt;span pulumi-lang-nodejs="`overwriteFiles`" pulumi-lang-dotnet="`OverwriteFiles`" pulumi-lang-go="`overwriteFiles`" pulumi-lang-python="`overwrite_files`" pulumi-lang-yaml="`overwriteFiles`" pulumi-lang-java="`overwriteFiles`" pulumi-lang-hcl="`overwrite_files`"&gt;`overwriteFiles`&lt;/span&gt; to override this behavior and overwrite files no matter what.
         /// </summary>
         [Input("overwriteFiles")]
@@ -1155,6 +1270,12 @@ namespace Jschady.Filescom
         public Input<int>? ScheduleId { get; set; }
 
         /// <summary>
+        /// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;. For v2 Automations, set this field in the Scheduled trigger's definition.
+        /// </summary>
+        [Input("scheduleIntervalMinutes")]
+        public Input<int>? ScheduleIntervalMinutes { get; set; }
+
+        /// <summary>
         /// Time zone for the schedule. If not set, times are interpreted as UTC.
         /// </summary>
         [Input("scheduleTimeZone")]
@@ -1170,6 +1291,42 @@ namespace Jschady.Filescom
         {
             get => _scheduleTimesOfDays ?? (_scheduleTimesOfDays = new InputList<string>());
             set => _scheduleTimesOfDays = value;
+        }
+
+        [Input("sharedTriggerGroupIds")]
+        private InputList<int>? _sharedTriggerGroupIds;
+
+        /// <summary>
+        /// Groups whose members can start this Shared Workflow.
+        /// </summary>
+        public InputList<int> SharedTriggerGroupIds
+        {
+            get => _sharedTriggerGroupIds ?? (_sharedTriggerGroupIds = new InputList<int>());
+            set => _sharedTriggerGroupIds = value;
+        }
+
+        [Input("sharedTriggerPartnerIds")]
+        private InputList<int>? _sharedTriggerPartnerIds;
+
+        /// <summary>
+        /// Partners whose users can start this Shared Workflow.
+        /// </summary>
+        public InputList<int> SharedTriggerPartnerIds
+        {
+            get => _sharedTriggerPartnerIds ?? (_sharedTriggerPartnerIds = new InputList<int>());
+            set => _sharedTriggerPartnerIds = value;
+        }
+
+        [Input("sharedTriggerUserIds")]
+        private InputList<int>? _sharedTriggerUserIds;
+
+        /// <summary>
+        /// Users who can start this Shared Workflow.
+        /// </summary>
+        public InputList<int> SharedTriggerUserIds
+        {
+            get => _sharedTriggerUserIds ?? (_sharedTriggerUserIds = new InputList<int>());
+            set => _sharedTriggerUserIds = value;
         }
 
         /// <summary>
@@ -1239,7 +1396,7 @@ namespace Jschady.Filescom
         public Input<int>? Version { get; set; }
 
         /// <summary>
-        /// If trigger is &lt;span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`"&gt;`webhook`&lt;/span&gt;, this is the URL of the webhook to trigger the Automation.
+        /// If trigger is &lt;span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`"&gt;`webhook`&lt;/span&gt;, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single &lt;span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`"&gt;`file`&lt;/span&gt; part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
         /// </summary>
         [Input("webhookUrl")]
         public Input<string>? WebhookUrl { get; set; }

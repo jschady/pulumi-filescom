@@ -14,25 +14,40 @@ namespace Jschady.Filescom.Outputs
     [OutputType]
     public sealed class GetAutomationDefinitionNodeResult
     {
+        public readonly Outputs.GetAutomationDefinitionNodeAddUserToGroupResult AddUserToGroup;
         public readonly Outputs.GetAutomationDefinitionNodeAgentComputeResult AgentCompute;
         public readonly Outputs.GetAutomationDefinitionNodeAggregateResult Aggregate;
+        public readonly Outputs.GetAutomationDefinitionNodeApplicationActionResult ApplicationAction;
         public readonly Outputs.GetAutomationDefinitionNodeAs2SendResult As2Send;
         public readonly Outputs.GetAutomationDefinitionNodeCopyFileResult CopyFile;
         public readonly Outputs.GetAutomationDefinitionNodeCreateFolderResult CreateFolder;
+        public readonly Outputs.GetAutomationDefinitionNodeCreateGroupResult CreateGroup;
+        public readonly Outputs.GetAutomationDefinitionNodeCreatePermissionResult CreatePermission;
+        public readonly Outputs.GetAutomationDefinitionNodeCreateShareLinkResult CreateShareLink;
+        public readonly Outputs.GetAutomationDefinitionNodeCreateUserResult CreateUser;
         public readonly Outputs.GetAutomationDefinitionNodeDeleteFileResult DeleteFile;
         public readonly Outputs.GetAutomationDefinitionNodeDocumentConvertResult DocumentConvert;
         public readonly Outputs.GetAutomationDefinitionNodeExtractResult Extract;
         public readonly Outputs.GetAutomationDefinitionNodeFilterResult Filter;
+        public readonly Outputs.GetAutomationDefinitionNodeForEachResult ForEach;
         public readonly Outputs.GetAutomationDefinitionNodeGpgDecryptResult GpgDecrypt;
         public readonly Outputs.GetAutomationDefinitionNodeGpgEncryptResult GpgEncrypt;
+        public readonly Outputs.GetAutomationDefinitionNodeHttpRequestResult HttpRequest;
         public readonly Outputs.GetAutomationDefinitionNodeIfResult If;
         public readonly Outputs.GetAutomationDefinitionNodeImageConvertResult ImageConvert;
         public readonly Outputs.GetAutomationDefinitionNodeImportFileResult ImportFile;
+        public readonly Outputs.GetAutomationDefinitionNodeImportIntoDatabaseResult ImportIntoDatabase;
         public readonly Outputs.GetAutomationDefinitionNodeJoinResult Join;
         public readonly Outputs.GetAutomationDefinitionNodeMoveFileResult MoveFile;
+        public readonly Outputs.GetAutomationDefinitionNodePublishAmazonSnsResult PublishAmazonSns;
+        public readonly Outputs.GetAutomationDefinitionNodePublishAmazonSqsResult PublishAmazonSqs;
+        public readonly Outputs.GetAutomationDefinitionNodePublishAzureServiceBusResult PublishAzureServiceBus;
+        public readonly Outputs.GetAutomationDefinitionNodePublishGooglePubsubResult PublishGooglePubsub;
         public readonly Outputs.GetAutomationDefinitionNodeRunAutomationResult RunAutomation;
         public readonly Outputs.GetAutomationDefinitionNodeRunSyncResult RunSync;
+        public readonly Outputs.GetAutomationDefinitionNodeSendChatMessageResult SendChatMessage;
         public readonly Outputs.GetAutomationDefinitionNodeSendEmailResult SendEmail;
+        public readonly Outputs.GetAutomationDefinitionNodeSendWebhookResult SendWebhook;
         public readonly Outputs.GetAutomationDefinitionNodeSetMetadataResult SetMetadata;
         public readonly Outputs.GetAutomationDefinitionNodeSwitchResult Switch;
         public readonly Outputs.GetAutomationDefinitionNodeTransformResult Transform;
@@ -41,6 +56,7 @@ namespace Jschady.Filescom.Outputs
         public readonly Outputs.GetAutomationDefinitionNodeTriggerFolderCreationResult TriggerFolderCreation;
         public readonly Outputs.GetAutomationDefinitionNodeTriggerManualResult TriggerManual;
         public readonly Outputs.GetAutomationDefinitionNodeTriggerScheduledResult TriggerScheduled;
+        public readonly Outputs.GetAutomationDefinitionNodeTriggerSharedResult TriggerShared;
         public readonly Outputs.GetAutomationDefinitionNodeTriggerWebhookResult TriggerWebhook;
         public readonly Outputs.GetAutomationDefinitionNodeUnzipResult Unzip;
         public readonly Outputs.GetAutomationDefinitionNodeWaitResult Wait;
@@ -48,15 +64,27 @@ namespace Jschady.Filescom.Outputs
 
         [OutputConstructor]
         private GetAutomationDefinitionNodeResult(
+            Outputs.GetAutomationDefinitionNodeAddUserToGroupResult addUserToGroup,
+
             Outputs.GetAutomationDefinitionNodeAgentComputeResult agentCompute,
 
             Outputs.GetAutomationDefinitionNodeAggregateResult aggregate,
+
+            Outputs.GetAutomationDefinitionNodeApplicationActionResult applicationAction,
 
             Outputs.GetAutomationDefinitionNodeAs2SendResult as2Send,
 
             Outputs.GetAutomationDefinitionNodeCopyFileResult copyFile,
 
             Outputs.GetAutomationDefinitionNodeCreateFolderResult createFolder,
+
+            Outputs.GetAutomationDefinitionNodeCreateGroupResult createGroup,
+
+            Outputs.GetAutomationDefinitionNodeCreatePermissionResult createPermission,
+
+            Outputs.GetAutomationDefinitionNodeCreateShareLinkResult createShareLink,
+
+            Outputs.GetAutomationDefinitionNodeCreateUserResult createUser,
 
             Outputs.GetAutomationDefinitionNodeDeleteFileResult deleteFile,
 
@@ -66,9 +94,13 @@ namespace Jschady.Filescom.Outputs
 
             Outputs.GetAutomationDefinitionNodeFilterResult filter,
 
+            Outputs.GetAutomationDefinitionNodeForEachResult forEach,
+
             Outputs.GetAutomationDefinitionNodeGpgDecryptResult gpgDecrypt,
 
             Outputs.GetAutomationDefinitionNodeGpgEncryptResult gpgEncrypt,
+
+            Outputs.GetAutomationDefinitionNodeHttpRequestResult httpRequest,
 
             Outputs.GetAutomationDefinitionNodeIfResult @if,
 
@@ -76,15 +108,29 @@ namespace Jschady.Filescom.Outputs
 
             Outputs.GetAutomationDefinitionNodeImportFileResult importFile,
 
+            Outputs.GetAutomationDefinitionNodeImportIntoDatabaseResult importIntoDatabase,
+
             Outputs.GetAutomationDefinitionNodeJoinResult join,
 
             Outputs.GetAutomationDefinitionNodeMoveFileResult moveFile,
+
+            Outputs.GetAutomationDefinitionNodePublishAmazonSnsResult publishAmazonSns,
+
+            Outputs.GetAutomationDefinitionNodePublishAmazonSqsResult publishAmazonSqs,
+
+            Outputs.GetAutomationDefinitionNodePublishAzureServiceBusResult publishAzureServiceBus,
+
+            Outputs.GetAutomationDefinitionNodePublishGooglePubsubResult publishGooglePubsub,
 
             Outputs.GetAutomationDefinitionNodeRunAutomationResult runAutomation,
 
             Outputs.GetAutomationDefinitionNodeRunSyncResult runSync,
 
+            Outputs.GetAutomationDefinitionNodeSendChatMessageResult sendChatMessage,
+
             Outputs.GetAutomationDefinitionNodeSendEmailResult sendEmail,
+
+            Outputs.GetAutomationDefinitionNodeSendWebhookResult sendWebhook,
 
             Outputs.GetAutomationDefinitionNodeSetMetadataResult setMetadata,
 
@@ -102,6 +148,8 @@ namespace Jschady.Filescom.Outputs
 
             Outputs.GetAutomationDefinitionNodeTriggerScheduledResult triggerScheduled,
 
+            Outputs.GetAutomationDefinitionNodeTriggerSharedResult triggerShared,
+
             Outputs.GetAutomationDefinitionNodeTriggerWebhookResult triggerWebhook,
 
             Outputs.GetAutomationDefinitionNodeUnzipResult unzip,
@@ -110,25 +158,40 @@ namespace Jschady.Filescom.Outputs
 
             Outputs.GetAutomationDefinitionNodeZipResult zip)
         {
+            AddUserToGroup = addUserToGroup;
             AgentCompute = agentCompute;
             Aggregate = aggregate;
+            ApplicationAction = applicationAction;
             As2Send = as2Send;
             CopyFile = copyFile;
             CreateFolder = createFolder;
+            CreateGroup = createGroup;
+            CreatePermission = createPermission;
+            CreateShareLink = createShareLink;
+            CreateUser = createUser;
             DeleteFile = deleteFile;
             DocumentConvert = documentConvert;
             Extract = extract;
             Filter = filter;
+            ForEach = forEach;
             GpgDecrypt = gpgDecrypt;
             GpgEncrypt = gpgEncrypt;
+            HttpRequest = httpRequest;
             If = @if;
             ImageConvert = imageConvert;
             ImportFile = importFile;
+            ImportIntoDatabase = importIntoDatabase;
             Join = join;
             MoveFile = moveFile;
+            PublishAmazonSns = publishAmazonSns;
+            PublishAmazonSqs = publishAmazonSqs;
+            PublishAzureServiceBus = publishAzureServiceBus;
+            PublishGooglePubsub = publishGooglePubsub;
             RunAutomation = runAutomation;
             RunSync = runSync;
+            SendChatMessage = sendChatMessage;
             SendEmail = sendEmail;
+            SendWebhook = sendWebhook;
             SetMetadata = setMetadata;
             Switch = @switch;
             Transform = transform;
@@ -137,6 +200,7 @@ namespace Jschady.Filescom.Outputs
             TriggerFolderCreation = triggerFolderCreation;
             TriggerManual = triggerManual;
             TriggerScheduled = triggerScheduled;
+            TriggerShared = triggerShared;
             TriggerWebhook = triggerWebhook;
             Unzip = unzip;
             Wait = wait;

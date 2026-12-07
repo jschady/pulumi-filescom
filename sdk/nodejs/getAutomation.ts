@@ -239,9 +239,17 @@ export interface GetAutomationResult {
      */
     readonly alwaysSerializeJobs: boolean;
     /**
+     * Normalized application action metadata keyed by pinned action fingerprint.
+     */
+    readonly applicationActions: any;
+    /**
      * Automation type
      */
     readonly automation: string;
+    /**
+     * ID of this v1 Automation's converted v2 copy, when present.
+     */
+    readonly convertedAutomationId: number;
     /**
      * Automation v2 graph definition.
      */
@@ -323,6 +331,10 @@ export interface GetAutomationResult {
      */
     readonly name: string;
     /**
+     * ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
+     */
+    readonly originalAutomationId: number;
+    /**
      * If true, existing files will be overwritten with new files on Move/Copy automations.  Note: by default files will not be overwritten on Copy automations if they appear to be the same file size as the newly incoming file.  Use the <span pulumi-lang-nodejs="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-dotnet="`AlwaysOverwriteSizeMatchingFiles`" pulumi-lang-go="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-python="`always_overwrite_size_matching_files`" pulumi-lang-yaml="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-java="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-hcl="`always_overwrite_size_matching_files`">`alwaysOverwriteSizeMatchingFiles`</span> option in conjunction with <span pulumi-lang-nodejs="`overwriteFiles`" pulumi-lang-dotnet="`OverwriteFiles`" pulumi-lang-go="`overwriteFiles`" pulumi-lang-python="`overwrite_files`" pulumi-lang-yaml="`overwriteFiles`" pulumi-lang-java="`overwriteFiles`" pulumi-lang-hcl="`overwrite_files`">`overwriteFiles`</span> to override this behavior and overwrite files no matter what.
      */
     readonly overwriteFiles: boolean;
@@ -363,6 +375,10 @@ export interface GetAutomationResult {
      */
     readonly scheduleId: number;
     /**
+     * Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
+     */
+    readonly scheduleIntervalMinutes: number;
+    /**
      * Time zone for the schedule. If not set, times are interpreted as UTC.
      */
     readonly scheduleTimeZone: string;
@@ -370,6 +386,18 @@ export interface GetAutomationResult {
      * Times of day to run in HH:MM format (24-hour). For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
      */
     readonly scheduleTimesOfDays: string[];
+    /**
+     * Groups whose members can start this Shared Workflow.
+     */
+    readonly sharedTriggerGroupIds: number[];
+    /**
+     * Partners whose users can start this Shared Workflow.
+     */
+    readonly sharedTriggerPartnerIds: number[];
+    /**
+     * Users who can start this Shared Workflow.
+     */
+    readonly sharedTriggerUserIds: number[];
     /**
      * Source path/glob.  See Automation docs for exact description, but this is used to filter for files in the <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> to find files to operate on. Supports globs, except on remote mounts.
      */
@@ -403,7 +431,7 @@ export interface GetAutomationResult {
      */
     readonly version: number;
     /**
-     * If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL of the webhook to trigger the Automation.
+     * If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single <span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`">`file`</span> part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
      */
     readonly webhookUrl: string;
     /**

@@ -438,6 +438,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string Notes;
         /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        public readonly int PreferredWorkspaceId;
+        /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.
         /// </summary>
         public readonly bool RestapiPermission;
@@ -488,6 +492,8 @@ namespace Jschady.Filescom
 
             string notes,
 
+            int preferredWorkspaceId,
+
             bool restapiPermission,
 
             bool s3CompatibleEndpointPermission,
@@ -512,6 +518,7 @@ namespace Jschady.Filescom
             IntegrationCentricProfileId = integrationCentricProfileId;
             Name = name;
             Notes = notes;
+            PreferredWorkspaceId = preferredWorkspaceId;
             RestapiPermission = restapiPermission;
             S3CompatibleEndpointPermission = s3CompatibleEndpointPermission;
             SftpPermission = sftpPermission;

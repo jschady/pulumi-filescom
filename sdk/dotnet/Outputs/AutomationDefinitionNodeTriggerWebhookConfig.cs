@@ -14,6 +14,9 @@ namespace Jschady.Filescom.Outputs
     [OutputType]
     public sealed class AutomationDefinitionNodeTriggerWebhookConfig
     {
+        public readonly ImmutableArray<string> AllowedIps;
+        public readonly string? BearerTokenSha256;
+        public readonly string? Destination;
         public readonly string? ExcludePattern;
         public readonly int? Limit;
         public readonly string? Path;
@@ -22,9 +25,16 @@ namespace Jschady.Filescom.Outputs
         /// A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
         /// </summary>
         public readonly string? Source;
+        public readonly bool? UploadFile;
 
         [OutputConstructor]
         private AutomationDefinitionNodeTriggerWebhookConfig(
+            ImmutableArray<string> allowedIps,
+
+            string? bearerTokenSha256,
+
+            string? destination,
+
             string? excludePattern,
 
             int? limit,
@@ -33,13 +43,19 @@ namespace Jschady.Filescom.Outputs
 
             string? pathTimeZone,
 
-            string? source)
+            string? source,
+
+            bool? uploadFile)
         {
+            AllowedIps = allowedIps;
+            BearerTokenSha256 = bearerTokenSha256;
+            Destination = destination;
             ExcludePattern = excludePattern;
             Limit = limit;
             Path = path;
             PathTimeZone = pathTimeZone;
             Source = source;
+            UploadFile = uploadFile;
         }
     }
 }

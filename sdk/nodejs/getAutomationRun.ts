@@ -46,6 +46,10 @@ export interface GetAutomationRunArgs {
  */
 export interface GetAutomationRunResult {
     /**
+     * Normalized application action metadata keyed by pinned action fingerprint.
+     */
+    readonly applicationActions: any;
+    /**
      * ID of the associated Automation.
      */
     readonly automationId: number;
@@ -81,6 +85,14 @@ export interface GetAutomationRunResult {
      * ID.
      */
     readonly id: number;
+    /**
+     * Interface from which the Shared Workflow was started.
+     */
+    readonly initiatingInterface: string;
+    /**
+     * User who initiated a Shared Workflow run.
+     */
+    readonly initiatingUserId: number;
     /**
      * Link to the run journal artifact.
      */

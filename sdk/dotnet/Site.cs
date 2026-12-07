@@ -37,6 +37,8 @@ namespace Jschady.Filescom
     ///         ReplyToEmail = "jane.doe@files.com",
     ///         AllowBundleNames = false,
     ///         BundleExpiration = 1,
+    ///         BundleMaxUses = 1,
+    ///         DangerouslyUseCustomDomainForTransferUrls = false,
     ///         WelcomeEmailEnabled = false,
     ///         AskAboutOverwrites = false,
     ///         ShowRequestAccessLink = false,
@@ -94,6 +96,7 @@ namespace Jschady.Filescom
     ///         SessionExpiryMinutes = 1,
     ///         LegacyPairingEnabled = false,
     ///         SslRequired = false,
+    ///         FtpTlsSessionReuseRequired = false,
     ///         SftpInsecureCiphers = false,
     ///         SftpInsecureDiffieHellman = false,
     ///         DisableFilesCertificateGeneration = false,
@@ -108,6 +111,7 @@ namespace Jschady.Filescom
     ///         AllowUserLevel2faOverride = false,
     ///         AllowUserLevelAllowedIpOverride = false,
     ///         AllowUserLevelSslOverride = false,
+    ///         AllowUserLevelFtpTlsSessionReuseOverride = false,
     ///         EnforceParentSiteUserIpRestrictions = false,
     ///         DisallowedCountries = "US,DE",
     ///         DaysToRetainBackups = 1,
@@ -287,6 +291,12 @@ namespace Jschady.Filescom
         public Output<bool> AllowUserLevelAllowedIpOverride { get; private set; } = null!;
 
         /// <summary>
+        /// Allow per-user overrides of the FTP TLS session reuse requirement?
+        /// </summary>
+        [Output("allowUserLevelFtpTlsSessionReuseOverride")]
+        public Output<bool> AllowUserLevelFtpTlsSessionReuseOverride { get; private set; } = null!;
+
+        /// <summary>
         /// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         /// </summary>
         [Output("allowUserLevelSslOverride")]
@@ -375,6 +385,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("bundleExpiration")]
         public Output<int> BundleExpiration { get; private set; } = null!;
+
+        /// <summary>
+        /// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+        /// </summary>
+        [Output("bundleMaxUses")]
+        public Output<int> BundleMaxUses { get; private set; } = null!;
 
         /// <summary>
         /// Custom error message to show when bundle is not found.
@@ -545,6 +561,12 @@ namespace Jschady.Filescom
         public Output<bool> CustomNamespace { get; private set; } = null!;
 
         /// <summary>
+        /// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+        /// </summary>
+        [Output("dangerouslyUseCustomDomainForTransferUrls")]
+        public Output<bool> DangerouslyUseCustomDomainForTransferUrls { get; private set; } = null!;
+
+        /// <summary>
         /// Is WebDAV enabled?
         /// </summary>
         [Output("davEnabled")]
@@ -687,6 +709,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("ftpEnabled")]
         public Output<bool> FtpEnabled { get; private set; } = null!;
+
+        /// <summary>
+        /// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+        /// </summary>
+        [Output("ftpTlsSessionReuseRequired")]
+        public Output<bool> FtpTlsSessionReuseRequired { get; private set; } = null!;
 
         /// <summary>
         /// Allow group admins to create users in their groups
@@ -1325,7 +1353,7 @@ namespace Jschady.Filescom
         public Output<string> WelcomeCustomText { get; private set; } = null!;
 
         /// <summary>
-        /// Include this email in welcome emails if enabled
+        /// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         /// </summary>
         [Output("welcomeEmailCc")]
         public Output<string> WelcomeEmailCc { get; private set; } = null!;
@@ -1468,6 +1496,12 @@ namespace Jschady.Filescom
         public Input<bool>? AllowUserLevelAllowedIpOverride { get; set; }
 
         /// <summary>
+        /// Allow per-user overrides of the FTP TLS session reuse requirement?
+        /// </summary>
+        [Input("allowUserLevelFtpTlsSessionReuseOverride")]
+        public Input<bool>? AllowUserLevelFtpTlsSessionReuseOverride { get; set; }
+
+        /// <summary>
         /// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         /// </summary>
         [Input("allowUserLevelSslOverride")]
@@ -1556,6 +1590,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("bundleExpiration")]
         public Input<int>? BundleExpiration { get; set; }
+
+        /// <summary>
+        /// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+        /// </summary>
+        [Input("bundleMaxUses")]
+        public Input<int>? BundleMaxUses { get; set; }
 
         /// <summary>
         /// Custom error message to show when bundle is not found.
@@ -1708,6 +1748,12 @@ namespace Jschady.Filescom
         public Input<bool>? CustomNamespace { get; set; }
 
         /// <summary>
+        /// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+        /// </summary>
+        [Input("dangerouslyUseCustomDomainForTransferUrls")]
+        public Input<bool>? DangerouslyUseCustomDomainForTransferUrls { get; set; }
+
+        /// <summary>
         /// Is WebDAV enabled?
         /// </summary>
         [Input("davEnabled")]
@@ -1844,6 +1890,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("ftpEnabled")]
         public Input<bool>? FtpEnabled { get; set; }
+
+        /// <summary>
+        /// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+        /// </summary>
+        [Input("ftpTlsSessionReuseRequired")]
+        public Input<bool>? FtpTlsSessionReuseRequired { get; set; }
 
         /// <summary>
         /// Allow group admins to create users in their groups
@@ -2356,7 +2408,7 @@ namespace Jschady.Filescom
         public Input<string>? WelcomeCustomText { get; set; }
 
         /// <summary>
-        /// Include this email in welcome emails if enabled
+        /// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         /// </summary>
         [Input("welcomeEmailCc")]
         public Input<string>? WelcomeEmailCc { get; set; }
@@ -2466,6 +2518,12 @@ namespace Jschady.Filescom
         public Input<bool>? AllowUserLevelAllowedIpOverride { get; set; }
 
         /// <summary>
+        /// Allow per-user overrides of the FTP TLS session reuse requirement?
+        /// </summary>
+        [Input("allowUserLevelFtpTlsSessionReuseOverride")]
+        public Input<bool>? AllowUserLevelFtpTlsSessionReuseOverride { get; set; }
+
+        /// <summary>
         /// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         /// </summary>
         [Input("allowUserLevelSslOverride")]
@@ -2554,6 +2612,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("bundleExpiration")]
         public Input<int>? BundleExpiration { get; set; }
+
+        /// <summary>
+        /// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+        /// </summary>
+        [Input("bundleMaxUses")]
+        public Input<int>? BundleMaxUses { get; set; }
 
         /// <summary>
         /// Custom error message to show when bundle is not found.
@@ -2730,6 +2794,12 @@ namespace Jschady.Filescom
         public Input<bool>? CustomNamespace { get; set; }
 
         /// <summary>
+        /// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+        /// </summary>
+        [Input("dangerouslyUseCustomDomainForTransferUrls")]
+        public Input<bool>? DangerouslyUseCustomDomainForTransferUrls { get; set; }
+
+        /// <summary>
         /// Is WebDAV enabled?
         /// </summary>
         [Input("davEnabled")]
@@ -2872,6 +2942,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("ftpEnabled")]
         public Input<bool>? FtpEnabled { get; set; }
+
+        /// <summary>
+        /// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+        /// </summary>
+        [Input("ftpTlsSessionReuseRequired")]
+        public Input<bool>? FtpTlsSessionReuseRequired { get; set; }
 
         /// <summary>
         /// Allow group admins to create users in their groups
@@ -3510,7 +3586,7 @@ namespace Jschady.Filescom
         public Input<string>? WelcomeCustomText { get; set; }
 
         /// <summary>
-        /// Include this email in welcome emails if enabled
+        /// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         /// </summary>
         [Input("welcomeEmailCc")]
         public Input<string>? WelcomeEmailCc { get; set; }

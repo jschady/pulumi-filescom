@@ -119,6 +119,12 @@ namespace Jschady.Filescom
         public Output<string> Notes { get; private set; } = null!;
 
         /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        [Output("preferredWorkspaceId")]
+        public Output<int> PreferredWorkspaceId { get; private set; } = null!;
+
+        /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.
         /// </summary>
         [Output("restapiPermission")]
@@ -262,6 +268,12 @@ namespace Jschady.Filescom
         public Input<string>? Notes { get; set; }
 
         /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        [Input("preferredWorkspaceId")]
+        public Input<int>? PreferredWorkspaceId { get; set; }
+
+        /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.
         /// </summary>
         [Input("restapiPermission")]
@@ -352,6 +364,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("notes")]
         public Input<string>? Notes { get; set; }
+
+        /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        [Input("preferredWorkspaceId")]
+        public Input<int>? PreferredWorkspaceId { get; set; }
 
         /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.

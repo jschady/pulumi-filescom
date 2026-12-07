@@ -74,6 +74,10 @@ export interface GetPartnerChannelResult {
      */
     readonly fromPartnerRoutePath: string;
     /**
+     * Form Field Sets attached to From Partner upload destinations.
+     */
+    readonly fromPartnerUploadForms: any;
+    /**
      * The unique ID of the Partner Channel.
      */
     readonly id: number;

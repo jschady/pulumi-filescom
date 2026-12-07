@@ -33,6 +33,14 @@ namespace Jschady.Filescom
     ///         {
     ///             "claims/received",
     ///         },
+    ///         FromPartnerUploadForms = new[]
+    ///         {
+    ///             
+    ///             {
+    ///                 { "path", "reports/monthly" },
+    ///                 { "formFieldSetId", 1 },
+    ///             },
+    ///         },
     ///         FromPartnerRoutePath = "processing/from-partner",
     ///         ToPartnerFolderName = "outgoing",
     ///         ToPartnerManagedFolderPaths = new[]
@@ -109,6 +117,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("fromPartnerRoutePath")]
         public Output<string> FromPartnerRoutePath { get; private set; } = null!;
+
+        /// <summary>
+        /// Form Field Sets attached to From Partner upload destinations.
+        /// </summary>
+        [Output("fromPartnerUploadForms")]
+        public Output<object> FromPartnerUploadForms { get; private set; } = null!;
 
         /// <summary>
         /// ID of the Partner Channel Template that manages this Channel, if any.
@@ -242,6 +256,12 @@ namespace Jschady.Filescom
         public Input<string>? FromPartnerRoutePath { get; set; }
 
         /// <summary>
+        /// Form Field Sets attached to From Partner upload destinations.
+        /// </summary>
+        [Input("fromPartnerUploadForms")]
+        public Input<object>? FromPartnerUploadForms { get; set; }
+
+        /// <summary>
         /// ID of the Partner this Channel belongs to.
         /// </summary>
         [Input("partnerId", required: true)]
@@ -350,6 +370,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("fromPartnerRoutePath")]
         public Input<string>? FromPartnerRoutePath { get; set; }
+
+        /// <summary>
+        /// Form Field Sets attached to From Partner upload destinations.
+        /// </summary>
+        [Input("fromPartnerUploadForms")]
+        public Input<object>? FromPartnerUploadForms { get; set; }
 
         /// <summary>
         /// ID of the Partner Channel Template that manages this Channel, if any.

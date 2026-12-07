@@ -40,25 +40,40 @@ export interface AutomationDefinitionEdge {
 }
 
 export interface AutomationDefinitionNode {
+    addUserToGroup?: outputs.AutomationDefinitionNodeAddUserToGroup;
     agentCompute?: outputs.AutomationDefinitionNodeAgentCompute;
     aggregate?: outputs.AutomationDefinitionNodeAggregate;
+    applicationAction?: outputs.AutomationDefinitionNodeApplicationAction;
     as2Send?: outputs.AutomationDefinitionNodeAs2Send;
     copyFile?: outputs.AutomationDefinitionNodeCopyFile;
     createFolder?: outputs.AutomationDefinitionNodeCreateFolder;
+    createGroup?: outputs.AutomationDefinitionNodeCreateGroup;
+    createPermission?: outputs.AutomationDefinitionNodeCreatePermission;
+    createShareLink?: outputs.AutomationDefinitionNodeCreateShareLink;
+    createUser?: outputs.AutomationDefinitionNodeCreateUser;
     deleteFile?: outputs.AutomationDefinitionNodeDeleteFile;
     documentConvert?: outputs.AutomationDefinitionNodeDocumentConvert;
     extract?: outputs.AutomationDefinitionNodeExtract;
     filter?: outputs.AutomationDefinitionNodeFilter;
+    forEach?: outputs.AutomationDefinitionNodeForEach;
     gpgDecrypt?: outputs.AutomationDefinitionNodeGpgDecrypt;
     gpgEncrypt?: outputs.AutomationDefinitionNodeGpgEncrypt;
+    httpRequest?: outputs.AutomationDefinitionNodeHttpRequest;
     if?: outputs.AutomationDefinitionNodeIf;
     imageConvert?: outputs.AutomationDefinitionNodeImageConvert;
     importFile?: outputs.AutomationDefinitionNodeImportFile;
+    importIntoDatabase?: outputs.AutomationDefinitionNodeImportIntoDatabase;
     join?: outputs.AutomationDefinitionNodeJoin;
     moveFile?: outputs.AutomationDefinitionNodeMoveFile;
+    publishAmazonSns?: outputs.AutomationDefinitionNodePublishAmazonSns;
+    publishAmazonSqs?: outputs.AutomationDefinitionNodePublishAmazonSqs;
+    publishAzureServiceBus?: outputs.AutomationDefinitionNodePublishAzureServiceBus;
+    publishGooglePubsub?: outputs.AutomationDefinitionNodePublishGooglePubsub;
     runAutomation?: outputs.AutomationDefinitionNodeRunAutomation;
     runSync?: outputs.AutomationDefinitionNodeRunSync;
+    sendChatMessage?: outputs.AutomationDefinitionNodeSendChatMessage;
     sendEmail?: outputs.AutomationDefinitionNodeSendEmail;
+    sendWebhook?: outputs.AutomationDefinitionNodeSendWebhook;
     setMetadata?: outputs.AutomationDefinitionNodeSetMetadata;
     switch?: outputs.AutomationDefinitionNodeSwitch;
     transform?: outputs.AutomationDefinitionNodeTransform;
@@ -67,10 +82,51 @@ export interface AutomationDefinitionNode {
     triggerFolderCreation?: outputs.AutomationDefinitionNodeTriggerFolderCreation;
     triggerManual?: outputs.AutomationDefinitionNodeTriggerManual;
     triggerScheduled?: outputs.AutomationDefinitionNodeTriggerScheduled;
+    triggerShared?: outputs.AutomationDefinitionNodeTriggerShared;
     triggerWebhook?: outputs.AutomationDefinitionNodeTriggerWebhook;
     unzip?: outputs.AutomationDefinitionNodeUnzip;
     wait?: outputs.AutomationDefinitionNodeWait;
     zip?: outputs.AutomationDefinitionNodeZip;
+}
+
+export interface AutomationDefinitionNodeAddUserToGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config?: outputs.AutomationDefinitionNodeAddUserToGroupConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeAddUserToGroupConfig {
+    groupId?: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeAddUserToGroupConfigOnError[];
+    userId?: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression?: string;
+}
+
+export interface AutomationDefinitionNodeAddUserToGroupConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
 }
 
 export interface AutomationDefinitionNodeAgentCompute {
@@ -129,6 +185,55 @@ export interface AutomationDefinitionNodeAggregateConfig {
 }
 
 export interface AutomationDefinitionNodeAggregateConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodeApplicationAction {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeApplicationActionConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeApplicationActionConfig {
+    actionKey: string;
+    applicationKey: string;
+    connectionId: number;
+    fingerprint: string;
+    /**
+     * Mappings keyed by field key from the application actions list.
+     */
+    mappings: {[key: string]: outputs.AutomationDefinitionNodeApplicationActionConfigMappings};
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeApplicationActionConfigOnError[];
+}
+
+export interface AutomationDefinitionNodeApplicationActionConfigMappings {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    expression?: string;
+    /**
+     * Any JSON value, written with jsonencode().
+     */
+    literal?: string;
+}
+
+export interface AutomationDefinitionNodeApplicationActionConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -237,6 +342,207 @@ export interface AutomationDefinitionNodeCreateFolderConfig {
 }
 
 export interface AutomationDefinitionNodeCreateFolderConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodeCreateGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeCreateGroupConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeCreateGroupConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeCreateGroupConfigOnError[];
+}
+
+export interface AutomationDefinitionNodeCreateGroupConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodeCreatePermission {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeCreatePermissionConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeCreatePermissionConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    folderPath?: string;
+    groupId?: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeCreatePermissionConfigOnError[];
+    permission: string;
+    recursive?: boolean;
+    userId?: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression?: string;
+}
+
+export interface AutomationDefinitionNodeCreatePermissionConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodeCreateShareLink {
+    /**
+     * Configuration fields for this node type.
+     */
+    config?: outputs.AutomationDefinitionNodeCreateShareLinkConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeCreateShareLinkConfig {
+    clickwrapId?: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    description?: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    expiresAt?: string;
+    expiresInMinutes?: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    internalName?: string;
+    maxUses?: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    note?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeCreateShareLinkConfigOnError[];
+    passwordSecretId?: number;
+    permissions?: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    recipientNote?: string;
+    recipients?: string[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    recipientsExpression?: string;
+    requireRegistration?: boolean;
+    requireShareRecipient?: boolean;
+    sendOneTimePasswordToRecipientAtRegistration?: boolean;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    startAccessOnDate?: string;
+}
+
+export interface AutomationDefinitionNodeCreateShareLinkConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodeCreateUser {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeCreateUserConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeCreateUserConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    company?: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    email: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name?: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeCreateUserConfigOnError[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    username: string;
+}
+
+export interface AutomationDefinitionNodeCreateUserConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -381,11 +687,45 @@ export interface AutomationDefinitionNodeFilterConfigOnError {
     error: string;
 }
 
+export interface AutomationDefinitionNodeForEach {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeForEachConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeForEachConfig {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    list: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeForEachConfigOnError[];
+}
+
+export interface AutomationDefinitionNodeForEachConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface AutomationDefinitionNodeGpgDecrypt {
     /**
      * Configuration fields for this node type.
      */
-    config: outputs.AutomationDefinitionNodeGpgDecryptConfig;
+    config?: outputs.AutomationDefinitionNodeGpgDecryptConfig;
     /**
      * Unique node ID within the graph.
      */
@@ -401,7 +741,7 @@ export interface AutomationDefinitionNodeGpgDecryptConfig {
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     destination?: string;
-    gpgKeyId: number;
+    gpgKeyId?: number;
     /**
      * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
      */
@@ -446,6 +786,48 @@ export interface AutomationDefinitionNodeGpgEncryptConfig {
 }
 
 export interface AutomationDefinitionNodeGpgEncryptConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodeHttpRequest {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeHttpRequestConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeHttpRequestConfig {
+    authSecretId?: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    body?: string;
+    headers?: {[key: string]: string};
+    method?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeHttpRequestConfigOnError[];
+    query?: {[key: string]: string};
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    url: string;
+}
+
+export interface AutomationDefinitionNodeHttpRequestConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -569,6 +951,41 @@ export interface AutomationDefinitionNodeImportFileConfigOnError {
     error: string;
 }
 
+export interface AutomationDefinitionNodeImportIntoDatabase {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeImportIntoDatabaseConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeImportIntoDatabaseConfig {
+    databaseDestinationId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeImportIntoDatabaseConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    rows?: string;
+}
+
+export interface AutomationDefinitionNodeImportIntoDatabaseConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface AutomationDefinitionNodeJoin {
     /**
      * Configuration fields for this node type.
@@ -648,6 +1065,154 @@ export interface AutomationDefinitionNodeMoveFileConfigOnError {
     error: string;
 }
 
+export interface AutomationDefinitionNodePublishAmazonSns {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodePublishAmazonSnsConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSnsConfig {
+    arn: string;
+    awsCredentialsSecretId: number;
+    messageGroupId?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodePublishAmazonSnsConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSnsConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSqs {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodePublishAmazonSqsConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSqsConfig {
+    arn: string;
+    awsCredentialsSecretId: number;
+    messageGroupId?: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodePublishAmazonSqsConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSqsConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodePublishAzureServiceBus {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodePublishAzureServiceBusConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodePublishAzureServiceBusConfig {
+    azureCredentialsSecretId: number;
+    entityPath: string;
+    namespace: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodePublishAzureServiceBusConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface AutomationDefinitionNodePublishAzureServiceBusConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodePublishGooglePubsub {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodePublishGooglePubsubConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodePublishGooglePubsubConfig {
+    googleCredentialsSecretId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodePublishGooglePubsubConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+    projectId: string;
+    topicId: string;
+}
+
+export interface AutomationDefinitionNodePublishGooglePubsubConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface AutomationDefinitionNodeRunAutomation {
     /**
      * Configuration fields for this node type.
@@ -711,6 +1276,45 @@ export interface AutomationDefinitionNodeRunSyncConfigOnError {
     error: string;
 }
 
+export interface AutomationDefinitionNodeSendChatMessage {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeSendChatMessageConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeSendChatMessageConfig {
+    channel?: string;
+    iconEmoji?: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    message: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeSendChatMessageConfigOnError[];
+    provider: string;
+    username?: string;
+    webhookUrlSecretId: number;
+}
+
+export interface AutomationDefinitionNodeSendChatMessageConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface AutomationDefinitionNodeSendEmail {
     /**
      * Configuration fields for this node type.
@@ -750,6 +1354,45 @@ export interface AutomationDefinitionNodeSendEmailConfig {
 }
 
 export interface AutomationDefinitionNodeSendEmailConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface AutomationDefinitionNodeSendWebhook {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.AutomationDefinitionNodeSendWebhookConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: boolean;
+}
+
+export interface AutomationDefinitionNodeSendWebhookConfig {
+    headersSecretId?: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: outputs.AutomationDefinitionNodeSendWebhookConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+    signingSecretId?: number;
+    url?: string;
+    urlSecretId?: number;
+    useDedicatedIps?: boolean;
+}
+
+export interface AutomationDefinitionNodeSendWebhookConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -858,6 +1501,7 @@ export interface AutomationDefinitionNodeTransformConfig {
      * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
      */
     onErrors?: outputs.AutomationDefinitionNodeTransformConfigOnError[];
+    overwriteFiles?: boolean;
 }
 
 export interface AutomationDefinitionNodeTransformConfigOnError {
@@ -972,12 +1616,28 @@ export interface AutomationDefinitionNodeTriggerScheduledConfig {
     recurringDays?: number[];
     scheduleDaysOfWeeks?: number[];
     scheduleId?: number;
+    scheduleIntervalMinutes?: number;
     scheduleTimeZone?: string;
     scheduleTimesOfDays?: string[];
     /**
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     source?: string;
+}
+
+export interface AutomationDefinitionNodeTriggerShared {
+    /**
+     * Configuration fields for this node type.
+     */
+    config?: outputs.AutomationDefinitionNodeTriggerSharedConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface AutomationDefinitionNodeTriggerSharedConfig {
+    formFieldSetId?: number;
 }
 
 export interface AutomationDefinitionNodeTriggerWebhook {
@@ -992,6 +1652,9 @@ export interface AutomationDefinitionNodeTriggerWebhook {
 }
 
 export interface AutomationDefinitionNodeTriggerWebhookConfig {
+    allowedIps?: string[];
+    bearerTokenSha256?: string;
+    destination?: string;
     excludePattern?: string;
     limit?: number;
     path?: string;
@@ -1000,6 +1663,7 @@ export interface AutomationDefinitionNodeTriggerWebhookConfig {
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     source?: string;
+    uploadFile?: boolean;
 }
 
 export interface AutomationDefinitionNodeUnzip {
@@ -1084,6 +1748,7 @@ export interface AutomationDefinitionNodeZip {
 }
 
 export interface AutomationDefinitionNodeZipConfig {
+    archiveFormat?: string;
     /**
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
@@ -1101,6 +1766,20 @@ export interface AutomationDefinitionNodeZipConfigOnError {
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
      */
     error: string;
+}
+
+export interface DatabaseDestinationConfig {
+}
+
+export interface ExpectationScheduleTimeException {
+    /**
+     * Built-in holiday region or custom Holiday Calendar code identifying exception dates.
+     */
+    holidayRegion: string;
+    /**
+     * Replacement schedule times in HH:MM or H-H:MM format, in the effective schedule time zone.
+     */
+    timesOfDays: string[];
 }
 
 export interface GetAutomationDefinition {
@@ -1138,25 +1817,40 @@ export interface GetAutomationDefinitionEdge {
 }
 
 export interface GetAutomationDefinitionNode {
+    addUserToGroup: outputs.GetAutomationDefinitionNodeAddUserToGroup;
     agentCompute: outputs.GetAutomationDefinitionNodeAgentCompute;
     aggregate: outputs.GetAutomationDefinitionNodeAggregate;
+    applicationAction: outputs.GetAutomationDefinitionNodeApplicationAction;
     as2Send: outputs.GetAutomationDefinitionNodeAs2Send;
     copyFile: outputs.GetAutomationDefinitionNodeCopyFile;
     createFolder: outputs.GetAutomationDefinitionNodeCreateFolder;
+    createGroup: outputs.GetAutomationDefinitionNodeCreateGroup;
+    createPermission: outputs.GetAutomationDefinitionNodeCreatePermission;
+    createShareLink: outputs.GetAutomationDefinitionNodeCreateShareLink;
+    createUser: outputs.GetAutomationDefinitionNodeCreateUser;
     deleteFile: outputs.GetAutomationDefinitionNodeDeleteFile;
     documentConvert: outputs.GetAutomationDefinitionNodeDocumentConvert;
     extract: outputs.GetAutomationDefinitionNodeExtract;
     filter: outputs.GetAutomationDefinitionNodeFilter;
+    forEach: outputs.GetAutomationDefinitionNodeForEach;
     gpgDecrypt: outputs.GetAutomationDefinitionNodeGpgDecrypt;
     gpgEncrypt: outputs.GetAutomationDefinitionNodeGpgEncrypt;
+    httpRequest: outputs.GetAutomationDefinitionNodeHttpRequest;
     if: outputs.GetAutomationDefinitionNodeIf;
     imageConvert: outputs.GetAutomationDefinitionNodeImageConvert;
     importFile: outputs.GetAutomationDefinitionNodeImportFile;
+    importIntoDatabase: outputs.GetAutomationDefinitionNodeImportIntoDatabase;
     join: outputs.GetAutomationDefinitionNodeJoin;
     moveFile: outputs.GetAutomationDefinitionNodeMoveFile;
+    publishAmazonSns: outputs.GetAutomationDefinitionNodePublishAmazonSns;
+    publishAmazonSqs: outputs.GetAutomationDefinitionNodePublishAmazonSqs;
+    publishAzureServiceBus: outputs.GetAutomationDefinitionNodePublishAzureServiceBus;
+    publishGooglePubsub: outputs.GetAutomationDefinitionNodePublishGooglePubsub;
     runAutomation: outputs.GetAutomationDefinitionNodeRunAutomation;
     runSync: outputs.GetAutomationDefinitionNodeRunSync;
+    sendChatMessage: outputs.GetAutomationDefinitionNodeSendChatMessage;
     sendEmail: outputs.GetAutomationDefinitionNodeSendEmail;
+    sendWebhook: outputs.GetAutomationDefinitionNodeSendWebhook;
     setMetadata: outputs.GetAutomationDefinitionNodeSetMetadata;
     switch: outputs.GetAutomationDefinitionNodeSwitch;
     transform: outputs.GetAutomationDefinitionNodeTransform;
@@ -1165,10 +1859,51 @@ export interface GetAutomationDefinitionNode {
     triggerFolderCreation: outputs.GetAutomationDefinitionNodeTriggerFolderCreation;
     triggerManual: outputs.GetAutomationDefinitionNodeTriggerManual;
     triggerScheduled: outputs.GetAutomationDefinitionNodeTriggerScheduled;
+    triggerShared: outputs.GetAutomationDefinitionNodeTriggerShared;
     triggerWebhook: outputs.GetAutomationDefinitionNodeTriggerWebhook;
     unzip: outputs.GetAutomationDefinitionNodeUnzip;
     wait: outputs.GetAutomationDefinitionNodeWait;
     zip: outputs.GetAutomationDefinitionNodeZip;
+}
+
+export interface GetAutomationDefinitionNodeAddUserToGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeAddUserToGroupConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeAddUserToGroupConfig {
+    groupId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeAddUserToGroupConfigOnError[];
+    userId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression: string;
+}
+
+export interface GetAutomationDefinitionNodeAddUserToGroupConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
 }
 
 export interface GetAutomationDefinitionNodeAgentCompute {
@@ -1227,6 +1962,55 @@ export interface GetAutomationDefinitionNodeAggregateConfig {
 }
 
 export interface GetAutomationDefinitionNodeAggregateConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodeApplicationAction {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeApplicationActionConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeApplicationActionConfig {
+    actionKey: string;
+    applicationKey: string;
+    connectionId: number;
+    fingerprint: string;
+    /**
+     * Mappings keyed by field key from the application actions list.
+     */
+    mappings: {[key: string]: outputs.GetAutomationDefinitionNodeApplicationActionConfigMappings};
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeApplicationActionConfigOnError[];
+}
+
+export interface GetAutomationDefinitionNodeApplicationActionConfigMappings {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    expression: string;
+    /**
+     * Any JSON value, written with jsonencode().
+     */
+    literal: string;
+}
+
+export interface GetAutomationDefinitionNodeApplicationActionConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -1335,6 +2119,207 @@ export interface GetAutomationDefinitionNodeCreateFolderConfig {
 }
 
 export interface GetAutomationDefinitionNodeCreateFolderConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodeCreateGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeCreateGroupConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeCreateGroupConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeCreateGroupConfigOnError[];
+}
+
+export interface GetAutomationDefinitionNodeCreateGroupConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodeCreatePermission {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeCreatePermissionConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeCreatePermissionConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    folderPath: string;
+    groupId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeCreatePermissionConfigOnError[];
+    permission: string;
+    recursive: boolean;
+    userId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression: string;
+}
+
+export interface GetAutomationDefinitionNodeCreatePermissionConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodeCreateShareLink {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeCreateShareLinkConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeCreateShareLinkConfig {
+    clickwrapId: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    description: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    expiresAt: string;
+    expiresInMinutes: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    internalName: string;
+    maxUses: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    note: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeCreateShareLinkConfigOnError[];
+    passwordSecretId: number;
+    permissions: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    recipientNote: string;
+    recipients: string[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    recipientsExpression: string;
+    requireRegistration: boolean;
+    requireShareRecipient: boolean;
+    sendOneTimePasswordToRecipientAtRegistration: boolean;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    startAccessOnDate: string;
+}
+
+export interface GetAutomationDefinitionNodeCreateShareLinkConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodeCreateUser {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeCreateUserConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeCreateUserConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    company: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    email: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeCreateUserConfigOnError[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    username: string;
+}
+
+export interface GetAutomationDefinitionNodeCreateUserConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -1479,6 +2464,40 @@ export interface GetAutomationDefinitionNodeFilterConfigOnError {
     error: string;
 }
 
+export interface GetAutomationDefinitionNodeForEach {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeForEachConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeForEachConfig {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    list: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeForEachConfigOnError[];
+}
+
+export interface GetAutomationDefinitionNodeForEachConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface GetAutomationDefinitionNodeGpgDecrypt {
     /**
      * Configuration fields for this node type.
@@ -1544,6 +2563,48 @@ export interface GetAutomationDefinitionNodeGpgEncryptConfig {
 }
 
 export interface GetAutomationDefinitionNodeGpgEncryptConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodeHttpRequest {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeHttpRequestConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeHttpRequestConfig {
+    authSecretId: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    body: string;
+    headers: {[key: string]: string};
+    method: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeHttpRequestConfigOnError[];
+    query: {[key: string]: string};
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    url: string;
+}
+
+export interface GetAutomationDefinitionNodeHttpRequestConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -1667,6 +2728,41 @@ export interface GetAutomationDefinitionNodeImportFileConfigOnError {
     error: string;
 }
 
+export interface GetAutomationDefinitionNodeImportIntoDatabase {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeImportIntoDatabaseConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeImportIntoDatabaseConfig {
+    databaseDestinationId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeImportIntoDatabaseConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    rows: string;
+}
+
+export interface GetAutomationDefinitionNodeImportIntoDatabaseConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface GetAutomationDefinitionNodeJoin {
     /**
      * Configuration fields for this node type.
@@ -1746,6 +2842,154 @@ export interface GetAutomationDefinitionNodeMoveFileConfigOnError {
     error: string;
 }
 
+export interface GetAutomationDefinitionNodePublishAmazonSns {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodePublishAmazonSnsConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodePublishAmazonSnsConfig {
+    arn: string;
+    awsCredentialsSecretId: number;
+    messageGroupId: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodePublishAmazonSnsConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface GetAutomationDefinitionNodePublishAmazonSnsConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodePublishAmazonSqs {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodePublishAmazonSqsConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodePublishAmazonSqsConfig {
+    arn: string;
+    awsCredentialsSecretId: number;
+    messageGroupId: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodePublishAmazonSqsConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface GetAutomationDefinitionNodePublishAmazonSqsConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodePublishAzureServiceBus {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodePublishAzureServiceBusConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodePublishAzureServiceBusConfig {
+    azureCredentialsSecretId: number;
+    entityPath: string;
+    namespace: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodePublishAzureServiceBusConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface GetAutomationDefinitionNodePublishAzureServiceBusConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodePublishGooglePubsub {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodePublishGooglePubsubConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodePublishGooglePubsubConfig {
+    googleCredentialsSecretId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodePublishGooglePubsubConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+    projectId: string;
+    topicId: string;
+}
+
+export interface GetAutomationDefinitionNodePublishGooglePubsubConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface GetAutomationDefinitionNodeRunAutomation {
     /**
      * Configuration fields for this node type.
@@ -1809,6 +3053,45 @@ export interface GetAutomationDefinitionNodeRunSyncConfigOnError {
     error: string;
 }
 
+export interface GetAutomationDefinitionNodeSendChatMessage {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeSendChatMessageConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeSendChatMessageConfig {
+    channel: string;
+    iconEmoji: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    message: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeSendChatMessageConfigOnError[];
+    provider: string;
+    username: string;
+    webhookUrlSecretId: number;
+}
+
+export interface GetAutomationDefinitionNodeSendChatMessageConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
 export interface GetAutomationDefinitionNodeSendEmail {
     /**
      * Configuration fields for this node type.
@@ -1848,6 +3131,45 @@ export interface GetAutomationDefinitionNodeSendEmailConfig {
 }
 
 export interface GetAutomationDefinitionNodeSendEmailConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationDefinitionNodeSendWebhook {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeSendWebhookConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationDefinitionNodeSendWebhookConfig {
+    headersSecretId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationDefinitionNodeSendWebhookConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+    signingSecretId: number;
+    url: string;
+    urlSecretId: number;
+    useDedicatedIps: boolean;
+}
+
+export interface GetAutomationDefinitionNodeSendWebhookConfigOnError {
     action: string;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -1956,6 +3278,7 @@ export interface GetAutomationDefinitionNodeTransformConfig {
      * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
      */
     onErrors: outputs.GetAutomationDefinitionNodeTransformConfigOnError[];
+    overwriteFiles: boolean;
 }
 
 export interface GetAutomationDefinitionNodeTransformConfigOnError {
@@ -2070,12 +3393,28 @@ export interface GetAutomationDefinitionNodeTriggerScheduledConfig {
     recurringDays: number[];
     scheduleDaysOfWeeks: number[];
     scheduleId: number;
+    scheduleIntervalMinutes: number;
     scheduleTimeZone: string;
     scheduleTimesOfDays: string[];
     /**
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     source: string;
+}
+
+export interface GetAutomationDefinitionNodeTriggerShared {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationDefinitionNodeTriggerSharedConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationDefinitionNodeTriggerSharedConfig {
+    formFieldSetId: number;
 }
 
 export interface GetAutomationDefinitionNodeTriggerWebhook {
@@ -2090,6 +3429,9 @@ export interface GetAutomationDefinitionNodeTriggerWebhook {
 }
 
 export interface GetAutomationDefinitionNodeTriggerWebhookConfig {
+    allowedIps: string[];
+    bearerTokenSha256: string;
+    destination: string;
     excludePattern: string;
     limit: number;
     path: string;
@@ -2098,6 +3440,7 @@ export interface GetAutomationDefinitionNodeTriggerWebhookConfig {
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     source: string;
+    uploadFile: boolean;
 }
 
 export interface GetAutomationDefinitionNodeUnzip {
@@ -2182,6 +3525,7 @@ export interface GetAutomationDefinitionNodeZip {
 }
 
 export interface GetAutomationDefinitionNodeZipConfig {
+    archiveFormat: string;
     /**
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
@@ -2199,6 +3543,1783 @@ export interface GetAutomationDefinitionNodeZipConfigOnError {
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
      */
     error: string;
+}
+
+export interface GetAutomationVersionDefinition {
+    /**
+     * Directed connections between nodes.
+     */
+    edges: outputs.GetAutomationVersionDefinitionEdge[];
+    /**
+     * Flat list of nodes. Every node requires a unique id and a type, accepts the node-specific config fields documented below, and action or control-flow nodes may set return to true to include their output in the Automation result.
+     */
+    nodes: outputs.GetAutomationVersionDefinitionNode[];
+    /**
+     * Automation definition schema version.
+     */
+    schemaVersion: number;
+}
+
+export interface GetAutomationVersionDefinitionEdge {
+    /**
+     * Source node ID.
+     */
+    from: string;
+    /**
+     * Named destination input. Omit for the main input.
+     */
+    input: string;
+    /**
+     * Named source output. Omit for the main output.
+     */
+    output: string;
+    /**
+     * Destination node ID.
+     */
+    to: string;
+}
+
+export interface GetAutomationVersionDefinitionNode {
+    addUserToGroup: outputs.GetAutomationVersionDefinitionNodeAddUserToGroup;
+    agentCompute: outputs.GetAutomationVersionDefinitionNodeAgentCompute;
+    aggregate: outputs.GetAutomationVersionDefinitionNodeAggregate;
+    applicationAction: outputs.GetAutomationVersionDefinitionNodeApplicationAction;
+    as2Send: outputs.GetAutomationVersionDefinitionNodeAs2Send;
+    copyFile: outputs.GetAutomationVersionDefinitionNodeCopyFile;
+    createFolder: outputs.GetAutomationVersionDefinitionNodeCreateFolder;
+    createGroup: outputs.GetAutomationVersionDefinitionNodeCreateGroup;
+    createPermission: outputs.GetAutomationVersionDefinitionNodeCreatePermission;
+    createShareLink: outputs.GetAutomationVersionDefinitionNodeCreateShareLink;
+    createUser: outputs.GetAutomationVersionDefinitionNodeCreateUser;
+    deleteFile: outputs.GetAutomationVersionDefinitionNodeDeleteFile;
+    documentConvert: outputs.GetAutomationVersionDefinitionNodeDocumentConvert;
+    extract: outputs.GetAutomationVersionDefinitionNodeExtract;
+    filter: outputs.GetAutomationVersionDefinitionNodeFilter;
+    forEach: outputs.GetAutomationVersionDefinitionNodeForEach;
+    gpgDecrypt: outputs.GetAutomationVersionDefinitionNodeGpgDecrypt;
+    gpgEncrypt: outputs.GetAutomationVersionDefinitionNodeGpgEncrypt;
+    httpRequest: outputs.GetAutomationVersionDefinitionNodeHttpRequest;
+    if: outputs.GetAutomationVersionDefinitionNodeIf;
+    imageConvert: outputs.GetAutomationVersionDefinitionNodeImageConvert;
+    importFile: outputs.GetAutomationVersionDefinitionNodeImportFile;
+    importIntoDatabase: outputs.GetAutomationVersionDefinitionNodeImportIntoDatabase;
+    join: outputs.GetAutomationVersionDefinitionNodeJoin;
+    moveFile: outputs.GetAutomationVersionDefinitionNodeMoveFile;
+    publishAmazonSns: outputs.GetAutomationVersionDefinitionNodePublishAmazonSns;
+    publishAmazonSqs: outputs.GetAutomationVersionDefinitionNodePublishAmazonSqs;
+    publishAzureServiceBus: outputs.GetAutomationVersionDefinitionNodePublishAzureServiceBus;
+    publishGooglePubsub: outputs.GetAutomationVersionDefinitionNodePublishGooglePubsub;
+    runAutomation: outputs.GetAutomationVersionDefinitionNodeRunAutomation;
+    runSync: outputs.GetAutomationVersionDefinitionNodeRunSync;
+    sendChatMessage: outputs.GetAutomationVersionDefinitionNodeSendChatMessage;
+    sendEmail: outputs.GetAutomationVersionDefinitionNodeSendEmail;
+    sendWebhook: outputs.GetAutomationVersionDefinitionNodeSendWebhook;
+    setMetadata: outputs.GetAutomationVersionDefinitionNodeSetMetadata;
+    switch: outputs.GetAutomationVersionDefinitionNodeSwitch;
+    transform: outputs.GetAutomationVersionDefinitionNodeTransform;
+    triggerAction: outputs.GetAutomationVersionDefinitionNodeTriggerAction;
+    triggerEmail: outputs.GetAutomationVersionDefinitionNodeTriggerEmail;
+    triggerFolderCreation: outputs.GetAutomationVersionDefinitionNodeTriggerFolderCreation;
+    triggerManual: outputs.GetAutomationVersionDefinitionNodeTriggerManual;
+    triggerScheduled: outputs.GetAutomationVersionDefinitionNodeTriggerScheduled;
+    triggerShared: outputs.GetAutomationVersionDefinitionNodeTriggerShared;
+    triggerWebhook: outputs.GetAutomationVersionDefinitionNodeTriggerWebhook;
+    unzip: outputs.GetAutomationVersionDefinitionNodeUnzip;
+    wait: outputs.GetAutomationVersionDefinitionNodeWait;
+    zip: outputs.GetAutomationVersionDefinitionNodeZip;
+}
+
+export interface GetAutomationVersionDefinitionNodeAddUserToGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeAddUserToGroupConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeAddUserToGroupConfig {
+    groupId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeAddUserToGroupConfigOnError[];
+    userId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeAddUserToGroupConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeAgentCompute {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeAgentComputeConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeAgentComputeConfig {
+    arguments: {[key: string]: string};
+    command: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeAgentComputeConfigOnError[];
+    remoteServerId: number;
+}
+
+export interface GetAutomationVersionDefinitionNodeAgentComputeConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeAggregate {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeAggregateConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeAggregateConfig {
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeAggregateConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeAggregateConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeApplicationAction {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeApplicationActionConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeApplicationActionConfig {
+    actionKey: string;
+    applicationKey: string;
+    connectionId: number;
+    fingerprint: string;
+    /**
+     * Mappings keyed by field key from the application actions list.
+     */
+    mappings: {[key: string]: outputs.GetAutomationVersionDefinitionNodeApplicationActionConfigMappings};
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeApplicationActionConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeApplicationActionConfigMappings {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    expression: string;
+    /**
+     * Any JSON value, written with jsonencode().
+     */
+    literal: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeApplicationActionConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeAs2Send {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeAs2SendConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeAs2SendConfig {
+    as2PartnerId: number;
+    as2StationId: number;
+    as2Subject: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeAs2SendConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeAs2SendConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCopyFile {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeCopyFileConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeCopyFileConfig {
+    alwaysOverwriteSizeMatchingFiles: boolean;
+    destinationReplaceFrom: string;
+    destinationReplaceTo: string;
+    /**
+     * One or more destination path templates.
+     */
+    destinations: string[];
+    excludePattern: string;
+    flattenDestinationStructure: boolean;
+    ignoreLockedFolders: boolean;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeCopyFileConfigOnError[];
+    overwriteFiles: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeCopyFileConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateFolder {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeCreateFolderConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateFolderConfig {
+    /**
+     * One or more destination path templates.
+     */
+    destinations: string[];
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeCreateFolderConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateFolderConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeCreateGroupConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateGroupConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeCreateGroupConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateGroupConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreatePermission {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeCreatePermissionConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreatePermissionConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    folderPath: string;
+    groupId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeCreatePermissionConfigOnError[];
+    permission: string;
+    recursive: boolean;
+    userId: number;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreatePermissionConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateShareLink {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeCreateShareLinkConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateShareLinkConfig {
+    clickwrapId: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    description: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    expiresAt: string;
+    expiresInMinutes: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    internalName: string;
+    maxUses: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    note: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeCreateShareLinkConfigOnError[];
+    passwordSecretId: number;
+    permissions: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    recipientNote: string;
+    recipients: string[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    recipientsExpression: string;
+    requireRegistration: boolean;
+    requireShareRecipient: boolean;
+    sendOneTimePasswordToRecipientAtRegistration: boolean;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    startAccessOnDate: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateShareLinkConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateUser {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeCreateUserConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateUserConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    company: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    email: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeCreateUserConfigOnError[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    username: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeCreateUserConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeDeleteFile {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeDeleteFileConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeDeleteFileConfig {
+    excludePattern: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeDeleteFileConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeDeleteFileConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeDocumentConvert {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeDocumentConvertConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeDocumentConvertConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    destination: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeDocumentConvertConfigOnError[];
+    overwriteFiles: boolean;
+    targetFormat: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeDocumentConvertConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeExtract {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeExtractConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeExtractConfig {
+    contentMode: string;
+    includeContent: boolean;
+    includeMetadata: boolean;
+    maxChars: number;
+    maxPages: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeExtractConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeExtractConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeFilter {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeFilterConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeFilterConfig {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    condition: string;
+    kind: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeFilterConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeFilterConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeForEach {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeForEachConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeForEachConfig {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    list: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeForEachConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeForEachConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeGpgDecrypt {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeGpgDecryptConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeGpgDecryptConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    destination: string;
+    gpgKeyId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeGpgDecryptConfigOnError[];
+    overwriteFiles: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeGpgDecryptConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeGpgEncrypt {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeGpgEncryptConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeGpgEncryptConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    destination: string;
+    gpgKeyId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeGpgEncryptConfigOnError[];
+    overwriteFiles: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeGpgEncryptConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeHttpRequest {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeHttpRequestConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeHttpRequestConfig {
+    authSecretId: number;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    body: string;
+    headers: {[key: string]: string};
+    method: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeHttpRequestConfigOnError[];
+    query: {[key: string]: string};
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    url: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeHttpRequestConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeIf {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeIfConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeIfConfig {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    condition: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeIfConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeIfConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeImageConvert {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeImageConvertConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeImageConvertConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    destination: string;
+    height: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeImageConvertConfigOnError[];
+    overwriteFiles: boolean;
+    targetFormat: string;
+    width: number;
+}
+
+export interface GetAutomationVersionDefinitionNodeImageConvertConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeImportFile {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeImportFileConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeImportFileConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    content: string;
+    /**
+     * One or more destination path templates.
+     */
+    destinations: string[];
+    headers: {[key: string]: string};
+    method: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeImportFileConfigOnError[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    url: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeImportFileConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeImportIntoDatabase {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeImportIntoDatabaseConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeImportIntoDatabaseConfig {
+    databaseDestinationId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeImportIntoDatabaseConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    rows: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeImportIntoDatabaseConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeJoin {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeJoinConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeJoinConfig {
+    joinType: string;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    leftKey: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeJoinConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    rightKey: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeJoinConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeMoveFile {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeMoveFileConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeMoveFileConfig {
+    destinationReplaceFrom: string;
+    destinationReplaceTo: string;
+    /**
+     * One or more destination path templates.
+     */
+    destinations: string[];
+    excludePattern: string;
+    flattenDestinationStructure: boolean;
+    ignoreLockedFolders: boolean;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeMoveFileConfigOnError[];
+    overwriteFiles: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeMoveFileConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAmazonSns {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodePublishAmazonSnsConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAmazonSnsConfig {
+    arn: string;
+    awsCredentialsSecretId: number;
+    messageGroupId: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodePublishAmazonSnsConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAmazonSnsConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAmazonSqs {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodePublishAmazonSqsConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAmazonSqsConfig {
+    arn: string;
+    awsCredentialsSecretId: number;
+    messageGroupId: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodePublishAmazonSqsConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAmazonSqsConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAzureServiceBus {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodePublishAzureServiceBusConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAzureServiceBusConfig {
+    azureCredentialsSecretId: number;
+    entityPath: string;
+    namespace: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodePublishAzureServiceBusConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishAzureServiceBusConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishGooglePubsub {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodePublishGooglePubsubConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishGooglePubsubConfig {
+    googleCredentialsSecretId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodePublishGooglePubsubConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+    projectId: string;
+    topicId: string;
+}
+
+export interface GetAutomationVersionDefinitionNodePublishGooglePubsubConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeRunAutomation {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeRunAutomationConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeRunAutomationConfig {
+    automationId: number;
+    automationVersion: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeRunAutomationConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeRunAutomationConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeRunSync {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeRunSyncConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeRunSyncConfig {
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeRunSyncConfigOnError[];
+    syncIds: number[];
+}
+
+export interface GetAutomationVersionDefinitionNodeRunSyncConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendChatMessage {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeSendChatMessageConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendChatMessageConfig {
+    channel: string;
+    iconEmoji: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    message: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeSendChatMessageConfigOnError[];
+    provider: string;
+    username: string;
+    webhookUrlSecretId: number;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendChatMessageConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendEmail {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeSendEmailConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendEmailConfig {
+    attachments: string[];
+    bccs: string[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    body: string;
+    ccs: string[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    from: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeSendEmailConfigOnError[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    subject: string;
+    tos: string[];
+}
+
+export interface GetAutomationVersionDefinitionNodeSendEmailConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendWebhook {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeSendWebhookConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendWebhookConfig {
+    headersSecretId: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeSendWebhookConfigOnError[];
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: string;
+    signingSecretId: number;
+    url: string;
+    urlSecretId: number;
+    useDedicatedIps: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeSendWebhookConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeSetMetadata {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeSetMetadataConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeSetMetadataConfig {
+    metadata: {[key: string]: string};
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeSetMetadataConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeSetMetadataConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeSwitch {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeSwitchConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeSwitchConfig {
+    /**
+     * Switch cases. Each item contains a unique output name and the condition that sends items to it.
+     */
+    cases: outputs.GetAutomationVersionDefinitionNodeSwitchConfigCase[];
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeSwitchConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeSwitchConfigCase {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    condition: string;
+    /**
+     * Case-sensitive output name. Use 1-64 letters, numbers, underscores, or hyphens.
+     */
+    name: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeSwitchConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTransform {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTransformConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeTransformConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    destination: string;
+    fts: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeTransformConfigOnError[];
+    overwriteFiles: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeTransformConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerAction {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTriggerActionConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerActionConfig {
+    excludePattern: string;
+    kind: string;
+    path: string;
+    pathTimeZone: string;
+    source: string;
+    triggerActions: string[];
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerEmail {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTriggerEmailConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerEmailConfig {
+    allowedSenders: string[];
+    excludePattern: string;
+    limit: number;
+    pathTimeZone: string;
+    saveBody: boolean;
+    saveHtmlBody: boolean;
+    saveRawMessage: boolean;
+    source: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerFolderCreation {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTriggerFolderCreationConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerFolderCreationConfig {
+    excludePattern: string;
+    path: string;
+    pathTimeZone: string;
+    source: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerManual {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTriggerManualConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerManualConfig {
+    excludePattern: string;
+    limit: number;
+    path: string;
+    pathTimeZone: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    source: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerScheduled {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTriggerScheduledConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerScheduledConfig {
+    excludePattern: string;
+    holidayRegion: string;
+    interval: string;
+    limit: number;
+    path: string;
+    pathTimeZone: string;
+    recurringDay: number;
+    recurringDays: number[];
+    scheduleDaysOfWeeks: number[];
+    scheduleId: number;
+    scheduleIntervalMinutes: number;
+    scheduleTimeZone: string;
+    scheduleTimesOfDays: string[];
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    source: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerShared {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTriggerSharedConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerSharedConfig {
+    formFieldSetId: number;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerWebhook {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeTriggerWebhookConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeTriggerWebhookConfig {
+    allowedIps: string[];
+    bearerTokenSha256: string;
+    destination: string;
+    excludePattern: string;
+    limit: number;
+    path: string;
+    pathTimeZone: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    source: string;
+    uploadFile: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeUnzip {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeUnzipConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeUnzipConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    destination: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeUnzipConfigOnError[];
+    overwriteFiles: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeUnzipConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeWait {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeWaitConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeWaitConfig {
+    delaySeconds: number;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeWaitConfigOnError[];
+}
+
+export interface GetAutomationVersionDefinitionNodeWaitConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetAutomationVersionDefinitionNodeZip {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: outputs.GetAutomationVersionDefinitionNodeZipConfig;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: string;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeZipConfig {
+    archiveFormat: string;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    destination: string;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors: outputs.GetAutomationVersionDefinitionNodeZipConfigOnError[];
+    overwriteFiles: boolean;
+}
+
+export interface GetAutomationVersionDefinitionNodeZipConfigOnError {
+    action: string;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: string;
+}
+
+export interface GetDatabaseDestinationConfig {
+}
+
+export interface GetExpectationScheduleTimeException {
+    /**
+     * Built-in holiday region or custom Holiday Calendar code identifying exception dates.
+     */
+    holidayRegion: string;
+    /**
+     * Replacement schedule times in HH:MM or H-H:MM format, in the effective schedule time zone.
+     */
+    timesOfDays: string[];
 }
 
 export interface GetHolidayCalendarDefinition {
@@ -2321,6 +5442,10 @@ export interface GetHolidayCalendarDefinitionMonthsFixedRuleYearRangesBetween {
 }
 
 export interface GetHolidayCalendarDefinitionMonthsWeekdayRule {
+    /**
+     * Days to add to the selected weekday before applying observed. For example, week 4, wday 4,<span pulumi-lang-nodejs=" dayOffset " pulumi-lang-dotnet=" DayOffset " pulumi-lang-go=" dayOffset " pulumi-lang-python=" day_offset " pulumi-lang-yaml=" dayOffset " pulumi-lang-java=" dayOffset " pulumi-lang-hcl=" day_offset "> dayOffset </span>1 selects the day after Thanksgiving.
+     */
+    dayOffset: number;
     /**
      * Exclusive end of a partial-day window in 24-hour HH:MM or HH:MM:SS format. Must be later than start_time.
      */
@@ -2495,6 +5620,10 @@ export interface HolidayCalendarDefinitionMonthsFixedRuleYearRangesBetween {
 }
 
 export interface HolidayCalendarDefinitionMonthsWeekdayRule {
+    /**
+     * Days to add to the selected weekday before applying observed. For example, week 4, wday 4,<span pulumi-lang-nodejs=" dayOffset " pulumi-lang-dotnet=" DayOffset " pulumi-lang-go=" dayOffset " pulumi-lang-python=" day_offset " pulumi-lang-yaml=" dayOffset " pulumi-lang-java=" dayOffset " pulumi-lang-hcl=" day_offset "> dayOffset </span>1 selects the day after Thanksgiving.
+     */
+    dayOffset?: number;
     /**
      * Exclusive end of a partial-day window in 24-hour HH:MM or HH:MM:SS format. Must be later than start_time.
      */

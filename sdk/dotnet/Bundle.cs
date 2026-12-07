@@ -185,7 +185,7 @@ namespace Jschady.Filescom
         public Output<bool> DontAllowFoldersInUploads { get; private set; } = null!;
 
         /// <summary>
-        /// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        /// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         /// </summary>
         [Output("dontSeparateSubmissionsByFolder")]
         public Output<bool> DontSeparateSubmissionsByFolder { get; private set; } = null!;
@@ -197,6 +197,12 @@ namespace Jschady.Filescom
         public Output<string> EffectiveExpiresAt { get; private set; } = null!;
 
         /// <summary>
+        /// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+        /// </summary>
+        [Output("effectiveMaxUses")]
+        public Output<int> EffectiveMaxUses { get; private set; } = null!;
+
+        /// <summary>
         /// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
         /// </summary>
         [Output("expiresAt")]
@@ -204,7 +210,7 @@ namespace Jschady.Filescom
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// If true, finalize the snapshot of this bundle's contents. Note that &lt;span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`"&gt;`createSnapshot`&lt;/span&gt; must also be true.
+        /// Has no effect. A Share Link's snapshot is always finalized when the link is created.
         /// </summary>
         [Output("finalizeSnapshot")]
         public Output<bool?> FinalizeSnapshot { get; private set; } = null!;
@@ -247,7 +253,7 @@ namespace Jschady.Filescom
         public Output<string> InternalName { get; private set; } = null!;
 
         /// <summary>
-        /// Maximum number of times bundle can be accessed
+        /// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         /// </summary>
         [Output("maxUses")]
         public Output<int> MaxUses { get; private set; } = null!;
@@ -496,7 +502,7 @@ namespace Jschady.Filescom
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        /// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         /// </summary>
         [Input("dontSeparateSubmissionsByFolder")]
         public Input<bool>? DontSeparateSubmissionsByFolder { get; set; }
@@ -512,7 +518,7 @@ namespace Jschady.Filescom
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// If true, finalize the snapshot of this bundle's contents. Note that &lt;span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`"&gt;`createSnapshot`&lt;/span&gt; must also be true.
+        /// Has no effect. A Share Link's snapshot is always finalized when the link is created.
         /// </summary>
         public Input<bool>? FinalizeSnapshot
         {
@@ -560,7 +566,7 @@ namespace Jschady.Filescom
         public Input<string>? InternalName { get; set; }
 
         /// <summary>
-        /// Maximum number of times bundle can be accessed
+        /// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         /// </summary>
         [Input("maxUses")]
         public Input<int>? MaxUses { get; set; }
@@ -806,7 +812,7 @@ namespace Jschady.Filescom
         public Input<bool>? DontAllowFoldersInUploads { get; set; }
 
         /// <summary>
-        /// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        /// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         /// </summary>
         [Input("dontSeparateSubmissionsByFolder")]
         public Input<bool>? DontSeparateSubmissionsByFolder { get; set; }
@@ -816,6 +822,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("effectiveExpiresAt")]
         public Input<string>? EffectiveExpiresAt { get; set; }
+
+        /// <summary>
+        /// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+        /// </summary>
+        [Input("effectiveMaxUses")]
+        public Input<int>? EffectiveMaxUses { get; set; }
 
         /// <summary>
         /// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
@@ -828,7 +840,7 @@ namespace Jschady.Filescom
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// If true, finalize the snapshot of this bundle's contents. Note that &lt;span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`"&gt;`createSnapshot`&lt;/span&gt; must also be true.
+        /// Has no effect. A Share Link's snapshot is always finalized when the link is created.
         /// </summary>
         public Input<bool>? FinalizeSnapshot
         {
@@ -888,7 +900,7 @@ namespace Jschady.Filescom
         public Input<string>? InternalName { get; set; }
 
         /// <summary>
-        /// Maximum number of times bundle can be accessed
+        /// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         /// </summary>
         [Input("maxUses")]
         public Input<int>? MaxUses { get; set; }

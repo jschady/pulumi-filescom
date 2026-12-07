@@ -9,15 +9,18 @@ import typing
 from .ai_assistant_personality import *
 from .ai_task import *
 from .api_key import *
+from .application_connection import *
 from .as2_partner import *
 from .as2_station import *
 from .automation import *
 from .behavior import *
 from .bundle import *
 from .bundle_notification import *
+from .certificate import *
 from .child_site_management_policy import *
 from .clickwrap import *
 from .custom_domain import *
+from .database_destination import *
 from .desktop_configuration_profile import *
 from .event_channel import *
 from .event_subscription import *
@@ -31,18 +34,22 @@ from .get_action_notification_export import *
 from .get_ai_assistant_personality import *
 from .get_ai_task import *
 from .get_api_key import *
+from .get_application_connection import *
 from .get_as2_incoming_message import *
 from .get_as2_partner import *
 from .get_as2_station import *
 from .get_automation import *
 from .get_automation_run import *
+from .get_automation_version import *
 from .get_behavior import *
 from .get_bundle import *
 from .get_bundle_notification import *
+from .get_certificate import *
 from .get_chat_session import *
 from .get_child_site_management_policy import *
 from .get_clickwrap import *
 from .get_custom_domain import *
+from .get_database_destination import *
 from .get_desktop_configuration_profile import *
 from .get_event_channel import *
 from .get_event_delivery_attempt import *
@@ -87,6 +94,7 @@ from .get_scim_log import *
 from .get_secret import *
 from .get_sftp_host_key import *
 from .get_share_group import *
+from .get_shared_workflow import *
 from .get_siem_http_destination import *
 from .get_siem_http_destination_event import *
 from .get_site import *
@@ -177,6 +185,14 @@ _utilities.register(
  },
  {
   "pkg": "filescom",
+  "mod": "index/applicationConnection",
+  "fqn": "pulumi_filescom",
+  "classes": {
+   "filescom:index/applicationConnection:ApplicationConnection": "ApplicationConnection"
+  }
+ },
+ {
+  "pkg": "filescom",
   "mod": "index/as2Partner",
   "fqn": "pulumi_filescom",
   "classes": {
@@ -225,6 +241,14 @@ _utilities.register(
  },
  {
   "pkg": "filescom",
+  "mod": "index/certificate",
+  "fqn": "pulumi_filescom",
+  "classes": {
+   "filescom:index/certificate:Certificate": "Certificate"
+  }
+ },
+ {
+  "pkg": "filescom",
   "mod": "index/childSiteManagementPolicy",
   "fqn": "pulumi_filescom",
   "classes": {
@@ -245,6 +269,14 @@ _utilities.register(
   "fqn": "pulumi_filescom",
   "classes": {
    "filescom:index/customDomain:CustomDomain": "CustomDomain"
+  }
+ },
+ {
+  "pkg": "filescom",
+  "mod": "index/databaseDestination",
+  "fqn": "pulumi_filescom",
+  "classes": {
+   "filescom:index/databaseDestination:DatabaseDestination": "DatabaseDestination"
   }
  },
  {

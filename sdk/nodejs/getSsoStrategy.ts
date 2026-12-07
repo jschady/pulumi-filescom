@@ -206,6 +206,10 @@ export interface GetSsoStrategyResult {
      */
     readonly provisionUsers: boolean;
     /**
+     * Username domain that can publicly discover this SSO provider on this site. Set to null to turn off discovery.
+     */
+    readonly publicSsoDomain: string;
+    /**
      * Identity provider sha256 cert fingerprint if saml*provider*metadata_url is not available.
      */
     readonly samlProviderCertFingerprint: string;

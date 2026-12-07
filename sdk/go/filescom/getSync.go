@@ -100,6 +100,8 @@ type LookupSyncResult struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 	ScheduleId int `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes int `pulumi:"scheduleIntervalMinutes"`
 	// Time zone for the schedule. If not set, times are interpreted as UTC.
 	ScheduleTimeZone string `pulumi:"scheduleTimeZone"`
 	// Times of day to run in HH:MM format. For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
@@ -256,6 +258,11 @@ func (o LookupSyncResultOutput) ScheduleDaysOfWeeks() pulumi.IntArrayOutput {
 // If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 func (o LookupSyncResultOutput) ScheduleId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupSyncResult) int { return v.ScheduleId }).(pulumi.IntOutput)
+}
+
+// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+func (o LookupSyncResultOutput) ScheduleIntervalMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupSyncResult) int { return v.ScheduleIntervalMinutes }).(pulumi.IntOutput)
 }
 
 // Time zone for the schedule. If not set, times are interpreted as UTC.

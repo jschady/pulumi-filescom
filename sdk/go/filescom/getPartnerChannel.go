@@ -74,6 +74,8 @@ type LookupPartnerChannelResult struct {
 	FromPartnerManagedFolderPaths []string `pulumi:"fromPartnerManagedFolderPaths"`
 	// Optional route path for files uploaded by the Partner.
 	FromPartnerRoutePath string `pulumi:"fromPartnerRoutePath"`
+	// Form Field Sets attached to From Partner upload destinations.
+	FromPartnerUploadForms interface{} `pulumi:"fromPartnerUploadForms"`
 	// The unique ID of the Partner Channel.
 	Id int `pulumi:"id"`
 	// ID of the Partner Channel Template that manages this Channel, if any.
@@ -164,6 +166,11 @@ func (o LookupPartnerChannelResultOutput) FromPartnerManagedFolderPaths() pulumi
 // Optional route path for files uploaded by the Partner.
 func (o LookupPartnerChannelResultOutput) FromPartnerRoutePath() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPartnerChannelResult) string { return v.FromPartnerRoutePath }).(pulumi.StringOutput)
+}
+
+// Form Field Sets attached to From Partner upload destinations.
+func (o LookupPartnerChannelResultOutput) FromPartnerUploadForms() pulumi.AnyOutput {
+	return o.ApplyT(func(v LookupPartnerChannelResult) interface{} { return v.FromPartnerUploadForms }).(pulumi.AnyOutput)
 }
 
 // The unique ID of the Partner Channel.

@@ -174,9 +174,10 @@ class HolidayCalendar(pulumi.CustomResource):
                     },
                     "11": {
                         "weekday_rules": [{
-                            "name": "Thanksgiving",
+                            "name": "Day after Thanksgiving",
                             "week": 4,
                             "wday": 4,
+                            "day_offset": 1,
                         }],
                     },
                     "12": {
@@ -252,9 +253,10 @@ class HolidayCalendar(pulumi.CustomResource):
                     },
                     "11": {
                         "weekday_rules": [{
-                            "name": "Thanksgiving",
+                            "name": "Day after Thanksgiving",
                             "week": 4,
                             "wday": 4,
+                            "day_offset": 1,
                         }],
                     },
                     "12": {

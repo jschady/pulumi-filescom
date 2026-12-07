@@ -15,6 +15,10 @@ namespace Jschady.Filescom.Outputs
     public sealed class HolidayCalendarDefinitionMonthsWeekdayRule
     {
         /// <summary>
+        /// Days to add to the selected weekday before applying observed. For example, week 4, wday 4,&lt;span pulumi-lang-nodejs=" dayOffset " pulumi-lang-dotnet=" DayOffset " pulumi-lang-go=" dayOffset " pulumi-lang-python=" day_offset " pulumi-lang-yaml=" dayOffset " pulumi-lang-java=" dayOffset " pulumi-lang-hcl=" day_offset "&gt; dayOffset &lt;/span&gt;1 selects the day after Thanksgiving.
+        /// </summary>
+        public readonly int? DayOffset;
+        /// <summary>
         /// Exclusive end of a partial-day window in 24-hour HH:MM or HH:MM:SS format. Must be later than start_time.
         /// </summary>
         public readonly string? EndTime;
@@ -45,6 +49,8 @@ namespace Jschady.Filescom.Outputs
 
         [OutputConstructor]
         private HolidayCalendarDefinitionMonthsWeekdayRule(
+            int? dayOffset,
+
             string? endTime,
 
             string? name,
@@ -59,6 +65,7 @@ namespace Jschady.Filescom.Outputs
 
             Outputs.HolidayCalendarDefinitionMonthsWeekdayRuleYearRanges? yearRanges)
         {
+            DayOffset = dayOffset;
             EndTime = endTime;
             Name = name;
             Observed = observed;

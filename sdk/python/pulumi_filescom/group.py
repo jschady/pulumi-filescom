@@ -28,6 +28,7 @@ class GroupArgs:
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -45,6 +46,7 @@ class GroupArgs:
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
@@ -69,6 +71,8 @@ class GroupArgs:
             pulumi.set(__self__, "name", name)
         if notes is not None:
             pulumi.set(__self__, "notes", notes)
+        if preferred_workspace_id is not None:
+            pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if restapi_permission is not None:
             pulumi.set(__self__, "restapi_permission", restapi_permission)
         if s3_compatible_endpoint_permission is not None:
@@ -189,6 +193,18 @@ class GroupArgs:
         pulumi.set(self, "notes", value)
 
     @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @preferred_workspace_id.setter
+    def preferred_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preferred_workspace_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="restapiPermission")
     def restapi_permission(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -261,6 +277,7 @@ class _GroupState:
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -280,6 +297,7 @@ class _GroupState:
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
@@ -306,6 +324,8 @@ class _GroupState:
             pulumi.set(__self__, "name", name)
         if notes is not None:
             pulumi.set(__self__, "notes", notes)
+        if preferred_workspace_id is not None:
+            pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if restapi_permission is not None:
             pulumi.set(__self__, "restapi_permission", restapi_permission)
         if s3_compatible_endpoint_permission is not None:
@@ -430,6 +450,18 @@ class _GroupState:
         pulumi.set(self, "notes", value)
 
     @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @preferred_workspace_id.setter
+    def preferred_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preferred_workspace_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="restapiPermission")
     def restapi_permission(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -529,6 +561,7 @@ class Group(pulumi.CustomResource):
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -590,6 +623,7 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
@@ -670,6 +704,7 @@ class Group(pulumi.CustomResource):
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -693,6 +728,7 @@ class Group(pulumi.CustomResource):
             __props__.__dict__["integration_centric_profile_id"] = integration_centric_profile_id
             __props__.__dict__["name"] = name
             __props__.__dict__["notes"] = notes
+            __props__.__dict__["preferred_workspace_id"] = preferred_workspace_id
             __props__.__dict__["restapi_permission"] = restapi_permission
             __props__.__dict__["s3_compatible_endpoint_permission"] = s3_compatible_endpoint_permission
             __props__.__dict__["sftp_permission"] = sftp_permission
@@ -719,6 +755,7 @@ class Group(pulumi.CustomResource):
             integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             notes: pulumi.Input[Optional[_builtins.str]] = None,
+            preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -742,6 +779,7 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
@@ -763,6 +801,7 @@ class Group(pulumi.CustomResource):
         __props__.__dict__["integration_centric_profile_id"] = integration_centric_profile_id
         __props__.__dict__["name"] = name
         __props__.__dict__["notes"] = notes
+        __props__.__dict__["preferred_workspace_id"] = preferred_workspace_id
         __props__.__dict__["restapi_permission"] = restapi_permission
         __props__.__dict__["s3_compatible_endpoint_permission"] = s3_compatible_endpoint_permission
         __props__.__dict__["sftp_permission"] = sftp_permission
@@ -784,6 +823,7 @@ class Group(pulumi.CustomResource):
             integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             notes: pulumi.Input[Optional[_builtins.str]] = None,
+            preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -801,6 +841,7 @@ class Group(pulumi.CustomResource):
         __props__["integrationCentricProfileId"] = integration_centric_profile_id
         __props__["name"] = name
         __props__["notes"] = notes
+        __props__["preferredWorkspaceId"] = preferred_workspace_id
         __props__["restapiPermission"] = restapi_permission
         __props__["s3CompatibleEndpointPermission"] = s3_compatible_endpoint_permission
         __props__["sftpPermission"] = sftp_permission
@@ -881,6 +922,14 @@ class Group(pulumi.CustomResource):
         Notes about this group
         """
         return pulumi.get(self, "notes")
+
+    @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Output[_builtins.int]:
+        """
+        Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
 
     @_builtins.property
     @pulumi.getter(name="restapiPermission")

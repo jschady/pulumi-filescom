@@ -31,6 +31,7 @@ namespace Jschady.Filescom
     ///         ExpiresAt = "2000-01-01T01:00:00Z",
     ///         Name = "My Snapshot",
     ///         WorkspaceId = 0,
+    ///         SharedWorkflowId = 1,
     ///     });
     /// 
     /// });
@@ -80,6 +81,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("paths")]
         public Output<ImmutableArray<string>> Paths { get; private set; } = null!;
+
+        /// <summary>
+        /// Shared Workflow for which the Snapshot was created.
+        /// </summary>
+        [Output("sharedWorkflowId")]
+        public Output<int> SharedWorkflowId { get; private set; } = null!;
 
         /// <summary>
         /// The user that created this snapshot, if applicable.
@@ -174,6 +181,12 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
+        /// Shared Workflow for which the Snapshot was created.
+        /// </summary>
+        [Input("sharedWorkflowId")]
+        public Input<int>? SharedWorkflowId { get; set; }
+
+        /// <summary>
         /// Workspace ID. &lt;span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`"&gt;`0`&lt;/span&gt; means the default workspace.
         /// </summary>
         [Input("workspaceId")]
@@ -227,6 +240,12 @@ namespace Jschady.Filescom
                 _paths = Output.All(value, emptySecret).Apply(v => v[0]);
             }
         }
+
+        /// <summary>
+        /// Shared Workflow for which the Snapshot was created.
+        /// </summary>
+        [Input("sharedWorkflowId")]
+        public Input<int>? SharedWorkflowId { get; set; }
 
         /// <summary>
         /// The user that created this snapshot, if applicable.

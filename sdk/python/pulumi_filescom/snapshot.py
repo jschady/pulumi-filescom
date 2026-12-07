@@ -22,6 +22,7 @@ class SnapshotArgs:
                  expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_workflow_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a Snapshot resource.
@@ -30,6 +31,7 @@ class SnapshotArgs:
         :param pulumi.Input[_builtins.str] name: A name for the snapshot.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                An array of paths to add to the snapshot.
+        :param pulumi.Input[_builtins.int] shared_workflow_id: Shared Workflow for which the Snapshot was created.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
         """
         if expires_at is not None:
@@ -38,6 +40,8 @@ class SnapshotArgs:
             pulumi.set(__self__, "name", name)
         if paths is not None:
             pulumi.set(__self__, "paths", paths)
+        if shared_workflow_id is not None:
+            pulumi.set(__self__, "shared_workflow_id", shared_workflow_id)
         if workspace_id is not None:
             pulumi.set(__self__, "workspace_id", workspace_id)
 
@@ -79,6 +83,18 @@ class SnapshotArgs:
         pulumi.set(self, "paths", value)
 
     @_builtins.property
+    @pulumi.getter(name="sharedWorkflowId")
+    def shared_workflow_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Shared Workflow for which the Snapshot was created.
+        """
+        return pulumi.get(self, "shared_workflow_id")
+
+    @shared_workflow_id.setter
+    def shared_workflow_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "shared_workflow_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -99,6 +115,7 @@ class _SnapshotState:
                  finalized_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_workflow_id: pulumi.Input[Optional[_builtins.int]] = None,
                  user_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
@@ -110,6 +127,7 @@ class _SnapshotState:
         :param pulumi.Input[_builtins.str] name: A name for the snapshot.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                An array of paths to add to the snapshot.
+        :param pulumi.Input[_builtins.int] shared_workflow_id: Shared Workflow for which the Snapshot was created.
         :param pulumi.Input[_builtins.int] user_id: The user that created this snapshot, if applicable.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
         """
@@ -123,6 +141,8 @@ class _SnapshotState:
             pulumi.set(__self__, "name", name)
         if paths is not None:
             pulumi.set(__self__, "paths", paths)
+        if shared_workflow_id is not None:
+            pulumi.set(__self__, "shared_workflow_id", shared_workflow_id)
         if user_id is not None:
             pulumi.set(__self__, "user_id", user_id)
         if workspace_id is not None:
@@ -190,6 +210,18 @@ class _SnapshotState:
         pulumi.set(self, "paths", value)
 
     @_builtins.property
+    @pulumi.getter(name="sharedWorkflowId")
+    def shared_workflow_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Shared Workflow for which the Snapshot was created.
+        """
+        return pulumi.get(self, "shared_workflow_id")
+
+    @shared_workflow_id.setter
+    def shared_workflow_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "shared_workflow_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -223,6 +255,7 @@ class Snapshot(pulumi.CustomResource):
                  expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_workflow_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
@@ -240,7 +273,8 @@ class Snapshot(pulumi.CustomResource):
         example_snapshot = filescom.Snapshot("example_snapshot",
             expires_at="2000-01-01T01:00:00Z",
             name="My Snapshot",
-            workspace_id=0)
+            workspace_id=0,
+            shared_workflow_id=1)
         ```
         <!--End PulumiCodeChooser -->
 
@@ -261,6 +295,7 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: A name for the snapshot.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                An array of paths to add to the snapshot.
+        :param pulumi.Input[_builtins.int] shared_workflow_id: Shared Workflow for which the Snapshot was created.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
         """
         ...
@@ -284,7 +319,8 @@ class Snapshot(pulumi.CustomResource):
         example_snapshot = filescom.Snapshot("example_snapshot",
             expires_at="2000-01-01T01:00:00Z",
             name="My Snapshot",
-            workspace_id=0)
+            workspace_id=0,
+            shared_workflow_id=1)
         ```
         <!--End PulumiCodeChooser -->
 
@@ -317,6 +353,7 @@ class Snapshot(pulumi.CustomResource):
                  expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_workflow_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -330,6 +367,7 @@ class Snapshot(pulumi.CustomResource):
             __props__.__dict__["expires_at"] = expires_at
             __props__.__dict__["name"] = name
             __props__.__dict__["paths"] = None if paths is None else pulumi.Output.secret(paths)
+            __props__.__dict__["shared_workflow_id"] = shared_workflow_id
             __props__.__dict__["workspace_id"] = workspace_id
             __props__.__dict__["bundle_id"] = None
             __props__.__dict__["finalized_at"] = None
@@ -351,6 +389,7 @@ class Snapshot(pulumi.CustomResource):
             finalized_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            shared_workflow_id: pulumi.Input[Optional[_builtins.int]] = None,
             user_id: pulumi.Input[Optional[_builtins.int]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'Snapshot':
         """
@@ -366,6 +405,7 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: A name for the snapshot.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                An array of paths to add to the snapshot.
+        :param pulumi.Input[_builtins.int] shared_workflow_id: Shared Workflow for which the Snapshot was created.
         :param pulumi.Input[_builtins.int] user_id: The user that created this snapshot, if applicable.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
         """
@@ -378,6 +418,7 @@ class Snapshot(pulumi.CustomResource):
         __props__.__dict__["finalized_at"] = finalized_at
         __props__.__dict__["name"] = name
         __props__.__dict__["paths"] = paths
+        __props__.__dict__["shared_workflow_id"] = shared_workflow_id
         __props__.__dict__["user_id"] = user_id
         __props__.__dict__["workspace_id"] = workspace_id
         return Snapshot(resource_name, opts=opts, __props__=__props__)
@@ -390,6 +431,7 @@ class Snapshot(pulumi.CustomResource):
             finalized_at: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            shared_workflow_id: pulumi.Input[Optional[_builtins.int]] = None,
             user_id: pulumi.Input[Optional[_builtins.int]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -398,6 +440,7 @@ class Snapshot(pulumi.CustomResource):
         __props__["finalizedAt"] = finalized_at
         __props__["name"] = name
         __props__["paths"] = paths
+        __props__["sharedWorkflowId"] = shared_workflow_id
         __props__["userId"] = user_id
         __props__["workspaceId"] = workspace_id
         return pulumi.runtime.exists_resource(None, 'filescom:index/snapshot:Snapshot', id, __props__, opts or pulumi.ResourceOptions())
@@ -442,6 +485,14 @@ class Snapshot(pulumi.CustomResource):
         An array of paths to add to the snapshot.
         """
         return pulumi.get(self, "paths")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedWorkflowId")
+    def shared_workflow_id(self) -> pulumi.Output[_builtins.int]:
+        """
+        Shared Workflow for which the Snapshot was created.
+        """
+        return pulumi.get(self, "shared_workflow_id")
 
     @_builtins.property
     @pulumi.getter(name="userId")

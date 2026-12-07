@@ -172,7 +172,7 @@ export class Bundle extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly dontAllowFoldersInUploads: pulumi.Output<boolean>;
     /**
-     * Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+     * Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
      */
     declare public readonly dontSeparateSubmissionsByFolder: pulumi.Output<boolean>;
     /**
@@ -180,12 +180,16 @@ export class Bundle extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly effectiveExpiresAt: pulumi.Output<string>;
     /**
+     * Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+     */
+    declare public /*out*/ readonly effectiveMaxUses: pulumi.Output<number>;
+    /**
      * Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
      */
     declare public readonly expiresAt: pulumi.Output<string>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+     * Has no effect. A Share Link's snapshot is always finalized when the link is created.
      */
     declare public readonly finalizeSnapshot: pulumi.Output<boolean | undefined>;
     /**
@@ -214,7 +218,7 @@ export class Bundle extends pulumi.CustomResource {
      */
     declare public readonly internalName: pulumi.Output<string>;
     /**
-     * Maximum number of times bundle can be accessed
+     * Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
      */
     declare public readonly maxUses: pulumi.Output<number>;
     /**
@@ -347,6 +351,7 @@ export class Bundle extends pulumi.CustomResource {
             resourceInputs["dontAllowFoldersInUploads"] = state?.dontAllowFoldersInUploads;
             resourceInputs["dontSeparateSubmissionsByFolder"] = state?.dontSeparateSubmissionsByFolder;
             resourceInputs["effectiveExpiresAt"] = state?.effectiveExpiresAt;
+            resourceInputs["effectiveMaxUses"] = state?.effectiveMaxUses;
             resourceInputs["expiresAt"] = state?.expiresAt;
             resourceInputs["finalizeSnapshot"] = state?.finalizeSnapshot;
             resourceInputs["formFieldSet"] = state?.formFieldSet;
@@ -429,6 +434,7 @@ export class Bundle extends pulumi.CustomResource {
             resourceInputs["deletedAt"] = undefined /*out*/;
             resourceInputs["dontAllowFoldersInUploads"] = undefined /*out*/;
             resourceInputs["effectiveExpiresAt"] = undefined /*out*/;
+            resourceInputs["effectiveMaxUses"] = undefined /*out*/;
             resourceInputs["formFieldSet"] = undefined /*out*/;
             resourceInputs["hasInbox"] = undefined /*out*/;
             resourceInputs["passwordProtected"] = undefined /*out*/;
@@ -516,7 +522,7 @@ export interface BundleState {
      */
     dontAllowFoldersInUploads?: pulumi.Input<boolean | undefined>;
     /**
-     * Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+     * Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
      */
     dontSeparateSubmissionsByFolder?: pulumi.Input<boolean | undefined>;
     /**
@@ -524,12 +530,16 @@ export interface BundleState {
      */
     effectiveExpiresAt?: pulumi.Input<string | undefined>;
     /**
+     * Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+     */
+    effectiveMaxUses?: pulumi.Input<number | undefined>;
+    /**
      * Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
      */
     expiresAt?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+     * Has no effect. A Share Link's snapshot is always finalized when the link is created.
      */
     finalizeSnapshot?: pulumi.Input<boolean | undefined>;
     /**
@@ -558,7 +568,7 @@ export interface BundleState {
      */
     internalName?: pulumi.Input<string | undefined>;
     /**
-     * Maximum number of times bundle can be accessed
+     * Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
      */
     maxUses?: pulumi.Input<number | undefined>;
     /**
@@ -687,7 +697,7 @@ export interface BundleArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+     * Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
      */
     dontSeparateSubmissionsByFolder?: pulumi.Input<boolean | undefined>;
     /**
@@ -696,7 +706,7 @@ export interface BundleArgs {
     expiresAt?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+     * Has no effect. A Share Link's snapshot is always finalized when the link is created.
      */
     finalizeSnapshot?: pulumi.Input<boolean | undefined>;
     /**
@@ -717,7 +727,7 @@ export interface BundleArgs {
      */
     internalName?: pulumi.Input<string | undefined>;
     /**
-     * Maximum number of times bundle can be accessed
+     * Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
      */
     maxUses?: pulumi.Input<number | undefined>;
     /**

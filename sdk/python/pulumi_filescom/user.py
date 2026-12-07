@@ -34,12 +34,12 @@ class UserArgs:
                  change_password_confirmation: pulumi.Input[Optional[_builtins.str]] = None,
                  company: pulumi.Input[Optional[_builtins.str]] = None,
                  dav_permission: pulumi.Input[Optional[_builtins.bool]] = None,
-                 default_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  desktop_configuration_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  filesystem_layout: pulumi.Input[Optional[_builtins.str]] = None,
                  ftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.str]] = None,
                  grant_permission: pulumi.Input[Optional[_builtins.str]] = None,
                  group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  group_ids: pulumi.Input[Optional[_builtins.str]] = None,
@@ -64,6 +64,7 @@ class UserArgs:
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_confirmation: pulumi.Input[Optional[_builtins.str]] = None,
                  password_validity_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  primary_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  readonly_site_admin: pulumi.Input[Optional[_builtins.bool]] = None,
                  receive_admin_alerts: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -108,12 +109,12 @@ class UserArgs:
                Optional, but if provided, we will ensure that it matches the value sent in <span pulumi-lang-nodejs="`changePassword`" pulumi-lang-dotnet="`ChangePassword`" pulumi-lang-go="`changePassword`" pulumi-lang-python="`change_password`" pulumi-lang-yaml="`changePassword`" pulumi-lang-java="`changePassword`" pulumi-lang-hcl="`change_password`">`changePassword`</span>.
         :param pulumi.Input[_builtins.str] company: User's company
         :param pulumi.Input[_builtins.bool] dav_permission: Can the user connect with WebDAV?
-        :param pulumi.Input[_builtins.int] default_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] desktop_configuration_profile_id: Desktop Configuration Profile ID assigned directly to this user, if any.
         :param pulumi.Input[_builtins.bool] disabled: Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
         :param pulumi.Input[_builtins.str] email: User email address
         :param pulumi.Input[_builtins.str] filesystem_layout: File system layout
         :param pulumi.Input[_builtins.bool] ftp_permission: Can the user access with FTP/FTPS?
+        :param pulumi.Input[_builtins.str] ftp_tls_session_reuse_required: FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
         :param pulumi.Input[_builtins.str] grant_permission: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
         :param pulumi.Input[_builtins.int] group_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -143,6 +144,7 @@ class UserArgs:
         :param pulumi.Input[_builtins.str] password_confirmation: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Optional, but if provided, we will ensure that it matches the value sent in <span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`">`password`</span>.
         :param pulumi.Input[_builtins.int] password_validity_days: Number of days to allow user to use the same password
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] primary_group_id: Primary group ID for Group Admin scoping
         :param pulumi.Input[_builtins.bool] readonly_site_admin: Is the user an allowed to view all (non-billing) site configuration for this site?
         :param pulumi.Input[_builtins.bool] receive_admin_alerts: Deprecated. Use<span pulumi-lang-nodejs=" notifyOnAllSiteWarnings " pulumi-lang-dotnet=" NotifyOnAllSiteWarnings " pulumi-lang-go=" notifyOnAllSiteWarnings " pulumi-lang-python=" notify_on_all_site_warnings " pulumi-lang-yaml=" notifyOnAllSiteWarnings " pulumi-lang-java=" notifyOnAllSiteWarnings " pulumi-lang-hcl=" notify_on_all_site_warnings "> notifyOnAllSiteWarnings </span>and granular failure notification preferences instead.
@@ -195,8 +197,6 @@ class UserArgs:
             pulumi.set(__self__, "company", company)
         if dav_permission is not None:
             pulumi.set(__self__, "dav_permission", dav_permission)
-        if default_workspace_id is not None:
-            pulumi.set(__self__, "default_workspace_id", default_workspace_id)
         if desktop_configuration_profile_id is not None:
             pulumi.set(__self__, "desktop_configuration_profile_id", desktop_configuration_profile_id)
         if disabled is not None:
@@ -207,6 +207,8 @@ class UserArgs:
             pulumi.set(__self__, "filesystem_layout", filesystem_layout)
         if ftp_permission is not None:
             pulumi.set(__self__, "ftp_permission", ftp_permission)
+        if ftp_tls_session_reuse_required is not None:
+            pulumi.set(__self__, "ftp_tls_session_reuse_required", ftp_tls_session_reuse_required)
         if grant_permission is not None:
             pulumi.set(__self__, "grant_permission", grant_permission)
         if group_id is not None:
@@ -255,6 +257,8 @@ class UserArgs:
             pulumi.set(__self__, "password_confirmation", password_confirmation)
         if password_validity_days is not None:
             pulumi.set(__self__, "password_validity_days", password_validity_days)
+        if preferred_workspace_id is not None:
+            pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if primary_group_id is not None:
             pulumi.set(__self__, "primary_group_id", primary_group_id)
         if readonly_site_admin is not None:
@@ -485,18 +489,6 @@ class UserArgs:
         pulumi.set(self, "dav_permission", value)
 
     @_builtins.property
-    @pulumi.getter(name="defaultWorkspaceId")
-    def default_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Workspace ID the user should land in by default when more than one Workspace is available.
-        """
-        return pulumi.get(self, "default_workspace_id")
-
-    @default_workspace_id.setter
-    def default_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "default_workspace_id", value)
-
-    @_builtins.property
     @pulumi.getter(name="desktopConfigurationProfileId")
     def desktop_configuration_profile_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -555,6 +547,18 @@ class UserArgs:
     @ftp_permission.setter
     def ftp_permission(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ftp_permission", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ftpTlsSessionReuseRequired")
+    def ftp_tls_session_reuse_required(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+        """
+        return pulumi.get(self, "ftp_tls_session_reuse_required")
+
+    @ftp_tls_session_reuse_required.setter
+    def ftp_tls_session_reuse_required(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ftp_tls_session_reuse_required", value)
 
     @_builtins.property
     @pulumi.getter(name="grantPermission")
@@ -850,6 +854,18 @@ class UserArgs:
         pulumi.set(self, "password_validity_days", value)
 
     @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Workspace ID the user should land in by default when more than one Workspace is available.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @preferred_workspace_id.setter
+    def preferred_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preferred_workspace_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="primaryGroupId")
     def primary_group_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -1138,7 +1154,6 @@ class _UserState:
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  dav_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  days_remaining_until_password_expire: pulumi.Input[Optional[_builtins.int]] = None,
-                 default_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  desktop_configuration_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  disabled_expired_or_inactive: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1147,6 +1162,7 @@ class _UserState:
                  filesystem_layout: pulumi.Input[Optional[_builtins.str]] = None,
                  first_login_at: pulumi.Input[Optional[_builtins.str]] = None,
                  ftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.str]] = None,
                  grant_permission: pulumi.Input[Optional[_builtins.str]] = None,
                  group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  group_ids: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1186,6 +1202,7 @@ class _UserState:
                  password_expired: pulumi.Input[Optional[_builtins.bool]] = None,
                  password_set_at: pulumi.Input[Optional[_builtins.str]] = None,
                  password_validity_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  primary_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  public_keys_count: pulumi.Input[Optional[_builtins.int]] = None,
                  readonly_site_admin: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1241,7 +1258,6 @@ class _UserState:
         :param pulumi.Input[_builtins.str] created_at: When this user was created
         :param pulumi.Input[_builtins.bool] dav_permission: Can the user connect with WebDAV?
         :param pulumi.Input[_builtins.int] days_remaining_until_password_expire: Number of days remaining until password expires
-        :param pulumi.Input[_builtins.int] default_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] desktop_configuration_profile_id: Desktop Configuration Profile ID assigned directly to this user, if any.
         :param pulumi.Input[_builtins.bool] disabled: Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
         :param pulumi.Input[_builtins.bool] disabled_expired_or_inactive: Computed property that returns true if user disabled or expired or inactive.
@@ -1250,6 +1266,7 @@ class _UserState:
         :param pulumi.Input[_builtins.str] filesystem_layout: File system layout
         :param pulumi.Input[_builtins.str] first_login_at: User's first login time
         :param pulumi.Input[_builtins.bool] ftp_permission: Can the user access with FTP/FTPS?
+        :param pulumi.Input[_builtins.str] ftp_tls_session_reuse_required: FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
         :param pulumi.Input[_builtins.str] grant_permission: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
         :param pulumi.Input[_builtins.int] group_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -1294,6 +1311,7 @@ class _UserState:
         :param pulumi.Input[_builtins.bool] password_expired: Is user's password expired?
         :param pulumi.Input[_builtins.str] password_set_at: Last time the user's password was set
         :param pulumi.Input[_builtins.int] password_validity_days: Number of days to allow user to use the same password
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] primary_group_id: Primary group ID for Group Admin scoping
         :param pulumi.Input[_builtins.int] public_keys_count: Number of public keys associated with this user
         :param pulumi.Input[_builtins.bool] readonly_site_admin: Is the user an allowed to view all (non-billing) site configuration for this site?
@@ -1364,8 +1382,6 @@ class _UserState:
             pulumi.set(__self__, "dav_permission", dav_permission)
         if days_remaining_until_password_expire is not None:
             pulumi.set(__self__, "days_remaining_until_password_expire", days_remaining_until_password_expire)
-        if default_workspace_id is not None:
-            pulumi.set(__self__, "default_workspace_id", default_workspace_id)
         if desktop_configuration_profile_id is not None:
             pulumi.set(__self__, "desktop_configuration_profile_id", desktop_configuration_profile_id)
         if disabled is not None:
@@ -1382,6 +1398,8 @@ class _UserState:
             pulumi.set(__self__, "first_login_at", first_login_at)
         if ftp_permission is not None:
             pulumi.set(__self__, "ftp_permission", ftp_permission)
+        if ftp_tls_session_reuse_required is not None:
+            pulumi.set(__self__, "ftp_tls_session_reuse_required", ftp_tls_session_reuse_required)
         if grant_permission is not None:
             pulumi.set(__self__, "grant_permission", grant_permission)
         if group_id is not None:
@@ -1460,6 +1478,8 @@ class _UserState:
             pulumi.set(__self__, "password_set_at", password_set_at)
         if password_validity_days is not None:
             pulumi.set(__self__, "password_validity_days", password_validity_days)
+        if preferred_workspace_id is not None:
+            pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if primary_group_id is not None:
             pulumi.set(__self__, "primary_group_id", primary_group_id)
         if public_keys_count is not None:
@@ -1772,18 +1792,6 @@ class _UserState:
         pulumi.set(self, "days_remaining_until_password_expire", value)
 
     @_builtins.property
-    @pulumi.getter(name="defaultWorkspaceId")
-    def default_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Workspace ID the user should land in by default when more than one Workspace is available.
-        """
-        return pulumi.get(self, "default_workspace_id")
-
-    @default_workspace_id.setter
-    def default_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "default_workspace_id", value)
-
-    @_builtins.property
     @pulumi.getter(name="desktopConfigurationProfileId")
     def desktop_configuration_profile_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -1878,6 +1886,18 @@ class _UserState:
     @ftp_permission.setter
     def ftp_permission(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ftp_permission", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ftpTlsSessionReuseRequired")
+    def ftp_tls_session_reuse_required(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+        """
+        return pulumi.get(self, "ftp_tls_session_reuse_required")
+
+    @ftp_tls_session_reuse_required.setter
+    def ftp_tls_session_reuse_required(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ftp_tls_session_reuse_required", value)
 
     @_builtins.property
     @pulumi.getter(name="grantPermission")
@@ -2353,6 +2373,18 @@ class _UserState:
         pulumi.set(self, "password_validity_days", value)
 
     @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Workspace ID the user should land in by default when more than one Workspace is available.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @preferred_workspace_id.setter
+    def preferred_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preferred_workspace_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="primaryGroupId")
     def primary_group_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -2697,12 +2729,12 @@ class User(pulumi.CustomResource):
                  change_password_confirmation: pulumi.Input[Optional[_builtins.str]] = None,
                  company: pulumi.Input[Optional[_builtins.str]] = None,
                  dav_permission: pulumi.Input[Optional[_builtins.bool]] = None,
-                 default_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  desktop_configuration_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  filesystem_layout: pulumi.Input[Optional[_builtins.str]] = None,
                  ftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.str]] = None,
                  grant_permission: pulumi.Input[Optional[_builtins.str]] = None,
                  group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  group_ids: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2727,6 +2759,7 @@ class User(pulumi.CustomResource):
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_confirmation: pulumi.Input[Optional[_builtins.str]] = None,
                  password_validity_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  primary_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  readonly_site_admin: pulumi.Input[Optional[_builtins.bool]] = None,
                  receive_admin_alerts: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2793,7 +2826,7 @@ class User(pulumi.CustomResource):
             bypass_site_allowed_ips=False,
             dav_permission=True,
             desktop_configuration_profile_id=1,
-            default_workspace_id=1,
+            preferred_workspace_id=1,
             disabled=True,
             filesystem_layout="site_root",
             ftp_permission=True,
@@ -2830,6 +2863,7 @@ class User(pulumi.CustomResource):
             site_admin=True,
             skip_welcome_screen=True,
             ssl_required="always_require",
+            ftp_tls_session_reuse_required="use_system_setting",
             sso_strategy_id=1,
             require2fa="always_require",
             tags="example",
@@ -2873,12 +2907,12 @@ class User(pulumi.CustomResource):
                Optional, but if provided, we will ensure that it matches the value sent in <span pulumi-lang-nodejs="`changePassword`" pulumi-lang-dotnet="`ChangePassword`" pulumi-lang-go="`changePassword`" pulumi-lang-python="`change_password`" pulumi-lang-yaml="`changePassword`" pulumi-lang-java="`changePassword`" pulumi-lang-hcl="`change_password`">`changePassword`</span>.
         :param pulumi.Input[_builtins.str] company: User's company
         :param pulumi.Input[_builtins.bool] dav_permission: Can the user connect with WebDAV?
-        :param pulumi.Input[_builtins.int] default_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] desktop_configuration_profile_id: Desktop Configuration Profile ID assigned directly to this user, if any.
         :param pulumi.Input[_builtins.bool] disabled: Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
         :param pulumi.Input[_builtins.str] email: User email address
         :param pulumi.Input[_builtins.str] filesystem_layout: File system layout
         :param pulumi.Input[_builtins.bool] ftp_permission: Can the user access with FTP/FTPS?
+        :param pulumi.Input[_builtins.str] ftp_tls_session_reuse_required: FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
         :param pulumi.Input[_builtins.str] grant_permission: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
         :param pulumi.Input[_builtins.int] group_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -2908,6 +2942,7 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] password_confirmation: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Optional, but if provided, we will ensure that it matches the value sent in <span pulumi-lang-nodejs="`password`" pulumi-lang-dotnet="`Password`" pulumi-lang-go="`password`" pulumi-lang-python="`password`" pulumi-lang-yaml="`password`" pulumi-lang-java="`password`" pulumi-lang-hcl="`password`">`password`</span>.
         :param pulumi.Input[_builtins.int] password_validity_days: Number of days to allow user to use the same password
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] primary_group_id: Primary group ID for Group Admin scoping
         :param pulumi.Input[_builtins.bool] readonly_site_admin: Is the user an allowed to view all (non-billing) site configuration for this site?
         :param pulumi.Input[_builtins.bool] receive_admin_alerts: Deprecated. Use<span pulumi-lang-nodejs=" notifyOnAllSiteWarnings " pulumi-lang-dotnet=" NotifyOnAllSiteWarnings " pulumi-lang-go=" notifyOnAllSiteWarnings " pulumi-lang-python=" notify_on_all_site_warnings " pulumi-lang-yaml=" notifyOnAllSiteWarnings " pulumi-lang-java=" notifyOnAllSiteWarnings " pulumi-lang-hcl=" notify_on_all_site_warnings "> notifyOnAllSiteWarnings </span>and granular failure notification preferences instead.
@@ -2980,7 +3015,7 @@ class User(pulumi.CustomResource):
             bypass_site_allowed_ips=False,
             dav_permission=True,
             desktop_configuration_profile_id=1,
-            default_workspace_id=1,
+            preferred_workspace_id=1,
             disabled=True,
             filesystem_layout="site_root",
             ftp_permission=True,
@@ -3017,6 +3052,7 @@ class User(pulumi.CustomResource):
             site_admin=True,
             skip_welcome_screen=True,
             ssl_required="always_require",
+            ftp_tls_session_reuse_required="use_system_setting",
             sso_strategy_id=1,
             require2fa="always_require",
             tags="example",
@@ -3069,12 +3105,12 @@ class User(pulumi.CustomResource):
                  change_password_confirmation: pulumi.Input[Optional[_builtins.str]] = None,
                  company: pulumi.Input[Optional[_builtins.str]] = None,
                  dav_permission: pulumi.Input[Optional[_builtins.bool]] = None,
-                 default_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  desktop_configuration_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  filesystem_layout: pulumi.Input[Optional[_builtins.str]] = None,
                  ftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.str]] = None,
                  grant_permission: pulumi.Input[Optional[_builtins.str]] = None,
                  group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  group_ids: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3099,6 +3135,7 @@ class User(pulumi.CustomResource):
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_confirmation: pulumi.Input[Optional[_builtins.str]] = None,
                  password_validity_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  primary_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  readonly_site_admin: pulumi.Input[Optional[_builtins.bool]] = None,
                  receive_admin_alerts: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3145,12 +3182,12 @@ class User(pulumi.CustomResource):
             __props__.__dict__["change_password_confirmation"] = None if change_password_confirmation is None else pulumi.Output.secret(change_password_confirmation)
             __props__.__dict__["company"] = company
             __props__.__dict__["dav_permission"] = dav_permission
-            __props__.__dict__["default_workspace_id"] = default_workspace_id
             __props__.__dict__["desktop_configuration_profile_id"] = desktop_configuration_profile_id
             __props__.__dict__["disabled"] = disabled
             __props__.__dict__["email"] = email
             __props__.__dict__["filesystem_layout"] = filesystem_layout
             __props__.__dict__["ftp_permission"] = ftp_permission
+            __props__.__dict__["ftp_tls_session_reuse_required"] = ftp_tls_session_reuse_required
             __props__.__dict__["grant_permission"] = None if grant_permission is None else pulumi.Output.secret(grant_permission)
             __props__.__dict__["group_id"] = None if group_id is None else pulumi.Output.secret(group_id)
             __props__.__dict__["group_ids"] = group_ids
@@ -3175,6 +3212,7 @@ class User(pulumi.CustomResource):
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
             __props__.__dict__["password_confirmation"] = None if password_confirmation is None else pulumi.Output.secret(password_confirmation)
             __props__.__dict__["password_validity_days"] = password_validity_days
+            __props__.__dict__["preferred_workspace_id"] = preferred_workspace_id
             __props__.__dict__["primary_group_id"] = primary_group_id
             __props__.__dict__["readonly_site_admin"] = readonly_site_admin
             __props__.__dict__["receive_admin_alerts"] = receive_admin_alerts
@@ -3262,7 +3300,6 @@ class User(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             dav_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             days_remaining_until_password_expire: pulumi.Input[Optional[_builtins.int]] = None,
-            default_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             desktop_configuration_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             disabled_expired_or_inactive: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3271,6 +3308,7 @@ class User(pulumi.CustomResource):
             filesystem_layout: pulumi.Input[Optional[_builtins.str]] = None,
             first_login_at: pulumi.Input[Optional[_builtins.str]] = None,
             ftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
+            ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.str]] = None,
             grant_permission: pulumi.Input[Optional[_builtins.str]] = None,
             group_id: pulumi.Input[Optional[_builtins.int]] = None,
             group_ids: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3310,6 +3348,7 @@ class User(pulumi.CustomResource):
             password_expired: pulumi.Input[Optional[_builtins.bool]] = None,
             password_set_at: pulumi.Input[Optional[_builtins.str]] = None,
             password_validity_days: pulumi.Input[Optional[_builtins.int]] = None,
+            preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             primary_group_id: pulumi.Input[Optional[_builtins.int]] = None,
             public_keys_count: pulumi.Input[Optional[_builtins.int]] = None,
             readonly_site_admin: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3369,7 +3408,6 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: When this user was created
         :param pulumi.Input[_builtins.bool] dav_permission: Can the user connect with WebDAV?
         :param pulumi.Input[_builtins.int] days_remaining_until_password_expire: Number of days remaining until password expires
-        :param pulumi.Input[_builtins.int] default_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] desktop_configuration_profile_id: Desktop Configuration Profile ID assigned directly to this user, if any.
         :param pulumi.Input[_builtins.bool] disabled: Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
         :param pulumi.Input[_builtins.bool] disabled_expired_or_inactive: Computed property that returns true if user disabled or expired or inactive.
@@ -3378,6 +3416,7 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] filesystem_layout: File system layout
         :param pulumi.Input[_builtins.str] first_login_at: User's first login time
         :param pulumi.Input[_builtins.bool] ftp_permission: Can the user access with FTP/FTPS?
+        :param pulumi.Input[_builtins.str] ftp_tls_session_reuse_required: FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
         :param pulumi.Input[_builtins.str] grant_permission: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
         :param pulumi.Input[_builtins.int] group_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -3422,6 +3461,7 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] password_expired: Is user's password expired?
         :param pulumi.Input[_builtins.str] password_set_at: Last time the user's password was set
         :param pulumi.Input[_builtins.int] password_validity_days: Number of days to allow user to use the same password
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Workspace ID the user should land in by default when more than one Workspace is available.
         :param pulumi.Input[_builtins.int] primary_group_id: Primary group ID for Group Admin scoping
         :param pulumi.Input[_builtins.int] public_keys_count: Number of public keys associated with this user
         :param pulumi.Input[_builtins.bool] readonly_site_admin: Is the user an allowed to view all (non-billing) site configuration for this site?
@@ -3475,7 +3515,6 @@ class User(pulumi.CustomResource):
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["dav_permission"] = dav_permission
         __props__.__dict__["days_remaining_until_password_expire"] = days_remaining_until_password_expire
-        __props__.__dict__["default_workspace_id"] = default_workspace_id
         __props__.__dict__["desktop_configuration_profile_id"] = desktop_configuration_profile_id
         __props__.__dict__["disabled"] = disabled
         __props__.__dict__["disabled_expired_or_inactive"] = disabled_expired_or_inactive
@@ -3484,6 +3523,7 @@ class User(pulumi.CustomResource):
         __props__.__dict__["filesystem_layout"] = filesystem_layout
         __props__.__dict__["first_login_at"] = first_login_at
         __props__.__dict__["ftp_permission"] = ftp_permission
+        __props__.__dict__["ftp_tls_session_reuse_required"] = ftp_tls_session_reuse_required
         __props__.__dict__["grant_permission"] = grant_permission
         __props__.__dict__["group_id"] = group_id
         __props__.__dict__["group_ids"] = group_ids
@@ -3523,6 +3563,7 @@ class User(pulumi.CustomResource):
         __props__.__dict__["password_expired"] = password_expired
         __props__.__dict__["password_set_at"] = password_set_at
         __props__.__dict__["password_validity_days"] = password_validity_days
+        __props__.__dict__["preferred_workspace_id"] = preferred_workspace_id
         __props__.__dict__["primary_group_id"] = primary_group_id
         __props__.__dict__["public_keys_count"] = public_keys_count
         __props__.__dict__["readonly_site_admin"] = readonly_site_admin
@@ -3576,7 +3617,6 @@ class User(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             dav_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             days_remaining_until_password_expire: pulumi.Input[Optional[_builtins.int]] = None,
-            default_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             desktop_configuration_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             disabled_expired_or_inactive: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3585,6 +3625,7 @@ class User(pulumi.CustomResource):
             filesystem_layout: pulumi.Input[Optional[_builtins.str]] = None,
             first_login_at: pulumi.Input[Optional[_builtins.str]] = None,
             ftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
+            ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.str]] = None,
             grant_permission: pulumi.Input[Optional[_builtins.str]] = None,
             group_id: pulumi.Input[Optional[_builtins.int]] = None,
             group_ids: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3624,6 +3665,7 @@ class User(pulumi.CustomResource):
             password_expired: pulumi.Input[Optional[_builtins.bool]] = None,
             password_set_at: pulumi.Input[Optional[_builtins.str]] = None,
             password_validity_days: pulumi.Input[Optional[_builtins.int]] = None,
+            preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             primary_group_id: pulumi.Input[Optional[_builtins.int]] = None,
             public_keys_count: pulumi.Input[Optional[_builtins.int]] = None,
             readonly_site_admin: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3673,7 +3715,6 @@ class User(pulumi.CustomResource):
         __props__["createdAt"] = created_at
         __props__["davPermission"] = dav_permission
         __props__["daysRemainingUntilPasswordExpire"] = days_remaining_until_password_expire
-        __props__["defaultWorkspaceId"] = default_workspace_id
         __props__["desktopConfigurationProfileId"] = desktop_configuration_profile_id
         __props__["disabled"] = disabled
         __props__["disabledExpiredOrInactive"] = disabled_expired_or_inactive
@@ -3682,6 +3723,7 @@ class User(pulumi.CustomResource):
         __props__["filesystemLayout"] = filesystem_layout
         __props__["firstLoginAt"] = first_login_at
         __props__["ftpPermission"] = ftp_permission
+        __props__["ftpTlsSessionReuseRequired"] = ftp_tls_session_reuse_required
         __props__["grantPermission"] = grant_permission
         __props__["groupId"] = group_id
         __props__["groupIds"] = group_ids
@@ -3721,6 +3763,7 @@ class User(pulumi.CustomResource):
         __props__["passwordExpired"] = password_expired
         __props__["passwordSetAt"] = password_set_at
         __props__["passwordValidityDays"] = password_validity_days
+        __props__["preferredWorkspaceId"] = preferred_workspace_id
         __props__["primaryGroupId"] = primary_group_id
         __props__["publicKeysCount"] = public_keys_count
         __props__["readonlySiteAdmin"] = readonly_site_admin
@@ -3923,14 +3966,6 @@ class User(pulumi.CustomResource):
         return pulumi.get(self, "days_remaining_until_password_expire")
 
     @_builtins.property
-    @pulumi.getter(name="defaultWorkspaceId")
-    def default_workspace_id(self) -> pulumi.Output[_builtins.int]:
-        """
-        Workspace ID the user should land in by default when more than one Workspace is available.
-        """
-        return pulumi.get(self, "default_workspace_id")
-
-    @_builtins.property
     @pulumi.getter(name="desktopConfigurationProfileId")
     def desktop_configuration_profile_id(self) -> pulumi.Output[_builtins.int]:
         """
@@ -3993,6 +4028,14 @@ class User(pulumi.CustomResource):
         Can the user access with FTP/FTPS?
         """
         return pulumi.get(self, "ftp_permission")
+
+    @_builtins.property
+    @pulumi.getter(name="ftpTlsSessionReuseRequired")
+    def ftp_tls_session_reuse_required(self) -> pulumi.Output[_builtins.str]:
+        """
+        FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+        """
+        return pulumi.get(self, "ftp_tls_session_reuse_required")
 
     @_builtins.property
     @pulumi.getter(name="grantPermission")
@@ -4310,6 +4353,14 @@ class User(pulumi.CustomResource):
         Number of days to allow user to use the same password
         """
         return pulumi.get(self, "password_validity_days")
+
+    @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Output[_builtins.int]:
+        """
+        Workspace ID the user should land in by default when more than one Workspace is available.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
 
     @_builtins.property
     @pulumi.getter(name="primaryGroupId")

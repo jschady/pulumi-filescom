@@ -5,13 +5,15 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * A Form Field Set is a custom form to be used for bundle and inbox registrations.
+ * A Form Field Set is a custom form that can be used for Share Link and Inbox registrations, Partner Channel uploads, and Shared Workflows.
  *
  * Each Form Field Set contains one or more Form Fields. A form and all of its form fields are submitted in a single create request. The order of form fields in the array is the order they will be displayed.
  *
  * Once created, a form field set can then be associated with one or more bundle(s) and/or inbox(s). Once associated, you will be required to submit well-formatted form-data when creating a bundle-registration or inbox registration.
  *
  * Custom answers saved on a registration are saved as Custom Metadata on each file uploaded through that registration, with field labels as keys. This applies to existing registrations as well as new ones. Unanswered optional fields and values exceeding 1024 characters are omitted; the first 32 remaining answers in saved form-answer order are captured. Dates use YYYY-MM-DD. Existing answers with unavailable field definitions or unparseable dates are omitted. Built-in name, email, and company fields are excluded. Form answers take precedence over explicit upload metadata with matching keys, including keeping omitted answer labels absent.
+ *
+ * Multi-select answers are single CSV records without headers. The complete CSV value, including separators and quoting, counts toward the 1024-character limit. An oversized answer is omitted in full rather than capturing only some selections.
  *
  * Enable<span pulumi-lang-nodejs=" requireCompleteMetadataCapture " pulumi-lang-dotnet=" RequireCompleteMetadataCapture " pulumi-lang-go=" requireCompleteMetadataCapture " pulumi-lang-python=" require_complete_metadata_capture " pulumi-lang-yaml=" requireCompleteMetadataCapture " pulumi-lang-java=" requireCompleteMetadataCapture " pulumi-lang-hcl=" require_complete_metadata_capture "> requireCompleteMetadataCapture </span>to reject answers exceeding these value or count limits instead of omitting them. Uploaded files use the labels and answers accepted at registration even if the form is edited later.
  *
@@ -105,7 +107,7 @@ export class FormFieldSet extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly formLayouts: pulumi.Output<number[]>;
     /**
-     * Form Field Set is in use by an active Inbox / Bundle / Inbox Registration / Bundle Registration
+     * Form Field Set is in use by an active Inbox, Share Link, Partner Channel upload destination, or Shared Trigger.
      */
     declare public /*out*/ readonly inUse: pulumi.Output<boolean>;
     /**
@@ -195,7 +197,7 @@ export interface FormFieldSetState {
      */
     formLayouts?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
-     * Form Field Set is in use by an active Inbox / Bundle / Inbox Registration / Bundle Registration
+     * Form Field Set is in use by an active Inbox, Share Link, Partner Channel upload destination, or Shared Trigger.
      */
     inUse?: pulumi.Input<boolean | undefined>;
     /**

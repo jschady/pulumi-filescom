@@ -67,6 +67,10 @@ export interface GetSiteResult {
      */
     readonly allowUserLevelAllowedIpOverride: boolean;
     /**
+     * Allow per-user overrides of the FTP TLS session reuse requirement?
+     */
+    readonly allowUserLevelFtpTlsSessionReuseOverride: boolean;
+    /**
      * Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
      */
     readonly allowUserLevelSslOverride: boolean;
@@ -126,6 +130,10 @@ export interface GetSiteResult {
      * Site-wide Bundle expiration in days
      */
     readonly bundleExpiration: number;
+    /**
+     * Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+     */
+    readonly bundleMaxUses: number;
     /**
      * Custom error message to show when bundle is not found.
      */
@@ -239,6 +247,10 @@ export interface GetSiteResult {
      */
     readonly customNamespace: boolean;
     /**
+     * Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+     */
+    readonly dangerouslyUseCustomDomainForTransferUrls: boolean;
+    /**
      * Is WebDAV enabled?
      */
     readonly davEnabled: boolean;
@@ -334,6 +346,10 @@ export interface GetSiteResult {
      * Is FTP enabled?
      */
     readonly ftpEnabled: boolean;
+    /**
+     * Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+     */
+    readonly ftpTlsSessionReuseRequired: boolean;
     /**
      * Allow group admins to create users in their groups
      */
@@ -763,7 +779,7 @@ export interface GetSiteResult {
      */
     readonly welcomeCustomText: string;
     /**
-     * Include this email in welcome emails if enabled
+     * Copy welcome emails to this address when the email contains neither a create-password link nor a password.
      */
     readonly welcomeEmailCc: string;
     /**

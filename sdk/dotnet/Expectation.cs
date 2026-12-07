@@ -121,12 +121,24 @@ namespace Jschady.Filescom
     ///             3,
     ///             5,
     ///         },
+    ///         ScheduleIntervalMinutes = 15,
     ///         ScheduleTimesOfDays = new[]
     ///         {
     ///             "06:00",
     ///         },
     ///         ScheduleTimeZone = "UTC",
     ///         HolidayRegion = "us",
+    ///         ScheduleTimeExceptions = new[]
+    ///         {
+    ///             new Filescom.Inputs.ExpectationScheduleTimeExceptionArgs
+    ///             {
+    ///                 HolidayRegion = "value",
+    ///                 TimesOfDay = new[]
+    ///                 {
+    ///                     "value",
+    ///                 },
+    ///             },
+    ///         },
     ///         LookbackInterval = 3600,
     ///         LateAcceptanceInterval = 900,
     ///         InactivityInterval = 300,
@@ -293,6 +305,18 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("scheduleId")]
         public Output<int> ScheduleId { get; private set; } = null!;
+
+        /// <summary>
+        /// Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;.
+        /// </summary>
+        [Output("scheduleIntervalMinutes")]
+        public Output<int> ScheduleIntervalMinutes { get; private set; } = null!;
+
+        /// <summary>
+        /// Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+        /// </summary>
+        [Output("scheduleTimeExceptions")]
+        public Output<ImmutableArray<Outputs.ExpectationScheduleTimeException>> ScheduleTimeExceptions { get; private set; } = null!;
 
         /// <summary>
         /// Time zone used by the Expectation schedule.
@@ -486,6 +510,24 @@ namespace Jschady.Filescom
         public Input<int>? ScheduleId { get; set; }
 
         /// <summary>
+        /// Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;.
+        /// </summary>
+        [Input("scheduleIntervalMinutes")]
+        public Input<int>? ScheduleIntervalMinutes { get; set; }
+
+        [Input("scheduleTimeExceptions")]
+        private InputList<Inputs.ExpectationScheduleTimeExceptionArgs>? _scheduleTimeExceptions;
+
+        /// <summary>
+        /// Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+        /// </summary>
+        public InputList<Inputs.ExpectationScheduleTimeExceptionArgs> ScheduleTimeExceptions
+        {
+            get => _scheduleTimeExceptions ?? (_scheduleTimeExceptions = new InputList<Inputs.ExpectationScheduleTimeExceptionArgs>());
+            set => _scheduleTimeExceptions = value;
+        }
+
+        /// <summary>
         /// Time zone used by the Expectation schedule.
         /// </summary>
         [Input("scheduleTimeZone")]
@@ -672,6 +714,24 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("scheduleId")]
         public Input<int>? ScheduleId { get; set; }
+
+        /// <summary>
+        /// Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;.
+        /// </summary>
+        [Input("scheduleIntervalMinutes")]
+        public Input<int>? ScheduleIntervalMinutes { get; set; }
+
+        [Input("scheduleTimeExceptions")]
+        private InputList<Inputs.ExpectationScheduleTimeExceptionGetArgs>? _scheduleTimeExceptions;
+
+        /// <summary>
+        /// Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+        /// </summary>
+        public InputList<Inputs.ExpectationScheduleTimeExceptionGetArgs> ScheduleTimeExceptions
+        {
+            get => _scheduleTimeExceptions ?? (_scheduleTimeExceptions = new InputList<Inputs.ExpectationScheduleTimeExceptionGetArgs>());
+            set => _scheduleTimeExceptions = value;
+        }
 
         /// <summary>
         /// Time zone used by the Expectation schedule.

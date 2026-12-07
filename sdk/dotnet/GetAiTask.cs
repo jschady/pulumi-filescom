@@ -442,6 +442,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly int ScheduleId;
         /// <summary>
+        /// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;.
+        /// </summary>
+        public readonly int ScheduleIntervalMinutes;
+        /// <summary>
         /// Time zone used by the AI Task schedule.
         /// </summary>
         public readonly string ScheduleTimeZone;
@@ -506,6 +510,8 @@ namespace Jschady.Filescom
 
             int scheduleId,
 
+            int scheduleIntervalMinutes,
+
             string scheduleTimeZone,
 
             ImmutableArray<string> scheduleTimesOfDays,
@@ -537,6 +543,7 @@ namespace Jschady.Filescom
             RecurringDays = recurringDays;
             ScheduleDaysOfWeeks = scheduleDaysOfWeeks;
             ScheduleId = scheduleId;
+            ScheduleIntervalMinutes = scheduleIntervalMinutes;
             ScheduleTimeZone = scheduleTimeZone;
             ScheduleTimesOfDays = scheduleTimesOfDays;
             Source = source;
