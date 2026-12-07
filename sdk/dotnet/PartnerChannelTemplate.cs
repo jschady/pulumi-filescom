@@ -39,6 +39,14 @@ namespace Jschady.Filescom
     ///         {
     ///             "claims/received",
     ///         },
+    ///         FromPartnerUploadForms = new[]
+    ///         {
+    ///             
+    ///             {
+    ///                 { "path", "reports/monthly" },
+    ///                 { "formFieldSetId", 1 },
+    ///             },
+    ///         },
     ///         FromPartnerRoutePathPattern = "processing/{{partner_name}}/from-partner",
     ///         ToPartnerFolderName = "outgoing",
     ///         ToPartnerManagedFolderPaths = new[]
@@ -103,6 +111,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("fromPartnerRoutePathPattern")]
         public Output<string> FromPartnerRoutePathPattern { get; private set; } = null!;
+
+        /// <summary>
+        /// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+        /// </summary>
+        [Output("fromPartnerUploadForms")]
+        public Output<object> FromPartnerUploadForms { get; private set; } = null!;
 
         /// <summary>
         /// The name of the Partner Channel Template.
@@ -224,6 +238,12 @@ namespace Jschady.Filescom
         public Input<string>? FromPartnerRoutePathPattern { get; set; }
 
         /// <summary>
+        /// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+        /// </summary>
+        [Input("fromPartnerUploadForms")]
+        public Input<object>? FromPartnerUploadForms { get; set; }
+
+        /// <summary>
         /// The name of the Partner Channel Template.
         /// </summary>
         [Input("name")]
@@ -320,6 +340,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("fromPartnerRoutePathPattern")]
         public Input<string>? FromPartnerRoutePathPattern { get; set; }
+
+        /// <summary>
+        /// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+        /// </summary>
+        [Input("fromPartnerUploadForms")]
+        public Input<object>? FromPartnerUploadForms { get; set; }
 
         /// <summary>
         /// The name of the Partner Channel Template.

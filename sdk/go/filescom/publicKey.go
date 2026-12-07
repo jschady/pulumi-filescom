@@ -16,6 +16,8 @@ import (
 //
 // When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
 //
+// Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
+//
 // Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 //
 // When generating new SSH keys, here are the available options: Files.com supports multiple SSH key algorithms: RSA (default 4096 bits, range 1024-4096 in 8-bit increments), DSA (1024 bits only), Ed25519 (256 bits), and ECDSA (256, 384, or 521 bits). When generating keys, the system uses these default lengths unless a specific length is specified.
@@ -89,7 +91,7 @@ type PublicKey struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Password for the private key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
 	GeneratePrivateKeyPassword pulumi.StringPtrOutput `pulumi:"generatePrivateKeyPassword"`
-	// Only returned when generating keys. Private key generated for the user.
+	// Available for 60 minutes after key creation, only to the API key or login session that requested generation.
 	GeneratedPrivateKey pulumi.StringOutput `pulumi:"generatedPrivateKey"`
 	// Only returned when generating keys. Public key generated for the user.
 	GeneratedPublicKey pulumi.StringOutput `pulumi:"generatedPublicKey"`
@@ -189,7 +191,7 @@ type publicKeyState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Password for the private key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
 	GeneratePrivateKeyPassword *string `pulumi:"generatePrivateKeyPassword"`
-	// Only returned when generating keys. Private key generated for the user.
+	// Available for 60 minutes after key creation, only to the API key or login session that requested generation.
 	GeneratedPrivateKey *string `pulumi:"generatedPrivateKey"`
 	// Only returned when generating keys. Public key generated for the user.
 	GeneratedPublicKey *string `pulumi:"generatedPublicKey"`
@@ -233,7 +235,7 @@ type PublicKeyState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Password for the private key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
 	GeneratePrivateKeyPassword pulumi.StringPtrInput
-	// Only returned when generating keys. Private key generated for the user.
+	// Available for 60 minutes after key creation, only to the API key or login session that requested generation.
 	GeneratedPrivateKey pulumi.StringPtrInput
 	// Only returned when generating keys. Public key generated for the user.
 	GeneratedPublicKey pulumi.StringPtrInput
@@ -445,7 +447,7 @@ func (o PublicKeyOutput) GeneratePrivateKeyPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PublicKey) pulumi.StringPtrOutput { return v.GeneratePrivateKeyPassword }).(pulumi.StringPtrOutput)
 }
 
-// Only returned when generating keys. Private key generated for the user.
+// Available for 60 minutes after key creation, only to the API key or login session that requested generation.
 func (o PublicKeyOutput) GeneratedPrivateKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *PublicKey) pulumi.StringOutput { return v.GeneratedPrivateKey }).(pulumi.StringOutput)
 }

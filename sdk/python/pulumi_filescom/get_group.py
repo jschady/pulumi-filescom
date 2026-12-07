@@ -26,7 +26,7 @@ class GetGroupResult:
     """
     A collection of values returned by getGroup.
     """
-    def __init__(__self__, admin_ids=None, ai_assistant_personality_id=None, allowed_ips=None, dav_permission=None, desktop_configuration_profile_id=None, ftp_permission=None, id=None, integration_centric_profile_id=None, name=None, notes=None, restapi_permission=None, s3_compatible_endpoint_permission=None, sftp_permission=None, site_id=None, user_ids=None, usernames=None, workspace_id=None):
+    def __init__(__self__, admin_ids=None, ai_assistant_personality_id=None, allowed_ips=None, dav_permission=None, desktop_configuration_profile_id=None, ftp_permission=None, id=None, integration_centric_profile_id=None, name=None, notes=None, preferred_workspace_id=None, restapi_permission=None, s3_compatible_endpoint_permission=None, sftp_permission=None, site_id=None, user_ids=None, usernames=None, workspace_id=None):
         if admin_ids and not isinstance(admin_ids, str):
             raise TypeError("Expected argument 'admin_ids' to be a str")
         pulumi.set(__self__, "admin_ids", admin_ids)
@@ -57,6 +57,9 @@ class GetGroupResult:
         if notes and not isinstance(notes, str):
             raise TypeError("Expected argument 'notes' to be a str")
         pulumi.set(__self__, "notes", notes)
+        if preferred_workspace_id and not isinstance(preferred_workspace_id, int):
+            raise TypeError("Expected argument 'preferred_workspace_id' to be a int")
+        pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if restapi_permission and not isinstance(restapi_permission, bool):
             raise TypeError("Expected argument 'restapi_permission' to be a bool")
         pulumi.set(__self__, "restapi_permission", restapi_permission)
@@ -160,6 +163,14 @@ class GetGroupResult:
         return pulumi.get(self, "notes")
 
     @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> _builtins.int:
+        """
+        Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @_builtins.property
     @pulumi.getter(name="restapiPermission")
     def restapi_permission(self) -> _builtins.bool:
         """
@@ -232,6 +243,7 @@ class AwaitableGetGroupResult(GetGroupResult):
             integration_centric_profile_id=self.integration_centric_profile_id,
             name=self.name,
             notes=self.notes,
+            preferred_workspace_id=self.preferred_workspace_id,
             restapi_permission=self.restapi_permission,
             s3_compatible_endpoint_permission=self.s3_compatible_endpoint_permission,
             sftp_permission=self.sftp_permission,
@@ -283,6 +295,7 @@ def get_group(id: Optional[_builtins.int] = None,
         integration_centric_profile_id=pulumi.get(__ret__, 'integration_centric_profile_id'),
         name=pulumi.get(__ret__, 'name'),
         notes=pulumi.get(__ret__, 'notes'),
+        preferred_workspace_id=pulumi.get(__ret__, 'preferred_workspace_id'),
         restapi_permission=pulumi.get(__ret__, 'restapi_permission'),
         s3_compatible_endpoint_permission=pulumi.get(__ret__, 's3_compatible_endpoint_permission'),
         sftp_permission=pulumi.get(__ret__, 'sftp_permission'),
@@ -331,6 +344,7 @@ def get_group_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
         integration_centric_profile_id=pulumi.get(__response__, 'integration_centric_profile_id'),
         name=pulumi.get(__response__, 'name'),
         notes=pulumi.get(__response__, 'notes'),
+        preferred_workspace_id=pulumi.get(__response__, 'preferred_workspace_id'),
         restapi_permission=pulumi.get(__response__, 'restapi_permission'),
         s3_compatible_endpoint_permission=pulumi.get(__response__, 's3_compatible_endpoint_permission'),
         sftp_permission=pulumi.get(__response__, 'sftp_permission'),

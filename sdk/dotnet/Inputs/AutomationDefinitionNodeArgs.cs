@@ -13,11 +13,17 @@ namespace Jschady.Filescom.Inputs
 
     public sealed class AutomationDefinitionNodeArgs : global::Pulumi.ResourceArgs
     {
+        [Input("addUserToGroup")]
+        public Input<Inputs.AutomationDefinitionNodeAddUserToGroupArgs>? AddUserToGroup { get; set; }
+
         [Input("agentCompute")]
         public Input<Inputs.AutomationDefinitionNodeAgentComputeArgs>? AgentCompute { get; set; }
 
         [Input("aggregate")]
         public Input<Inputs.AutomationDefinitionNodeAggregateArgs>? Aggregate { get; set; }
+
+        [Input("applicationAction")]
+        public Input<Inputs.AutomationDefinitionNodeApplicationActionArgs>? ApplicationAction { get; set; }
 
         [Input("as2Send")]
         public Input<Inputs.AutomationDefinitionNodeAs2SendArgs>? As2Send { get; set; }
@@ -27,6 +33,18 @@ namespace Jschady.Filescom.Inputs
 
         [Input("createFolder")]
         public Input<Inputs.AutomationDefinitionNodeCreateFolderArgs>? CreateFolder { get; set; }
+
+        [Input("createGroup")]
+        public Input<Inputs.AutomationDefinitionNodeCreateGroupArgs>? CreateGroup { get; set; }
+
+        [Input("createPermission")]
+        public Input<Inputs.AutomationDefinitionNodeCreatePermissionArgs>? CreatePermission { get; set; }
+
+        [Input("createShareLink")]
+        public Input<Inputs.AutomationDefinitionNodeCreateShareLinkArgs>? CreateShareLink { get; set; }
+
+        [Input("createUser")]
+        public Input<Inputs.AutomationDefinitionNodeCreateUserArgs>? CreateUser { get; set; }
 
         [Input("deleteFile")]
         public Input<Inputs.AutomationDefinitionNodeDeleteFileArgs>? DeleteFile { get; set; }
@@ -40,11 +58,17 @@ namespace Jschady.Filescom.Inputs
         [Input("filter")]
         public Input<Inputs.AutomationDefinitionNodeFilterArgs>? Filter { get; set; }
 
+        [Input("forEach")]
+        public Input<Inputs.AutomationDefinitionNodeForEachArgs>? ForEach { get; set; }
+
         [Input("gpgDecrypt")]
         public Input<Inputs.AutomationDefinitionNodeGpgDecryptArgs>? GpgDecrypt { get; set; }
 
         [Input("gpgEncrypt")]
         public Input<Inputs.AutomationDefinitionNodeGpgEncryptArgs>? GpgEncrypt { get; set; }
+
+        [Input("httpRequest")]
+        public Input<Inputs.AutomationDefinitionNodeHttpRequestArgs>? HttpRequest { get; set; }
 
         [Input("if")]
         public Input<Inputs.AutomationDefinitionNodeIfArgs>? If { get; set; }
@@ -55,11 +79,26 @@ namespace Jschady.Filescom.Inputs
         [Input("importFile")]
         public Input<Inputs.AutomationDefinitionNodeImportFileArgs>? ImportFile { get; set; }
 
+        [Input("importIntoDatabase")]
+        public Input<Inputs.AutomationDefinitionNodeImportIntoDatabaseArgs>? ImportIntoDatabase { get; set; }
+
         [Input("join")]
         public Input<Inputs.AutomationDefinitionNodeJoinArgs>? Join { get; set; }
 
         [Input("moveFile")]
         public Input<Inputs.AutomationDefinitionNodeMoveFileArgs>? MoveFile { get; set; }
+
+        [Input("publishAmazonSns")]
+        public Input<Inputs.AutomationDefinitionNodePublishAmazonSnsArgs>? PublishAmazonSns { get; set; }
+
+        [Input("publishAmazonSqs")]
+        public Input<Inputs.AutomationDefinitionNodePublishAmazonSqsArgs>? PublishAmazonSqs { get; set; }
+
+        [Input("publishAzureServiceBus")]
+        public Input<Inputs.AutomationDefinitionNodePublishAzureServiceBusArgs>? PublishAzureServiceBus { get; set; }
+
+        [Input("publishGooglePubsub")]
+        public Input<Inputs.AutomationDefinitionNodePublishGooglePubsubArgs>? PublishGooglePubsub { get; set; }
 
         [Input("runAutomation")]
         public Input<Inputs.AutomationDefinitionNodeRunAutomationArgs>? RunAutomation { get; set; }
@@ -67,8 +106,14 @@ namespace Jschady.Filescom.Inputs
         [Input("runSync")]
         public Input<Inputs.AutomationDefinitionNodeRunSyncArgs>? RunSync { get; set; }
 
+        [Input("sendChatMessage")]
+        public Input<Inputs.AutomationDefinitionNodeSendChatMessageArgs>? SendChatMessage { get; set; }
+
         [Input("sendEmail")]
         public Input<Inputs.AutomationDefinitionNodeSendEmailArgs>? SendEmail { get; set; }
+
+        [Input("sendWebhook")]
+        public Input<Inputs.AutomationDefinitionNodeSendWebhookArgs>? SendWebhook { get; set; }
 
         [Input("setMetadata")]
         public Input<Inputs.AutomationDefinitionNodeSetMetadataArgs>? SetMetadata { get; set; }
@@ -93,6 +138,9 @@ namespace Jschady.Filescom.Inputs
 
         [Input("triggerScheduled")]
         public Input<Inputs.AutomationDefinitionNodeTriggerScheduledArgs>? TriggerScheduled { get; set; }
+
+        [Input("triggerShared")]
+        public Input<Inputs.AutomationDefinitionNodeTriggerSharedArgs>? TriggerShared { get; set; }
 
         [Input("triggerWebhook")]
         public Input<Inputs.AutomationDefinitionNodeTriggerWebhookArgs>? TriggerWebhook { get; set; }

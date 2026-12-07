@@ -40,25 +40,40 @@ export interface AutomationDefinitionEdge {
 }
 
 export interface AutomationDefinitionNode {
+    addUserToGroup?: pulumi.Input<inputs.AutomationDefinitionNodeAddUserToGroup | undefined>;
     agentCompute?: pulumi.Input<inputs.AutomationDefinitionNodeAgentCompute | undefined>;
     aggregate?: pulumi.Input<inputs.AutomationDefinitionNodeAggregate | undefined>;
+    applicationAction?: pulumi.Input<inputs.AutomationDefinitionNodeApplicationAction | undefined>;
     as2Send?: pulumi.Input<inputs.AutomationDefinitionNodeAs2Send | undefined>;
     copyFile?: pulumi.Input<inputs.AutomationDefinitionNodeCopyFile | undefined>;
     createFolder?: pulumi.Input<inputs.AutomationDefinitionNodeCreateFolder | undefined>;
+    createGroup?: pulumi.Input<inputs.AutomationDefinitionNodeCreateGroup | undefined>;
+    createPermission?: pulumi.Input<inputs.AutomationDefinitionNodeCreatePermission | undefined>;
+    createShareLink?: pulumi.Input<inputs.AutomationDefinitionNodeCreateShareLink | undefined>;
+    createUser?: pulumi.Input<inputs.AutomationDefinitionNodeCreateUser | undefined>;
     deleteFile?: pulumi.Input<inputs.AutomationDefinitionNodeDeleteFile | undefined>;
     documentConvert?: pulumi.Input<inputs.AutomationDefinitionNodeDocumentConvert | undefined>;
     extract?: pulumi.Input<inputs.AutomationDefinitionNodeExtract | undefined>;
     filter?: pulumi.Input<inputs.AutomationDefinitionNodeFilter | undefined>;
+    forEach?: pulumi.Input<inputs.AutomationDefinitionNodeForEach | undefined>;
     gpgDecrypt?: pulumi.Input<inputs.AutomationDefinitionNodeGpgDecrypt | undefined>;
     gpgEncrypt?: pulumi.Input<inputs.AutomationDefinitionNodeGpgEncrypt | undefined>;
+    httpRequest?: pulumi.Input<inputs.AutomationDefinitionNodeHttpRequest | undefined>;
     if?: pulumi.Input<inputs.AutomationDefinitionNodeIf | undefined>;
     imageConvert?: pulumi.Input<inputs.AutomationDefinitionNodeImageConvert | undefined>;
     importFile?: pulumi.Input<inputs.AutomationDefinitionNodeImportFile | undefined>;
+    importIntoDatabase?: pulumi.Input<inputs.AutomationDefinitionNodeImportIntoDatabase | undefined>;
     join?: pulumi.Input<inputs.AutomationDefinitionNodeJoin | undefined>;
     moveFile?: pulumi.Input<inputs.AutomationDefinitionNodeMoveFile | undefined>;
+    publishAmazonSns?: pulumi.Input<inputs.AutomationDefinitionNodePublishAmazonSns | undefined>;
+    publishAmazonSqs?: pulumi.Input<inputs.AutomationDefinitionNodePublishAmazonSqs | undefined>;
+    publishAzureServiceBus?: pulumi.Input<inputs.AutomationDefinitionNodePublishAzureServiceBus | undefined>;
+    publishGooglePubsub?: pulumi.Input<inputs.AutomationDefinitionNodePublishGooglePubsub | undefined>;
     runAutomation?: pulumi.Input<inputs.AutomationDefinitionNodeRunAutomation | undefined>;
     runSync?: pulumi.Input<inputs.AutomationDefinitionNodeRunSync | undefined>;
+    sendChatMessage?: pulumi.Input<inputs.AutomationDefinitionNodeSendChatMessage | undefined>;
     sendEmail?: pulumi.Input<inputs.AutomationDefinitionNodeSendEmail | undefined>;
+    sendWebhook?: pulumi.Input<inputs.AutomationDefinitionNodeSendWebhook | undefined>;
     setMetadata?: pulumi.Input<inputs.AutomationDefinitionNodeSetMetadata | undefined>;
     switch?: pulumi.Input<inputs.AutomationDefinitionNodeSwitch | undefined>;
     transform?: pulumi.Input<inputs.AutomationDefinitionNodeTransform | undefined>;
@@ -67,10 +82,51 @@ export interface AutomationDefinitionNode {
     triggerFolderCreation?: pulumi.Input<inputs.AutomationDefinitionNodeTriggerFolderCreation | undefined>;
     triggerManual?: pulumi.Input<inputs.AutomationDefinitionNodeTriggerManual | undefined>;
     triggerScheduled?: pulumi.Input<inputs.AutomationDefinitionNodeTriggerScheduled | undefined>;
+    triggerShared?: pulumi.Input<inputs.AutomationDefinitionNodeTriggerShared | undefined>;
     triggerWebhook?: pulumi.Input<inputs.AutomationDefinitionNodeTriggerWebhook | undefined>;
     unzip?: pulumi.Input<inputs.AutomationDefinitionNodeUnzip | undefined>;
     wait?: pulumi.Input<inputs.AutomationDefinitionNodeWait | undefined>;
     zip?: pulumi.Input<inputs.AutomationDefinitionNodeZip | undefined>;
+}
+
+export interface AutomationDefinitionNodeAddUserToGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config?: pulumi.Input<inputs.AutomationDefinitionNodeAddUserToGroupConfig | undefined>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeAddUserToGroupConfig {
+    groupId?: pulumi.Input<number | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeAddUserToGroupConfigOnError>[] | undefined>;
+    userId?: pulumi.Input<number | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression?: pulumi.Input<string | undefined>;
+}
+
+export interface AutomationDefinitionNodeAddUserToGroupConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
 }
 
 export interface AutomationDefinitionNodeAgentCompute {
@@ -129,6 +185,55 @@ export interface AutomationDefinitionNodeAggregateConfig {
 }
 
 export interface AutomationDefinitionNodeAggregateConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeApplicationAction {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeApplicationActionConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeApplicationActionConfig {
+    actionKey: pulumi.Input<string>;
+    applicationKey: pulumi.Input<string>;
+    connectionId: pulumi.Input<number>;
+    fingerprint: pulumi.Input<string>;
+    /**
+     * Mappings keyed by field key from the application actions list.
+     */
+    mappings: pulumi.Input<{[key: string]: pulumi.Input<inputs.AutomationDefinitionNodeApplicationActionConfigMappings>}>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeApplicationActionConfigOnError>[] | undefined>;
+}
+
+export interface AutomationDefinitionNodeApplicationActionConfigMappings {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    expression?: pulumi.Input<string | undefined>;
+    /**
+     * Any JSON value, written with jsonencode().
+     */
+    literal?: pulumi.Input<string | undefined>;
+}
+
+export interface AutomationDefinitionNodeApplicationActionConfigOnError {
     action: pulumi.Input<string>;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -237,6 +342,207 @@ export interface AutomationDefinitionNodeCreateFolderConfig {
 }
 
 export interface AutomationDefinitionNodeCreateFolderConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeCreateGroup {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeCreateGroupConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeCreateGroupConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeCreateGroupConfigOnError>[] | undefined>;
+}
+
+export interface AutomationDefinitionNodeCreateGroupConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeCreatePermission {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeCreatePermissionConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeCreatePermissionConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    folderPath?: pulumi.Input<string | undefined>;
+    groupId?: pulumi.Input<number | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    groupIdExpression?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeCreatePermissionConfigOnError>[] | undefined>;
+    permission: pulumi.Input<string>;
+    recursive?: pulumi.Input<boolean | undefined>;
+    userId?: pulumi.Input<number | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    userIdExpression?: pulumi.Input<string | undefined>;
+}
+
+export interface AutomationDefinitionNodeCreatePermissionConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeCreateShareLink {
+    /**
+     * Configuration fields for this node type.
+     */
+    config?: pulumi.Input<inputs.AutomationDefinitionNodeCreateShareLinkConfig | undefined>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeCreateShareLinkConfig {
+    clickwrapId?: pulumi.Input<number | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    expiresAt?: pulumi.Input<string | undefined>;
+    expiresInMinutes?: pulumi.Input<number | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    internalName?: pulumi.Input<string | undefined>;
+    maxUses?: pulumi.Input<number | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    note?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeCreateShareLinkConfigOnError>[] | undefined>;
+    passwordSecretId?: pulumi.Input<number | undefined>;
+    permissions?: pulumi.Input<string | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    recipientNote?: pulumi.Input<string | undefined>;
+    recipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    recipientsExpression?: pulumi.Input<string | undefined>;
+    requireRegistration?: pulumi.Input<boolean | undefined>;
+    requireShareRecipient?: pulumi.Input<boolean | undefined>;
+    sendOneTimePasswordToRecipientAtRegistration?: pulumi.Input<boolean | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    startAccessOnDate?: pulumi.Input<string | undefined>;
+}
+
+export interface AutomationDefinitionNodeCreateShareLinkConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeCreateUser {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeCreateUserConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeCreateUserConfig {
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    company?: pulumi.Input<string | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    email: pulumi.Input<string>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    notes?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeCreateUserConfigOnError>[] | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    username: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeCreateUserConfigOnError {
     action: pulumi.Input<string>;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -381,11 +687,45 @@ export interface AutomationDefinitionNodeFilterConfigOnError {
     error: pulumi.Input<string>;
 }
 
+export interface AutomationDefinitionNodeForEach {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeForEachConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeForEachConfig {
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    list: pulumi.Input<string>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeForEachConfigOnError>[] | undefined>;
+}
+
+export interface AutomationDefinitionNodeForEachConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
 export interface AutomationDefinitionNodeGpgDecrypt {
     /**
      * Configuration fields for this node type.
      */
-    config: pulumi.Input<inputs.AutomationDefinitionNodeGpgDecryptConfig>;
+    config?: pulumi.Input<inputs.AutomationDefinitionNodeGpgDecryptConfig | undefined>;
     /**
      * Unique node ID within the graph.
      */
@@ -401,7 +741,7 @@ export interface AutomationDefinitionNodeGpgDecryptConfig {
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     destination?: pulumi.Input<string | undefined>;
-    gpgKeyId: pulumi.Input<number>;
+    gpgKeyId?: pulumi.Input<number | undefined>;
     /**
      * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
      */
@@ -446,6 +786,48 @@ export interface AutomationDefinitionNodeGpgEncryptConfig {
 }
 
 export interface AutomationDefinitionNodeGpgEncryptConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeHttpRequest {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeHttpRequestConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeHttpRequestConfig {
+    authSecretId?: pulumi.Input<number | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    body?: pulumi.Input<string | undefined>;
+    headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    method?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeHttpRequestConfigOnError>[] | undefined>;
+    query?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    url: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeHttpRequestConfigOnError {
     action: pulumi.Input<string>;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -569,6 +951,41 @@ export interface AutomationDefinitionNodeImportFileConfigOnError {
     error: pulumi.Input<string>;
 }
 
+export interface AutomationDefinitionNodeImportIntoDatabase {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeImportIntoDatabaseConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeImportIntoDatabaseConfig {
+    databaseDestinationId: pulumi.Input<number>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeImportIntoDatabaseConfigOnError>[] | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    rows?: pulumi.Input<string | undefined>;
+}
+
+export interface AutomationDefinitionNodeImportIntoDatabaseConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
 export interface AutomationDefinitionNodeJoin {
     /**
      * Configuration fields for this node type.
@@ -648,6 +1065,154 @@ export interface AutomationDefinitionNodeMoveFileConfigOnError {
     error: pulumi.Input<string>;
 }
 
+export interface AutomationDefinitionNodePublishAmazonSns {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodePublishAmazonSnsConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSnsConfig {
+    arn: pulumi.Input<string>;
+    awsCredentialsSecretId: pulumi.Input<number>;
+    messageGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodePublishAmazonSnsConfigOnError>[] | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSnsConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSqs {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodePublishAmazonSqsConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSqsConfig {
+    arn: pulumi.Input<string>;
+    awsCredentialsSecretId: pulumi.Input<number>;
+    messageGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodePublishAmazonSqsConfigOnError>[] | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodePublishAmazonSqsConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodePublishAzureServiceBus {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodePublishAzureServiceBusConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodePublishAzureServiceBusConfig {
+    azureCredentialsSecretId: pulumi.Input<number>;
+    entityPath: pulumi.Input<string>;
+    namespace: pulumi.Input<string>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodePublishAzureServiceBusConfigOnError>[] | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodePublishAzureServiceBusConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodePublishGooglePubsub {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodePublishGooglePubsubConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodePublishGooglePubsubConfig {
+    googleCredentialsSecretId: pulumi.Input<number>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodePublishGooglePubsubConfigOnError>[] | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: pulumi.Input<string>;
+    projectId: pulumi.Input<string>;
+    topicId: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodePublishGooglePubsubConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
 export interface AutomationDefinitionNodeRunAutomation {
     /**
      * Configuration fields for this node type.
@@ -711,6 +1276,45 @@ export interface AutomationDefinitionNodeRunSyncConfigOnError {
     error: pulumi.Input<string>;
 }
 
+export interface AutomationDefinitionNodeSendChatMessage {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeSendChatMessageConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeSendChatMessageConfig {
+    channel?: pulumi.Input<string | undefined>;
+    iconEmoji?: pulumi.Input<string | undefined>;
+    /**
+     * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+     */
+    message: pulumi.Input<string>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeSendChatMessageConfigOnError>[] | undefined>;
+    provider: pulumi.Input<string>;
+    username?: pulumi.Input<string | undefined>;
+    webhookUrlSecretId: pulumi.Input<number>;
+}
+
+export interface AutomationDefinitionNodeSendChatMessageConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
 export interface AutomationDefinitionNodeSendEmail {
     /**
      * Configuration fields for this node type.
@@ -750,6 +1354,45 @@ export interface AutomationDefinitionNodeSendEmailConfig {
 }
 
 export interface AutomationDefinitionNodeSendEmailConfigOnError {
+    action: pulumi.Input<string>;
+    /**
+     * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+     */
+    error: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeSendWebhook {
+    /**
+     * Configuration fields for this node type.
+     */
+    config: pulumi.Input<inputs.AutomationDefinitionNodeSendWebhookConfig>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Whether this node's output is included in the Automation result.
+     */
+    return?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeSendWebhookConfig {
+    headersSecretId?: pulumi.Input<number | undefined>;
+    /**
+     * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+     */
+    onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeSendWebhookConfigOnError>[] | undefined>;
+    /**
+     * A bare Files TransformScript expression, no braces.
+     */
+    payload: pulumi.Input<string>;
+    signingSecretId?: pulumi.Input<number | undefined>;
+    url?: pulumi.Input<string | undefined>;
+    urlSecretId?: pulumi.Input<number | undefined>;
+    useDedicatedIps?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AutomationDefinitionNodeSendWebhookConfigOnError {
     action: pulumi.Input<string>;
     /**
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
@@ -858,6 +1501,7 @@ export interface AutomationDefinitionNodeTransformConfig {
      * Error handlers. Each item selects an error pattern and whether to continue or propagate it.
      */
     onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeTransformConfigOnError>[] | undefined>;
+    overwriteFiles?: pulumi.Input<boolean | undefined>;
 }
 
 export interface AutomationDefinitionNodeTransformConfigOnError {
@@ -972,12 +1616,28 @@ export interface AutomationDefinitionNodeTriggerScheduledConfig {
     recurringDays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     scheduleDaysOfWeeks?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     scheduleId?: pulumi.Input<number | undefined>;
+    scheduleIntervalMinutes?: pulumi.Input<number | undefined>;
     scheduleTimeZone?: pulumi.Input<string | undefined>;
     scheduleTimesOfDays?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     source?: pulumi.Input<string | undefined>;
+}
+
+export interface AutomationDefinitionNodeTriggerShared {
+    /**
+     * Configuration fields for this node type.
+     */
+    config?: pulumi.Input<inputs.AutomationDefinitionNodeTriggerSharedConfig | undefined>;
+    /**
+     * Unique node ID within the graph.
+     */
+    id: pulumi.Input<string>;
+}
+
+export interface AutomationDefinitionNodeTriggerSharedConfig {
+    formFieldSetId?: pulumi.Input<number | undefined>;
 }
 
 export interface AutomationDefinitionNodeTriggerWebhook {
@@ -992,6 +1652,9 @@ export interface AutomationDefinitionNodeTriggerWebhook {
 }
 
 export interface AutomationDefinitionNodeTriggerWebhookConfig {
+    allowedIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    bearerTokenSha256?: pulumi.Input<string | undefined>;
+    destination?: pulumi.Input<string | undefined>;
     excludePattern?: pulumi.Input<string | undefined>;
     limit?: pulumi.Input<number | undefined>;
     path?: pulumi.Input<string | undefined>;
@@ -1000,6 +1663,7 @@ export interface AutomationDefinitionNodeTriggerWebhookConfig {
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
     source?: pulumi.Input<string | undefined>;
+    uploadFile?: pulumi.Input<boolean | undefined>;
 }
 
 export interface AutomationDefinitionNodeUnzip {
@@ -1084,6 +1748,7 @@ export interface AutomationDefinitionNodeZip {
 }
 
 export interface AutomationDefinitionNodeZipConfig {
+    archiveFormat?: pulumi.Input<string | undefined>;
     /**
      * A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
      */
@@ -1101,6 +1766,20 @@ export interface AutomationDefinitionNodeZipConfigOnError {
      * A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
      */
     error: pulumi.Input<string>;
+}
+
+export interface DatabaseDestinationConfig {
+}
+
+export interface ExpectationScheduleTimeException {
+    /**
+     * Built-in holiday region or custom Holiday Calendar code identifying exception dates.
+     */
+    holidayRegion: pulumi.Input<string>;
+    /**
+     * Replacement schedule times in HH:MM or H-H:MM format, in the effective schedule time zone.
+     */
+    timesOfDays: pulumi.Input<pulumi.Input<string>[]>;
 }
 
 export interface HolidayCalendarDefinition {
@@ -1223,6 +1902,10 @@ export interface HolidayCalendarDefinitionMonthsFixedRuleYearRangesBetween {
 }
 
 export interface HolidayCalendarDefinitionMonthsWeekdayRule {
+    /**
+     * Days to add to the selected weekday before applying observed. For example, week 4, wday 4,<span pulumi-lang-nodejs=" dayOffset " pulumi-lang-dotnet=" DayOffset " pulumi-lang-go=" dayOffset " pulumi-lang-python=" day_offset " pulumi-lang-yaml=" dayOffset " pulumi-lang-java=" dayOffset " pulumi-lang-hcl=" day_offset "> dayOffset </span>1 selects the day after Thanksgiving.
+     */
+    dayOffset?: pulumi.Input<number | undefined>;
     /**
      * Exclusive end of a partial-day window in 24-hour HH:MM or HH:MM:SS format. Must be later than start_time.
      */

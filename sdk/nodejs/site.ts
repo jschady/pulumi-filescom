@@ -26,6 +26,8 @@ import * as utilities from "./utilities";
  *     replyToEmail: "jane.doe@files.com",
  *     allowBundleNames: false,
  *     bundleExpiration: 1,
+ *     bundleMaxUses: 1,
+ *     dangerouslyUseCustomDomainForTransferUrls: false,
  *     welcomeEmailEnabled: false,
  *     askAboutOverwrites: false,
  *     showRequestAccessLink: false,
@@ -78,6 +80,7 @@ import * as utilities from "./utilities";
  *     sessionExpiryMinutes: 1,
  *     legacyPairingEnabled: false,
  *     sslRequired: false,
+ *     ftpTlsSessionReuseRequired: false,
  *     sftpInsecureCiphers: false,
  *     sftpInsecureDiffieHellman: false,
  *     disableFilesCertificateGeneration: false,
@@ -92,6 +95,7 @@ import * as utilities from "./utilities";
  *     allowUserLevel2faOverride: false,
  *     allowUserLevelAllowedIpOverride: false,
  *     allowUserLevelSslOverride: false,
+ *     allowUserLevelFtpTlsSessionReuseOverride: false,
  *     enforceParentSiteUserIpRestrictions: false,
  *     disallowedCountries: "US,DE",
  *     daysToRetainBackups: 1,
@@ -280,6 +284,10 @@ export class Site extends pulumi.CustomResource {
      */
     declare public readonly allowUserLevelAllowedIpOverride: pulumi.Output<boolean>;
     /**
+     * Allow per-user overrides of the FTP TLS session reuse requirement?
+     */
+    declare public readonly allowUserLevelFtpTlsSessionReuseOverride: pulumi.Output<boolean>;
+    /**
      * Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
      */
     declare public readonly allowUserLevelSslOverride: pulumi.Output<boolean>;
@@ -339,6 +347,10 @@ export class Site extends pulumi.CustomResource {
      * Site-wide Bundle expiration in days
      */
     declare public readonly bundleExpiration: pulumi.Output<number>;
+    /**
+     * Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+     */
+    declare public readonly bundleMaxUses: pulumi.Output<number>;
     /**
      * Custom error message to show when bundle is not found.
      */
@@ -452,6 +464,10 @@ export class Site extends pulumi.CustomResource {
      */
     declare public readonly customNamespace: pulumi.Output<boolean>;
     /**
+     * Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+     */
+    declare public readonly dangerouslyUseCustomDomainForTransferUrls: pulumi.Output<boolean>;
+    /**
      * Is WebDAV enabled?
      */
     declare public readonly davEnabled: pulumi.Output<boolean>;
@@ -547,6 +563,10 @@ export class Site extends pulumi.CustomResource {
      * Is FTP enabled?
      */
     declare public readonly ftpEnabled: pulumi.Output<boolean>;
+    /**
+     * Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+     */
+    declare public readonly ftpTlsSessionReuseRequired: pulumi.Output<boolean>;
     /**
      * Allow group admins to create users in their groups
      */
@@ -972,7 +992,7 @@ export class Site extends pulumi.CustomResource {
      */
     declare public readonly welcomeCustomText: pulumi.Output<string>;
     /**
-     * Include this email in welcome emails if enabled
+     * Copy welcome emails to this address when the email contains neither a create-password link nor a password.
      */
     declare public readonly welcomeEmailCc: pulumi.Output<string>;
     /**
@@ -1018,6 +1038,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["allowBundleNames"] = state?.allowBundleNames;
             resourceInputs["allowUserLevel2faOverride"] = state?.allowUserLevel2faOverride;
             resourceInputs["allowUserLevelAllowedIpOverride"] = state?.allowUserLevelAllowedIpOverride;
+            resourceInputs["allowUserLevelFtpTlsSessionReuseOverride"] = state?.allowUserLevelFtpTlsSessionReuseOverride;
             resourceInputs["allowUserLevelSslOverride"] = state?.allowUserLevelSslOverride;
             resourceInputs["allowed2faMethodBypassForFtpSftpDav"] = state?.allowed2faMethodBypassForFtpSftpDav;
             resourceInputs["allowed2faMethodEmail"] = state?.allowed2faMethodEmail;
@@ -1033,6 +1054,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["askAboutOverwrites"] = state?.askAboutOverwrites;
             resourceInputs["bundleActivityNotifications"] = state?.bundleActivityNotifications;
             resourceInputs["bundleExpiration"] = state?.bundleExpiration;
+            resourceInputs["bundleMaxUses"] = state?.bundleMaxUses;
             resourceInputs["bundleNotFoundMessage"] = state?.bundleNotFoundMessage;
             resourceInputs["bundlePasswordRequired"] = state?.bundlePasswordRequired;
             resourceInputs["bundleRecipientBlacklistDomains"] = state?.bundleRecipientBlacklistDomains;
@@ -1061,6 +1083,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["currency"] = state?.currency;
             resourceInputs["customNamespace"] = state?.customNamespace;
+            resourceInputs["dangerouslyUseCustomDomainForTransferUrls"] = state?.dangerouslyUseCustomDomainForTransferUrls;
             resourceInputs["davEnabled"] = state?.davEnabled;
             resourceInputs["davUserRootEnabled"] = state?.davUserRootEnabled;
             resourceInputs["daysToRetainBackups"] = state?.daysToRetainBackups;
@@ -1085,6 +1108,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["filesComRemoteServerEnabled"] = state?.filesComRemoteServerEnabled;
             resourceInputs["folderPermissionsGroupsOnly"] = state?.folderPermissionsGroupsOnly;
             resourceInputs["ftpEnabled"] = state?.ftpEnabled;
+            resourceInputs["ftpTlsSessionReuseRequired"] = state?.ftpTlsSessionReuseRequired;
             resourceInputs["groupAdminsCanAddUsers"] = state?.groupAdminsCanAddUsers;
             resourceInputs["groupAdminsCanBypassUserLifecycleRules"] = state?.groupAdminsCanBypassUserLifecycleRules;
             resourceInputs["groupAdminsCanDeleteUsers"] = state?.groupAdminsCanDeleteUsers;
@@ -1207,6 +1231,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["allowBundleNames"] = args?.allowBundleNames;
             resourceInputs["allowUserLevel2faOverride"] = args?.allowUserLevel2faOverride;
             resourceInputs["allowUserLevelAllowedIpOverride"] = args?.allowUserLevelAllowedIpOverride;
+            resourceInputs["allowUserLevelFtpTlsSessionReuseOverride"] = args?.allowUserLevelFtpTlsSessionReuseOverride;
             resourceInputs["allowUserLevelSslOverride"] = args?.allowUserLevelSslOverride;
             resourceInputs["allowed2faMethodBypassForFtpSftpDav"] = args?.allowed2faMethodBypassForFtpSftpDav;
             resourceInputs["allowed2faMethodEmail"] = args?.allowed2faMethodEmail;
@@ -1222,6 +1247,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["askAboutOverwrites"] = args?.askAboutOverwrites;
             resourceInputs["bundleActivityNotifications"] = args?.bundleActivityNotifications;
             resourceInputs["bundleExpiration"] = args?.bundleExpiration;
+            resourceInputs["bundleMaxUses"] = args?.bundleMaxUses;
             resourceInputs["bundleNotFoundMessage"] = args?.bundleNotFoundMessage;
             resourceInputs["bundlePasswordRequired"] = args?.bundlePasswordRequired;
             resourceInputs["bundleRecipientBlacklistDomains"] = args?.bundleRecipientBlacklistDomains;
@@ -1246,6 +1272,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["color2Top"] = args?.color2Top;
             resourceInputs["color2TopText"] = args?.color2TopText;
             resourceInputs["customNamespace"] = args?.customNamespace;
+            resourceInputs["dangerouslyUseCustomDomainForTransferUrls"] = args?.dangerouslyUseCustomDomainForTransferUrls;
             resourceInputs["davEnabled"] = args?.davEnabled;
             resourceInputs["davUserRootEnabled"] = args?.davUserRootEnabled;
             resourceInputs["daysToRetainBackups"] = args?.daysToRetainBackups;
@@ -1269,6 +1296,7 @@ export class Site extends pulumi.CustomResource {
             resourceInputs["filesComRemoteServerEnabled"] = args?.filesComRemoteServerEnabled;
             resourceInputs["folderPermissionsGroupsOnly"] = args?.folderPermissionsGroupsOnly;
             resourceInputs["ftpEnabled"] = args?.ftpEnabled;
+            resourceInputs["ftpTlsSessionReuseRequired"] = args?.ftpTlsSessionReuseRequired;
             resourceInputs["groupAdminsCanAddUsers"] = args?.groupAdminsCanAddUsers;
             resourceInputs["groupAdminsCanBypassUserLifecycleRules"] = args?.groupAdminsCanBypassUserLifecycleRules;
             resourceInputs["groupAdminsCanDeleteUsers"] = args?.groupAdminsCanDeleteUsers;
@@ -1434,6 +1462,10 @@ export interface SiteState {
      */
     allowUserLevelAllowedIpOverride?: pulumi.Input<boolean | undefined>;
     /**
+     * Allow per-user overrides of the FTP TLS session reuse requirement?
+     */
+    allowUserLevelFtpTlsSessionReuseOverride?: pulumi.Input<boolean | undefined>;
+    /**
      * Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
      */
     allowUserLevelSslOverride?: pulumi.Input<boolean | undefined>;
@@ -1493,6 +1525,10 @@ export interface SiteState {
      * Site-wide Bundle expiration in days
      */
     bundleExpiration?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+     */
+    bundleMaxUses?: pulumi.Input<number | undefined>;
     /**
      * Custom error message to show when bundle is not found.
      */
@@ -1606,6 +1642,10 @@ export interface SiteState {
      */
     customNamespace?: pulumi.Input<boolean | undefined>;
     /**
+     * Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+     */
+    dangerouslyUseCustomDomainForTransferUrls?: pulumi.Input<boolean | undefined>;
+    /**
      * Is WebDAV enabled?
      */
     davEnabled?: pulumi.Input<boolean | undefined>;
@@ -1701,6 +1741,10 @@ export interface SiteState {
      * Is FTP enabled?
      */
     ftpEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+     */
+    ftpTlsSessionReuseRequired?: pulumi.Input<boolean | undefined>;
     /**
      * Allow group admins to create users in their groups
      */
@@ -2126,7 +2170,7 @@ export interface SiteState {
      */
     welcomeCustomText?: pulumi.Input<string | undefined>;
     /**
-     * Include this email in welcome emails if enabled
+     * Copy welcome emails to this address when the email contains neither a create-password link nor a password.
      */
     welcomeEmailCc?: pulumi.Input<string | undefined>;
     /**
@@ -2188,6 +2232,10 @@ export interface SiteArgs {
      */
     allowUserLevelAllowedIpOverride?: pulumi.Input<boolean | undefined>;
     /**
+     * Allow per-user overrides of the FTP TLS session reuse requirement?
+     */
+    allowUserLevelFtpTlsSessionReuseOverride?: pulumi.Input<boolean | undefined>;
+    /**
      * Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
      */
     allowUserLevelSslOverride?: pulumi.Input<boolean | undefined>;
@@ -2247,6 +2295,10 @@ export interface SiteArgs {
      * Site-wide Bundle expiration in days
      */
     bundleExpiration?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+     */
+    bundleMaxUses?: pulumi.Input<number | undefined>;
     /**
      * Custom error message to show when bundle is not found.
      */
@@ -2344,6 +2396,10 @@ export interface SiteArgs {
      */
     customNamespace?: pulumi.Input<boolean | undefined>;
     /**
+     * Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+     */
+    dangerouslyUseCustomDomainForTransferUrls?: pulumi.Input<boolean | undefined>;
+    /**
      * Is WebDAV enabled?
      */
     davEnabled?: pulumi.Input<boolean | undefined>;
@@ -2435,6 +2491,10 @@ export interface SiteArgs {
      * Is FTP enabled?
      */
     ftpEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+     */
+    ftpTlsSessionReuseRequired?: pulumi.Input<boolean | undefined>;
     /**
      * Allow group admins to create users in their groups
      */
@@ -2776,7 +2836,7 @@ export interface SiteArgs {
      */
     welcomeCustomText?: pulumi.Input<string | undefined>;
     /**
-     * Include this email in welcome emails if enabled
+     * Copy welcome emails to this address when the email contains neither a create-password link nor a password.
      */
     welcomeEmailCc?: pulumi.Input<string | undefined>;
     /**

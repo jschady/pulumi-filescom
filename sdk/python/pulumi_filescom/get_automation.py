@@ -27,16 +27,22 @@ class GetAutomationResult:
     """
     A collection of values returned by getAutomation.
     """
-    def __init__(__self__, always_overwrite_size_matching_files=None, always_serialize_jobs=None, automation=None, definition=None, deleted=None, description=None, destination_replace_from=None, destination_replace_to=None, destinations=None, disabled=None, exclude_pattern=None, flatten_destination_structure=None, group_ids=None, holiday_region=None, human_readable_schedule=None, id=None, ignore_locked_folders=None, import_urls=None, inbound_email_address=None, interval=None, last_modified_at=None, legacy_folder_matching=None, name=None, overwrite_files=None, path=None, path_time_zone=None, recurring_day=None, recurring_days=None, retry_on_failure_interval_in_minutes=None, retry_on_failure_number_of_attempts=None, schedule=None, schedule_days_of_weeks=None, schedule_id=None, schedule_time_zone=None, schedule_times_of_days=None, source=None, sync_ids=None, trigger=None, trigger_actions=None, user_id=None, user_ids=None, value=None, version=None, webhook_url=None, workspace_id=None):
+    def __init__(__self__, always_overwrite_size_matching_files=None, always_serialize_jobs=None, application_actions=None, automation=None, converted_automation_id=None, definition=None, deleted=None, description=None, destination_replace_from=None, destination_replace_to=None, destinations=None, disabled=None, exclude_pattern=None, flatten_destination_structure=None, group_ids=None, holiday_region=None, human_readable_schedule=None, id=None, ignore_locked_folders=None, import_urls=None, inbound_email_address=None, interval=None, last_modified_at=None, legacy_folder_matching=None, name=None, original_automation_id=None, overwrite_files=None, path=None, path_time_zone=None, recurring_day=None, recurring_days=None, retry_on_failure_interval_in_minutes=None, retry_on_failure_number_of_attempts=None, schedule=None, schedule_days_of_weeks=None, schedule_id=None, schedule_interval_minutes=None, schedule_time_zone=None, schedule_times_of_days=None, shared_trigger_group_ids=None, shared_trigger_partner_ids=None, shared_trigger_user_ids=None, source=None, sync_ids=None, trigger=None, trigger_actions=None, user_id=None, user_ids=None, value=None, version=None, webhook_url=None, workspace_id=None):
         if always_overwrite_size_matching_files and not isinstance(always_overwrite_size_matching_files, bool):
             raise TypeError("Expected argument 'always_overwrite_size_matching_files' to be a bool")
         pulumi.set(__self__, "always_overwrite_size_matching_files", always_overwrite_size_matching_files)
         if always_serialize_jobs and not isinstance(always_serialize_jobs, bool):
             raise TypeError("Expected argument 'always_serialize_jobs' to be a bool")
         pulumi.set(__self__, "always_serialize_jobs", always_serialize_jobs)
+        if application_actions and not isinstance(application_actions, dict):
+            raise TypeError("Expected argument 'application_actions' to be a dict")
+        pulumi.set(__self__, "application_actions", application_actions)
         if automation and not isinstance(automation, str):
             raise TypeError("Expected argument 'automation' to be a str")
         pulumi.set(__self__, "automation", automation)
+        if converted_automation_id and not isinstance(converted_automation_id, int):
+            raise TypeError("Expected argument 'converted_automation_id' to be a int")
+        pulumi.set(__self__, "converted_automation_id", converted_automation_id)
         if definition and not isinstance(definition, dict):
             raise TypeError("Expected argument 'definition' to be a dict")
         pulumi.set(__self__, "definition", definition)
@@ -97,6 +103,9 @@ class GetAutomationResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if original_automation_id and not isinstance(original_automation_id, int):
+            raise TypeError("Expected argument 'original_automation_id' to be a int")
+        pulumi.set(__self__, "original_automation_id", original_automation_id)
         if overwrite_files and not isinstance(overwrite_files, bool):
             raise TypeError("Expected argument 'overwrite_files' to be a bool")
         pulumi.set(__self__, "overwrite_files", overwrite_files)
@@ -127,12 +136,24 @@ class GetAutomationResult:
         if schedule_id and not isinstance(schedule_id, int):
             raise TypeError("Expected argument 'schedule_id' to be a int")
         pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes and not isinstance(schedule_interval_minutes, int):
+            raise TypeError("Expected argument 'schedule_interval_minutes' to be a int")
+        pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone and not isinstance(schedule_time_zone, str):
             raise TypeError("Expected argument 'schedule_time_zone' to be a str")
         pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
         if schedule_times_of_days and not isinstance(schedule_times_of_days, list):
             raise TypeError("Expected argument 'schedule_times_of_days' to be a list")
         pulumi.set(__self__, "schedule_times_of_days", schedule_times_of_days)
+        if shared_trigger_group_ids and not isinstance(shared_trigger_group_ids, list):
+            raise TypeError("Expected argument 'shared_trigger_group_ids' to be a list")
+        pulumi.set(__self__, "shared_trigger_group_ids", shared_trigger_group_ids)
+        if shared_trigger_partner_ids and not isinstance(shared_trigger_partner_ids, list):
+            raise TypeError("Expected argument 'shared_trigger_partner_ids' to be a list")
+        pulumi.set(__self__, "shared_trigger_partner_ids", shared_trigger_partner_ids)
+        if shared_trigger_user_ids and not isinstance(shared_trigger_user_ids, list):
+            raise TypeError("Expected argument 'shared_trigger_user_ids' to be a list")
+        pulumi.set(__self__, "shared_trigger_user_ids", shared_trigger_user_ids)
         if source and not isinstance(source, str):
             raise TypeError("Expected argument 'source' to be a str")
         pulumi.set(__self__, "source", source)
@@ -181,12 +202,28 @@ class GetAutomationResult:
         return pulumi.get(self, "always_serialize_jobs")
 
     @_builtins.property
+    @pulumi.getter(name="applicationActions")
+    def application_actions(self) -> Any:
+        """
+        Normalized application action metadata keyed by pinned action fingerprint.
+        """
+        return pulumi.get(self, "application_actions")
+
+    @_builtins.property
     @pulumi.getter
     def automation(self) -> _builtins.str:
         """
         Automation type
         """
         return pulumi.get(self, "automation")
+
+    @_builtins.property
+    @pulumi.getter(name="convertedAutomationId")
+    def converted_automation_id(self) -> _builtins.int:
+        """
+        ID of this v1 Automation's converted v2 copy, when present.
+        """
+        return pulumi.get(self, "converted_automation_id")
 
     @_builtins.property
     @pulumi.getter
@@ -349,6 +386,14 @@ class GetAutomationResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="originalAutomationId")
+    def original_automation_id(self) -> _builtins.int:
+        """
+        ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
+        """
+        return pulumi.get(self, "original_automation_id")
+
+    @_builtins.property
     @pulumi.getter(name="overwriteFiles")
     def overwrite_files(self) -> _builtins.bool:
         """
@@ -429,6 +474,14 @@ class GetAutomationResult:
         return pulumi.get(self, "schedule_id")
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> _builtins.int:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> _builtins.str:
         """
@@ -443,6 +496,30 @@ class GetAutomationResult:
         Times of day to run in HH:MM format (24-hour). For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
         """
         return pulumi.get(self, "schedule_times_of_days")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerGroupIds")
+    def shared_trigger_group_ids(self) -> Sequence[_builtins.int]:
+        """
+        Groups whose members can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_group_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerPartnerIds")
+    def shared_trigger_partner_ids(self) -> Sequence[_builtins.int]:
+        """
+        Partners whose users can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_partner_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerUserIds")
+    def shared_trigger_user_ids(self) -> Sequence[_builtins.int]:
+        """
+        Users who can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_user_ids")
 
     @_builtins.property
     @pulumi.getter
@@ -512,7 +589,7 @@ class GetAutomationResult:
     @pulumi.getter(name="webhookUrl")
     def webhook_url(self) -> _builtins.str:
         """
-        If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL of the webhook to trigger the Automation.
+        If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single <span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`">`file`</span> part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
         """
         return pulumi.get(self, "webhook_url")
 
@@ -533,7 +610,9 @@ class AwaitableGetAutomationResult(GetAutomationResult):
         return GetAutomationResult(
             always_overwrite_size_matching_files=self.always_overwrite_size_matching_files,
             always_serialize_jobs=self.always_serialize_jobs,
+            application_actions=self.application_actions,
             automation=self.automation,
+            converted_automation_id=self.converted_automation_id,
             definition=self.definition,
             deleted=self.deleted,
             description=self.description,
@@ -554,6 +633,7 @@ class AwaitableGetAutomationResult(GetAutomationResult):
             last_modified_at=self.last_modified_at,
             legacy_folder_matching=self.legacy_folder_matching,
             name=self.name,
+            original_automation_id=self.original_automation_id,
             overwrite_files=self.overwrite_files,
             path=self.path,
             path_time_zone=self.path_time_zone,
@@ -564,8 +644,12 @@ class AwaitableGetAutomationResult(GetAutomationResult):
             schedule=self.schedule,
             schedule_days_of_weeks=self.schedule_days_of_weeks,
             schedule_id=self.schedule_id,
+            schedule_interval_minutes=self.schedule_interval_minutes,
             schedule_time_zone=self.schedule_time_zone,
             schedule_times_of_days=self.schedule_times_of_days,
+            shared_trigger_group_ids=self.shared_trigger_group_ids,
+            shared_trigger_partner_ids=self.shared_trigger_partner_ids,
+            shared_trigger_user_ids=self.shared_trigger_user_ids,
             source=self.source,
             sync_ids=self.sync_ids,
             trigger=self.trigger,
@@ -792,7 +876,9 @@ def get_automation(id: Optional[_builtins.int] = None,
     return AwaitableGetAutomationResult(
         always_overwrite_size_matching_files=pulumi.get(__ret__, 'always_overwrite_size_matching_files'),
         always_serialize_jobs=pulumi.get(__ret__, 'always_serialize_jobs'),
+        application_actions=pulumi.get(__ret__, 'application_actions'),
         automation=pulumi.get(__ret__, 'automation'),
+        converted_automation_id=pulumi.get(__ret__, 'converted_automation_id'),
         definition=pulumi.get(__ret__, 'definition'),
         deleted=pulumi.get(__ret__, 'deleted'),
         description=pulumi.get(__ret__, 'description'),
@@ -813,6 +899,7 @@ def get_automation(id: Optional[_builtins.int] = None,
         last_modified_at=pulumi.get(__ret__, 'last_modified_at'),
         legacy_folder_matching=pulumi.get(__ret__, 'legacy_folder_matching'),
         name=pulumi.get(__ret__, 'name'),
+        original_automation_id=pulumi.get(__ret__, 'original_automation_id'),
         overwrite_files=pulumi.get(__ret__, 'overwrite_files'),
         path=pulumi.get(__ret__, 'path'),
         path_time_zone=pulumi.get(__ret__, 'path_time_zone'),
@@ -823,8 +910,12 @@ def get_automation(id: Optional[_builtins.int] = None,
         schedule=pulumi.get(__ret__, 'schedule'),
         schedule_days_of_weeks=pulumi.get(__ret__, 'schedule_days_of_weeks'),
         schedule_id=pulumi.get(__ret__, 'schedule_id'),
+        schedule_interval_minutes=pulumi.get(__ret__, 'schedule_interval_minutes'),
         schedule_time_zone=pulumi.get(__ret__, 'schedule_time_zone'),
         schedule_times_of_days=pulumi.get(__ret__, 'schedule_times_of_days'),
+        shared_trigger_group_ids=pulumi.get(__ret__, 'shared_trigger_group_ids'),
+        shared_trigger_partner_ids=pulumi.get(__ret__, 'shared_trigger_partner_ids'),
+        shared_trigger_user_ids=pulumi.get(__ret__, 'shared_trigger_user_ids'),
         source=pulumi.get(__ret__, 'source'),
         sync_ids=pulumi.get(__ret__, 'sync_ids'),
         trigger=pulumi.get(__ret__, 'trigger'),
@@ -1048,7 +1139,9 @@ def get_automation_output(id: pulumi.Input[Optional[_builtins.int]] = None,
     return __ret__.apply(lambda __response__: GetAutomationResult(
         always_overwrite_size_matching_files=pulumi.get(__response__, 'always_overwrite_size_matching_files'),
         always_serialize_jobs=pulumi.get(__response__, 'always_serialize_jobs'),
+        application_actions=pulumi.get(__response__, 'application_actions'),
         automation=pulumi.get(__response__, 'automation'),
+        converted_automation_id=pulumi.get(__response__, 'converted_automation_id'),
         definition=pulumi.get(__response__, 'definition'),
         deleted=pulumi.get(__response__, 'deleted'),
         description=pulumi.get(__response__, 'description'),
@@ -1069,6 +1162,7 @@ def get_automation_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         last_modified_at=pulumi.get(__response__, 'last_modified_at'),
         legacy_folder_matching=pulumi.get(__response__, 'legacy_folder_matching'),
         name=pulumi.get(__response__, 'name'),
+        original_automation_id=pulumi.get(__response__, 'original_automation_id'),
         overwrite_files=pulumi.get(__response__, 'overwrite_files'),
         path=pulumi.get(__response__, 'path'),
         path_time_zone=pulumi.get(__response__, 'path_time_zone'),
@@ -1079,8 +1173,12 @@ def get_automation_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         schedule=pulumi.get(__response__, 'schedule'),
         schedule_days_of_weeks=pulumi.get(__response__, 'schedule_days_of_weeks'),
         schedule_id=pulumi.get(__response__, 'schedule_id'),
+        schedule_interval_minutes=pulumi.get(__response__, 'schedule_interval_minutes'),
         schedule_time_zone=pulumi.get(__response__, 'schedule_time_zone'),
         schedule_times_of_days=pulumi.get(__response__, 'schedule_times_of_days'),
+        shared_trigger_group_ids=pulumi.get(__response__, 'shared_trigger_group_ids'),
+        shared_trigger_partner_ids=pulumi.get(__response__, 'shared_trigger_partner_ids'),
+        shared_trigger_user_ids=pulumi.get(__response__, 'shared_trigger_user_ids'),
         source=pulumi.get(__response__, 'source'),
         sync_ids=pulumi.get(__response__, 'sync_ids'),
         trigger=pulumi.get(__response__, 'trigger'),

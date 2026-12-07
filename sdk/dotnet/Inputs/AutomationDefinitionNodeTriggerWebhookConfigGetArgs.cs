@@ -13,6 +13,20 @@ namespace Jschady.Filescom.Inputs
 
     public sealed class AutomationDefinitionNodeTriggerWebhookConfigGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("allowedIps")]
+        private InputList<string>? _allowedIps;
+        public InputList<string> AllowedIps
+        {
+            get => _allowedIps ?? (_allowedIps = new InputList<string>());
+            set => _allowedIps = value;
+        }
+
+        [Input("bearerTokenSha256")]
+        public Input<string>? BearerTokenSha256 { get; set; }
+
+        [Input("destination")]
+        public Input<string>? Destination { get; set; }
+
         [Input("excludePattern")]
         public Input<string>? ExcludePattern { get; set; }
 
@@ -30,6 +44,9 @@ namespace Jschady.Filescom.Inputs
         /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
+
+        [Input("uploadFile")]
+        public Input<bool>? UploadFile { get; set; }
 
         public AutomationDefinitionNodeTriggerWebhookConfigGetArgs()
         {

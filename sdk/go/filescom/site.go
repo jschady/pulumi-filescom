@@ -31,40 +31,42 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := filescom.NewSite(ctx, "example_site", &filescom.SiteArgs{
-//				Name:                            pulumi.String("My Site"),
-//				Subdomain:                       pulumi.String("mysite"),
-//				Domain:                          pulumi.String("my-custom-domain.com"),
-//				DomainHstsHeader:                pulumi.Bool(false),
-//				DomainLetsencryptChain:          pulumi.String("default"),
-//				Email:                           pulumi.String("john.doe@files.com"),
-//				ReplyToEmail:                    pulumi.String("jane.doe@files.com"),
-//				AllowBundleNames:                pulumi.Bool(false),
-//				BundleExpiration:                pulumi.Int(1),
-//				WelcomeEmailEnabled:             pulumi.Bool(false),
-//				AskAboutOverwrites:              pulumi.Bool(false),
-//				ShowRequestAccessLink:           pulumi.Bool(false),
-//				AlwaysMkdirParents:              pulumi.Bool(false),
-//				WelcomeEmailCc:                  pulumi.String("example"),
-//				WelcomeEmailSubject:             pulumi.String("example"),
-//				WelcomeCustomText:               pulumi.String("Welcome to my site!"),
-//				Language:                        pulumi.String("en"),
-//				WindowsModeFtp:                  pulumi.Bool(false),
-//				DefaultTimeZone:                 pulumi.String("Pacific Time (US & Canada)"),
-//				DesktopApp:                      pulumi.Bool(false),
-//				DesktopAppSessionIpPinning:      pulumi.Bool(false),
-//				DesktopAppSessionLifetime:       pulumi.Int(1),
-//				MobileApp:                       pulumi.Bool(false),
-//				MobileAppSessionIpPinning:       pulumi.Bool(false),
-//				MobileAppSessionLifetime:        pulumi.Int(1),
-//				FolderPermissionsGroupsOnly:     pulumi.Bool(false),
-//				WelcomeScreen:                   pulumi.String("enabled"),
-//				OfficeIntegrationAvailable:      pulumi.Bool(false),
-//				OfficeIntegrationType:           pulumi.String("only_office"),
-//				PinAllRemoteServersToSiteRegion: pulumi.Bool(false),
-//				MotdText:                        pulumi.String("example"),
-//				MotdUseForFtp:                   pulumi.Bool(false),
-//				MotdUseForSftp:                  pulumi.Bool(false),
-//				DisableAllAiFeatures:            pulumi.Bool(false),
+//				Name:                   pulumi.String("My Site"),
+//				Subdomain:              pulumi.String("mysite"),
+//				Domain:                 pulumi.String("my-custom-domain.com"),
+//				DomainHstsHeader:       pulumi.Bool(false),
+//				DomainLetsencryptChain: pulumi.String("default"),
+//				Email:                  pulumi.String("john.doe@files.com"),
+//				ReplyToEmail:           pulumi.String("jane.doe@files.com"),
+//				AllowBundleNames:       pulumi.Bool(false),
+//				BundleExpiration:       pulumi.Int(1),
+//				BundleMaxUses:          pulumi.Int(1),
+//				DangerouslyUseCustomDomainForTransferUrls: pulumi.Bool(false),
+//				WelcomeEmailEnabled:                       pulumi.Bool(false),
+//				AskAboutOverwrites:                        pulumi.Bool(false),
+//				ShowRequestAccessLink:                     pulumi.Bool(false),
+//				AlwaysMkdirParents:                        pulumi.Bool(false),
+//				WelcomeEmailCc:                            pulumi.String("example"),
+//				WelcomeEmailSubject:                       pulumi.String("example"),
+//				WelcomeCustomText:                         pulumi.String("Welcome to my site!"),
+//				Language:                                  pulumi.String("en"),
+//				WindowsModeFtp:                            pulumi.Bool(false),
+//				DefaultTimeZone:                           pulumi.String("Pacific Time (US & Canada)"),
+//				DesktopApp:                                pulumi.Bool(false),
+//				DesktopAppSessionIpPinning:                pulumi.Bool(false),
+//				DesktopAppSessionLifetime:                 pulumi.Int(1),
+//				MobileApp:                                 pulumi.Bool(false),
+//				MobileAppSessionIpPinning:                 pulumi.Bool(false),
+//				MobileAppSessionLifetime:                  pulumi.Int(1),
+//				FolderPermissionsGroupsOnly:               pulumi.Bool(false),
+//				WelcomeScreen:                             pulumi.String("enabled"),
+//				OfficeIntegrationAvailable:                pulumi.Bool(false),
+//				OfficeIntegrationType:                     pulumi.String("only_office"),
+//				PinAllRemoteServersToSiteRegion:           pulumi.Bool(false),
+//				MotdText:                                  pulumi.String("example"),
+//				MotdUseForFtp:                             pulumi.Bool(false),
+//				MotdUseForSftp:                            pulumi.Bool(false),
+//				DisableAllAiFeatures:                      pulumi.Bool(false),
 //				AiFeatureAvailability: pulumi.Any(map[string]interface{}{
 //					"inAppAiAssistant": map[string]bool{
 //						"siteAdmins":           true,
@@ -94,6 +96,7 @@ import (
 //				SessionExpiryMinutes:                               pulumi.Int(1),
 //				LegacyPairingEnabled:                               pulumi.Bool(false),
 //				SslRequired:                                        pulumi.Bool(false),
+//				FtpTlsSessionReuseRequired:                         pulumi.Bool(false),
 //				SftpInsecureCiphers:                                pulumi.Bool(false),
 //				SftpInsecureDiffieHellman:                          pulumi.Bool(false),
 //				DisableFilesCertificateGeneration:                  pulumi.Bool(false),
@@ -108,6 +111,7 @@ import (
 //				AllowUserLevel2faOverride:                          pulumi.Bool(false),
 //				AllowUserLevelAllowedIpOverride:                    pulumi.Bool(false),
 //				AllowUserLevelSslOverride:                          pulumi.Bool(false),
+//				AllowUserLevelFtpTlsSessionReuseOverride:           pulumi.Bool(false),
 //				EnforceParentSiteUserIpRestrictions:                pulumi.Bool(false),
 //				DisallowedCountries:                                pulumi.String("US,DE"),
 //				DaysToRetainBackups:                                pulumi.Int(1),
@@ -251,6 +255,8 @@ type Site struct {
 	AllowUserLevel2faOverride pulumi.BoolOutput `pulumi:"allowUserLevel2faOverride"`
 	// Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
 	AllowUserLevelAllowedIpOverride pulumi.BoolOutput `pulumi:"allowUserLevelAllowedIpOverride"`
+	// Allow per-user overrides of the FTP TLS session reuse requirement?
+	AllowUserLevelFtpTlsSessionReuseOverride pulumi.BoolOutput `pulumi:"allowUserLevelFtpTlsSessionReuseOverride"`
 	// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 	AllowUserLevelSslOverride pulumi.BoolOutput `pulumi:"allowUserLevelSslOverride"`
 	// Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
@@ -281,6 +287,8 @@ type Site struct {
 	BundleActivityNotifications pulumi.StringOutput `pulumi:"bundleActivityNotifications"`
 	// Site-wide Bundle expiration in days
 	BundleExpiration pulumi.IntOutput `pulumi:"bundleExpiration"`
+	// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+	BundleMaxUses pulumi.IntOutput `pulumi:"bundleMaxUses"`
 	// Custom error message to show when bundle is not found.
 	BundleNotFoundMessage pulumi.StringOutput `pulumi:"bundleNotFoundMessage"`
 	// Do Bundles require password protection?
@@ -337,6 +345,8 @@ type Site struct {
 	Currency pulumi.StringOutput `pulumi:"currency"`
 	// Is this site using a custom namespace for users?
 	CustomNamespace pulumi.BoolOutput `pulumi:"customNamespace"`
+	// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+	DangerouslyUseCustomDomainForTransferUrls pulumi.BoolOutput `pulumi:"dangerouslyUseCustomDomainForTransferUrls"`
 	// Is WebDAV enabled?
 	DavEnabled pulumi.BoolOutput `pulumi:"davEnabled"`
 	// Use user FTP roots also for WebDAV?
@@ -385,6 +395,8 @@ type Site struct {
 	FolderPermissionsGroupsOnly pulumi.BoolOutput `pulumi:"folderPermissionsGroupsOnly"`
 	// Is FTP enabled?
 	FtpEnabled pulumi.BoolOutput `pulumi:"ftpEnabled"`
+	// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+	FtpTlsSessionReuseRequired pulumi.BoolOutput `pulumi:"ftpTlsSessionReuseRequired"`
 	// Allow group admins to create users in their groups
 	GroupAdminsCanAddUsers pulumi.BoolOutput `pulumi:"groupAdminsCanAddUsers"`
 	// Allow group admins to exempt users in their groups from lifecycle rules
@@ -597,7 +609,7 @@ type Site struct {
 	UsersCanCreateSshKeys pulumi.BoolOutput `pulumi:"usersCanCreateSshKeys"`
 	// Custom text send in user welcome email
 	WelcomeCustomText pulumi.StringOutput `pulumi:"welcomeCustomText"`
-	// Include this email in welcome emails if enabled
+	// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 	WelcomeEmailCc pulumi.StringOutput `pulumi:"welcomeEmailCc"`
 	// Will the welcome email be sent to new users?
 	WelcomeEmailEnabled pulumi.BoolOutput `pulumi:"welcomeEmailEnabled"`
@@ -659,6 +671,8 @@ type siteState struct {
 	AllowUserLevel2faOverride *bool `pulumi:"allowUserLevel2faOverride"`
 	// Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
 	AllowUserLevelAllowedIpOverride *bool `pulumi:"allowUserLevelAllowedIpOverride"`
+	// Allow per-user overrides of the FTP TLS session reuse requirement?
+	AllowUserLevelFtpTlsSessionReuseOverride *bool `pulumi:"allowUserLevelFtpTlsSessionReuseOverride"`
 	// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 	AllowUserLevelSslOverride *bool `pulumi:"allowUserLevelSslOverride"`
 	// Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
@@ -689,6 +703,8 @@ type siteState struct {
 	BundleActivityNotifications *string `pulumi:"bundleActivityNotifications"`
 	// Site-wide Bundle expiration in days
 	BundleExpiration *int `pulumi:"bundleExpiration"`
+	// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+	BundleMaxUses *int `pulumi:"bundleMaxUses"`
 	// Custom error message to show when bundle is not found.
 	BundleNotFoundMessage *string `pulumi:"bundleNotFoundMessage"`
 	// Do Bundles require password protection?
@@ -745,6 +761,8 @@ type siteState struct {
 	Currency *string `pulumi:"currency"`
 	// Is this site using a custom namespace for users?
 	CustomNamespace *bool `pulumi:"customNamespace"`
+	// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+	DangerouslyUseCustomDomainForTransferUrls *bool `pulumi:"dangerouslyUseCustomDomainForTransferUrls"`
 	// Is WebDAV enabled?
 	DavEnabled *bool `pulumi:"davEnabled"`
 	// Use user FTP roots also for WebDAV?
@@ -793,6 +811,8 @@ type siteState struct {
 	FolderPermissionsGroupsOnly *bool `pulumi:"folderPermissionsGroupsOnly"`
 	// Is FTP enabled?
 	FtpEnabled *bool `pulumi:"ftpEnabled"`
+	// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+	FtpTlsSessionReuseRequired *bool `pulumi:"ftpTlsSessionReuseRequired"`
 	// Allow group admins to create users in their groups
 	GroupAdminsCanAddUsers *bool `pulumi:"groupAdminsCanAddUsers"`
 	// Allow group admins to exempt users in their groups from lifecycle rules
@@ -1005,7 +1025,7 @@ type siteState struct {
 	UsersCanCreateSshKeys *bool `pulumi:"usersCanCreateSshKeys"`
 	// Custom text send in user welcome email
 	WelcomeCustomText *string `pulumi:"welcomeCustomText"`
-	// Include this email in welcome emails if enabled
+	// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 	WelcomeEmailCc *string `pulumi:"welcomeEmailCc"`
 	// Will the welcome email be sent to new users?
 	WelcomeEmailEnabled *bool `pulumi:"welcomeEmailEnabled"`
@@ -1038,6 +1058,8 @@ type SiteState struct {
 	AllowUserLevel2faOverride pulumi.BoolPtrInput
 	// Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
 	AllowUserLevelAllowedIpOverride pulumi.BoolPtrInput
+	// Allow per-user overrides of the FTP TLS session reuse requirement?
+	AllowUserLevelFtpTlsSessionReuseOverride pulumi.BoolPtrInput
 	// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 	AllowUserLevelSslOverride pulumi.BoolPtrInput
 	// Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
@@ -1068,6 +1090,8 @@ type SiteState struct {
 	BundleActivityNotifications pulumi.StringPtrInput
 	// Site-wide Bundle expiration in days
 	BundleExpiration pulumi.IntPtrInput
+	// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+	BundleMaxUses pulumi.IntPtrInput
 	// Custom error message to show when bundle is not found.
 	BundleNotFoundMessage pulumi.StringPtrInput
 	// Do Bundles require password protection?
@@ -1124,6 +1148,8 @@ type SiteState struct {
 	Currency pulumi.StringPtrInput
 	// Is this site using a custom namespace for users?
 	CustomNamespace pulumi.BoolPtrInput
+	// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+	DangerouslyUseCustomDomainForTransferUrls pulumi.BoolPtrInput
 	// Is WebDAV enabled?
 	DavEnabled pulumi.BoolPtrInput
 	// Use user FTP roots also for WebDAV?
@@ -1172,6 +1198,8 @@ type SiteState struct {
 	FolderPermissionsGroupsOnly pulumi.BoolPtrInput
 	// Is FTP enabled?
 	FtpEnabled pulumi.BoolPtrInput
+	// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+	FtpTlsSessionReuseRequired pulumi.BoolPtrInput
 	// Allow group admins to create users in their groups
 	GroupAdminsCanAddUsers pulumi.BoolPtrInput
 	// Allow group admins to exempt users in their groups from lifecycle rules
@@ -1384,7 +1412,7 @@ type SiteState struct {
 	UsersCanCreateSshKeys pulumi.BoolPtrInput
 	// Custom text send in user welcome email
 	WelcomeCustomText pulumi.StringPtrInput
-	// Include this email in welcome emails if enabled
+	// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 	WelcomeEmailCc pulumi.StringPtrInput
 	// Will the welcome email be sent to new users?
 	WelcomeEmailEnabled pulumi.BoolPtrInput
@@ -1425,6 +1453,8 @@ type siteArgs struct {
 	AllowUserLevel2faOverride *bool `pulumi:"allowUserLevel2faOverride"`
 	// Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
 	AllowUserLevelAllowedIpOverride *bool `pulumi:"allowUserLevelAllowedIpOverride"`
+	// Allow per-user overrides of the FTP TLS session reuse requirement?
+	AllowUserLevelFtpTlsSessionReuseOverride *bool `pulumi:"allowUserLevelFtpTlsSessionReuseOverride"`
 	// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 	AllowUserLevelSslOverride *bool `pulumi:"allowUserLevelSslOverride"`
 	// Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
@@ -1455,6 +1485,8 @@ type siteArgs struct {
 	BundleActivityNotifications *string `pulumi:"bundleActivityNotifications"`
 	// Site-wide Bundle expiration in days
 	BundleExpiration *int `pulumi:"bundleExpiration"`
+	// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+	BundleMaxUses *int `pulumi:"bundleMaxUses"`
 	// Custom error message to show when bundle is not found.
 	BundleNotFoundMessage *string `pulumi:"bundleNotFoundMessage"`
 	// Do Bundles require password protection?
@@ -1503,6 +1535,8 @@ type siteArgs struct {
 	Color2TopText *string `pulumi:"color2TopText"`
 	// Is this site using a custom namespace for users?
 	CustomNamespace *bool `pulumi:"customNamespace"`
+	// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+	DangerouslyUseCustomDomainForTransferUrls *bool `pulumi:"dangerouslyUseCustomDomainForTransferUrls"`
 	// Is WebDAV enabled?
 	DavEnabled *bool `pulumi:"davEnabled"`
 	// Use user FTP roots also for WebDAV?
@@ -1549,6 +1583,8 @@ type siteArgs struct {
 	FolderPermissionsGroupsOnly *bool `pulumi:"folderPermissionsGroupsOnly"`
 	// Is FTP enabled?
 	FtpEnabled *bool `pulumi:"ftpEnabled"`
+	// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+	FtpTlsSessionReuseRequired *bool `pulumi:"ftpTlsSessionReuseRequired"`
 	// Allow group admins to create users in their groups
 	GroupAdminsCanAddUsers *bool `pulumi:"groupAdminsCanAddUsers"`
 	// Allow group admins to exempt users in their groups from lifecycle rules
@@ -1719,7 +1755,7 @@ type siteArgs struct {
 	UsersCanCreateSshKeys *bool `pulumi:"usersCanCreateSshKeys"`
 	// Custom text send in user welcome email
 	WelcomeCustomText *string `pulumi:"welcomeCustomText"`
-	// Include this email in welcome emails if enabled
+	// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 	WelcomeEmailCc *string `pulumi:"welcomeEmailCc"`
 	// Will the welcome email be sent to new users?
 	WelcomeEmailEnabled *bool `pulumi:"welcomeEmailEnabled"`
@@ -1751,6 +1787,8 @@ type SiteArgs struct {
 	AllowUserLevel2faOverride pulumi.BoolPtrInput
 	// Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
 	AllowUserLevelAllowedIpOverride pulumi.BoolPtrInput
+	// Allow per-user overrides of the FTP TLS session reuse requirement?
+	AllowUserLevelFtpTlsSessionReuseOverride pulumi.BoolPtrInput
 	// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 	AllowUserLevelSslOverride pulumi.BoolPtrInput
 	// Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
@@ -1781,6 +1819,8 @@ type SiteArgs struct {
 	BundleActivityNotifications pulumi.StringPtrInput
 	// Site-wide Bundle expiration in days
 	BundleExpiration pulumi.IntPtrInput
+	// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+	BundleMaxUses pulumi.IntPtrInput
 	// Custom error message to show when bundle is not found.
 	BundleNotFoundMessage pulumi.StringPtrInput
 	// Do Bundles require password protection?
@@ -1829,6 +1869,8 @@ type SiteArgs struct {
 	Color2TopText pulumi.StringPtrInput
 	// Is this site using a custom namespace for users?
 	CustomNamespace pulumi.BoolPtrInput
+	// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+	DangerouslyUseCustomDomainForTransferUrls pulumi.BoolPtrInput
 	// Is WebDAV enabled?
 	DavEnabled pulumi.BoolPtrInput
 	// Use user FTP roots also for WebDAV?
@@ -1875,6 +1917,8 @@ type SiteArgs struct {
 	FolderPermissionsGroupsOnly pulumi.BoolPtrInput
 	// Is FTP enabled?
 	FtpEnabled pulumi.BoolPtrInput
+	// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+	FtpTlsSessionReuseRequired pulumi.BoolPtrInput
 	// Allow group admins to create users in their groups
 	GroupAdminsCanAddUsers pulumi.BoolPtrInput
 	// Allow group admins to exempt users in their groups from lifecycle rules
@@ -2045,7 +2089,7 @@ type SiteArgs struct {
 	UsersCanCreateSshKeys pulumi.BoolPtrInput
 	// Custom text send in user welcome email
 	WelcomeCustomText pulumi.StringPtrInput
-	// Include this email in welcome emails if enabled
+	// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 	WelcomeEmailCc pulumi.StringPtrInput
 	// Will the welcome email be sent to new users?
 	WelcomeEmailEnabled pulumi.BoolPtrInput
@@ -2191,6 +2235,11 @@ func (o SiteOutput) AllowUserLevelAllowedIpOverride() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.AllowUserLevelAllowedIpOverride }).(pulumi.BoolOutput)
 }
 
+// Allow per-user overrides of the FTP TLS session reuse requirement?
+func (o SiteOutput) AllowUserLevelFtpTlsSessionReuseOverride() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.AllowUserLevelFtpTlsSessionReuseOverride }).(pulumi.BoolOutput)
+}
+
 // Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 func (o SiteOutput) AllowUserLevelSslOverride() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.AllowUserLevelSslOverride }).(pulumi.BoolOutput)
@@ -2264,6 +2313,11 @@ func (o SiteOutput) BundleActivityNotifications() pulumi.StringOutput {
 // Site-wide Bundle expiration in days
 func (o SiteOutput) BundleExpiration() pulumi.IntOutput {
 	return o.ApplyT(func(v *Site) pulumi.IntOutput { return v.BundleExpiration }).(pulumi.IntOutput)
+}
+
+// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+func (o SiteOutput) BundleMaxUses() pulumi.IntOutput {
+	return o.ApplyT(func(v *Site) pulumi.IntOutput { return v.BundleMaxUses }).(pulumi.IntOutput)
 }
 
 // Custom error message to show when bundle is not found.
@@ -2406,6 +2460,11 @@ func (o SiteOutput) CustomNamespace() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.CustomNamespace }).(pulumi.BoolOutput)
 }
 
+// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+func (o SiteOutput) DangerouslyUseCustomDomainForTransferUrls() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.DangerouslyUseCustomDomainForTransferUrls }).(pulumi.BoolOutput)
+}
+
 // Is WebDAV enabled?
 func (o SiteOutput) DavEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.DavEnabled }).(pulumi.BoolOutput)
@@ -2524,6 +2583,11 @@ func (o SiteOutput) FolderPermissionsGroupsOnly() pulumi.BoolOutput {
 // Is FTP enabled?
 func (o SiteOutput) FtpEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.FtpEnabled }).(pulumi.BoolOutput)
+}
+
+// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+func (o SiteOutput) FtpTlsSessionReuseRequired() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Site) pulumi.BoolOutput { return v.FtpTlsSessionReuseRequired }).(pulumi.BoolOutput)
 }
 
 // Allow group admins to create users in their groups
@@ -3056,7 +3120,7 @@ func (o SiteOutput) WelcomeCustomText() pulumi.StringOutput {
 	return o.ApplyT(func(v *Site) pulumi.StringOutput { return v.WelcomeCustomText }).(pulumi.StringOutput)
 }
 
-// Include this email in welcome emails if enabled
+// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 func (o SiteOutput) WelcomeEmailCc() pulumi.StringOutput {
 	return o.ApplyT(func(v *Site) pulumi.StringOutput { return v.WelcomeEmailCc }).(pulumi.StringOutput)
 }

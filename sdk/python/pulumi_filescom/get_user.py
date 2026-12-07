@@ -26,7 +26,7 @@ class GetUserResult:
     """
     A collection of values returned by getUser.
     """
-    def __init__(__self__, active2fa=None, admin_group_ids=None, ai_assistant_personality_id=None, allowed_ips=None, api_keys_count=None, attachments_permission=None, authenticate_until=None, authentication_method=None, avatar_url=None, billable=None, billing_permission=None, bypass_site_allowed_ips=None, bypass_user_lifecycle_rules=None, company=None, created_at=None, dav_permission=None, days_remaining_until_password_expire=None, default_workspace_id=None, desktop_configuration_profile_id=None, disabled=None, disabled_expired_or_inactive=None, email=None, externally_managed=None, filesystem_layout=None, first_login_at=None, ftp_permission=None, group_ids=None, header_text=None, id=None, integration_centric_profile_id=None, language=None, last_active_at=None, last_api_use_at=None, last_dav_login_at=None, last_desktop_login_at=None, last_ftp_login_at=None, last_login_at=None, last_protocol_cipher=None, last_restapi_login_at=None, last_sftp_login_at=None, last_web_login_at=None, lockout_expires=None, name=None, notes=None, notification_daily_send_time=None, notify_on_all_automation_failures=None, notify_on_all_expectation_failures=None, notify_on_all_pending_work_failures=None, notify_on_all_siem_http_destination_failures=None, notify_on_all_site_warnings=None, notify_on_all_sso_failures=None, notify_on_all_sync_failures=None, notify_on_all_user_security_events=None, office_integration_enabled=None, partner_admin=None, partner_id=None, partner_name=None, password_expire_at=None, password_expired=None, password_set_at=None, password_validity_days=None, primary_group_id=None, public_keys_count=None, readonly_site_admin=None, receive_admin_alerts=None, require2fa=None, require_login_by=None, require_password_change=None, responsible_group_id=None, responsible_user_id=None, restapi_permission=None, s3_compatible_endpoint_permission=None, self_managed=None, sftp_permission=None, site_admin=None, site_id=None, skip_welcome_screen=None, ssl_required=None, sso_strategy_id=None, tags=None, time_zone=None, type_of2fa=None, type_of2fa_for_display=None, user_home=None, user_root=None, username=None, workspace_admin=None, workspace_id=None):
+    def __init__(__self__, active2fa=None, admin_group_ids=None, ai_assistant_personality_id=None, allowed_ips=None, api_keys_count=None, attachments_permission=None, authenticate_until=None, authentication_method=None, avatar_url=None, billable=None, billing_permission=None, bypass_site_allowed_ips=None, bypass_user_lifecycle_rules=None, company=None, created_at=None, dav_permission=None, days_remaining_until_password_expire=None, desktop_configuration_profile_id=None, disabled=None, disabled_expired_or_inactive=None, email=None, externally_managed=None, filesystem_layout=None, first_login_at=None, ftp_permission=None, ftp_tls_session_reuse_required=None, group_ids=None, header_text=None, id=None, integration_centric_profile_id=None, language=None, last_active_at=None, last_api_use_at=None, last_dav_login_at=None, last_desktop_login_at=None, last_ftp_login_at=None, last_login_at=None, last_protocol_cipher=None, last_restapi_login_at=None, last_sftp_login_at=None, last_web_login_at=None, lockout_expires=None, name=None, notes=None, notification_daily_send_time=None, notify_on_all_automation_failures=None, notify_on_all_expectation_failures=None, notify_on_all_pending_work_failures=None, notify_on_all_siem_http_destination_failures=None, notify_on_all_site_warnings=None, notify_on_all_sso_failures=None, notify_on_all_sync_failures=None, notify_on_all_user_security_events=None, office_integration_enabled=None, partner_admin=None, partner_id=None, partner_name=None, password_expire_at=None, password_expired=None, password_set_at=None, password_validity_days=None, preferred_workspace_id=None, primary_group_id=None, public_keys_count=None, readonly_site_admin=None, receive_admin_alerts=None, require2fa=None, require_login_by=None, require_password_change=None, responsible_group_id=None, responsible_user_id=None, restapi_permission=None, s3_compatible_endpoint_permission=None, self_managed=None, sftp_permission=None, site_admin=None, site_id=None, skip_welcome_screen=None, ssl_required=None, sso_strategy_id=None, tags=None, time_zone=None, type_of2fa=None, type_of2fa_for_display=None, user_home=None, user_root=None, username=None, workspace_admin=None, workspace_id=None):
         if active2fa and not isinstance(active2fa, bool):
             raise TypeError("Expected argument 'active2fa' to be a bool")
         pulumi.set(__self__, "active2fa", active2fa)
@@ -78,9 +78,6 @@ class GetUserResult:
         if days_remaining_until_password_expire and not isinstance(days_remaining_until_password_expire, int):
             raise TypeError("Expected argument 'days_remaining_until_password_expire' to be a int")
         pulumi.set(__self__, "days_remaining_until_password_expire", days_remaining_until_password_expire)
-        if default_workspace_id and not isinstance(default_workspace_id, int):
-            raise TypeError("Expected argument 'default_workspace_id' to be a int")
-        pulumi.set(__self__, "default_workspace_id", default_workspace_id)
         if desktop_configuration_profile_id and not isinstance(desktop_configuration_profile_id, int):
             raise TypeError("Expected argument 'desktop_configuration_profile_id' to be a int")
         pulumi.set(__self__, "desktop_configuration_profile_id", desktop_configuration_profile_id)
@@ -105,6 +102,9 @@ class GetUserResult:
         if ftp_permission and not isinstance(ftp_permission, bool):
             raise TypeError("Expected argument 'ftp_permission' to be a bool")
         pulumi.set(__self__, "ftp_permission", ftp_permission)
+        if ftp_tls_session_reuse_required and not isinstance(ftp_tls_session_reuse_required, str):
+            raise TypeError("Expected argument 'ftp_tls_session_reuse_required' to be a str")
+        pulumi.set(__self__, "ftp_tls_session_reuse_required", ftp_tls_session_reuse_required)
         if group_ids and not isinstance(group_ids, str):
             raise TypeError("Expected argument 'group_ids' to be a str")
         pulumi.set(__self__, "group_ids", group_ids)
@@ -210,6 +210,9 @@ class GetUserResult:
         if password_validity_days and not isinstance(password_validity_days, int):
             raise TypeError("Expected argument 'password_validity_days' to be a int")
         pulumi.set(__self__, "password_validity_days", password_validity_days)
+        if preferred_workspace_id and not isinstance(preferred_workspace_id, int):
+            raise TypeError("Expected argument 'preferred_workspace_id' to be a int")
+        pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if primary_group_id and not isinstance(primary_group_id, int):
             raise TypeError("Expected argument 'primary_group_id' to be a int")
         pulumi.set(__self__, "primary_group_id", primary_group_id)
@@ -429,14 +432,6 @@ class GetUserResult:
         return pulumi.get(self, "days_remaining_until_password_expire")
 
     @_builtins.property
-    @pulumi.getter(name="defaultWorkspaceId")
-    def default_workspace_id(self) -> _builtins.int:
-        """
-        Workspace ID the user should land in by default when more than one Workspace is available.
-        """
-        return pulumi.get(self, "default_workspace_id")
-
-    @_builtins.property
     @pulumi.getter(name="desktopConfigurationProfileId")
     def desktop_configuration_profile_id(self) -> _builtins.int:
         """
@@ -499,6 +494,14 @@ class GetUserResult:
         Can the user access with FTP/FTPS?
         """
         return pulumi.get(self, "ftp_permission")
+
+    @_builtins.property
+    @pulumi.getter(name="ftpTlsSessionReuseRequired")
+    def ftp_tls_session_reuse_required(self) -> _builtins.str:
+        """
+        FTP TLS session reuse requirement: use*system*setting, always*require, or never*require
+        """
+        return pulumi.get(self, "ftp_tls_session_reuse_required")
 
     @_builtins.property
     @pulumi.getter(name="groupIds")
@@ -781,6 +784,14 @@ class GetUserResult:
         return pulumi.get(self, "password_validity_days")
 
     @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> _builtins.int:
+        """
+        Workspace ID the user should land in by default when more than one Workspace is available.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @_builtins.property
     @pulumi.getter(name="primaryGroupId")
     def primary_group_id(self) -> _builtins.int:
         """
@@ -1020,7 +1031,6 @@ class AwaitableGetUserResult(GetUserResult):
             created_at=self.created_at,
             dav_permission=self.dav_permission,
             days_remaining_until_password_expire=self.days_remaining_until_password_expire,
-            default_workspace_id=self.default_workspace_id,
             desktop_configuration_profile_id=self.desktop_configuration_profile_id,
             disabled=self.disabled,
             disabled_expired_or_inactive=self.disabled_expired_or_inactive,
@@ -1029,6 +1039,7 @@ class AwaitableGetUserResult(GetUserResult):
             filesystem_layout=self.filesystem_layout,
             first_login_at=self.first_login_at,
             ftp_permission=self.ftp_permission,
+            ftp_tls_session_reuse_required=self.ftp_tls_session_reuse_required,
             group_ids=self.group_ids,
             header_text=self.header_text,
             id=self.id,
@@ -1064,6 +1075,7 @@ class AwaitableGetUserResult(GetUserResult):
             password_expired=self.password_expired,
             password_set_at=self.password_set_at,
             password_validity_days=self.password_validity_days,
+            preferred_workspace_id=self.preferred_workspace_id,
             primary_group_id=self.primary_group_id,
             public_keys_count=self.public_keys_count,
             readonly_site_admin=self.readonly_site_admin,
@@ -1153,7 +1165,6 @@ def get_user(id: Optional[_builtins.int] = None,
         created_at=pulumi.get(__ret__, 'created_at'),
         dav_permission=pulumi.get(__ret__, 'dav_permission'),
         days_remaining_until_password_expire=pulumi.get(__ret__, 'days_remaining_until_password_expire'),
-        default_workspace_id=pulumi.get(__ret__, 'default_workspace_id'),
         desktop_configuration_profile_id=pulumi.get(__ret__, 'desktop_configuration_profile_id'),
         disabled=pulumi.get(__ret__, 'disabled'),
         disabled_expired_or_inactive=pulumi.get(__ret__, 'disabled_expired_or_inactive'),
@@ -1162,6 +1173,7 @@ def get_user(id: Optional[_builtins.int] = None,
         filesystem_layout=pulumi.get(__ret__, 'filesystem_layout'),
         first_login_at=pulumi.get(__ret__, 'first_login_at'),
         ftp_permission=pulumi.get(__ret__, 'ftp_permission'),
+        ftp_tls_session_reuse_required=pulumi.get(__ret__, 'ftp_tls_session_reuse_required'),
         group_ids=pulumi.get(__ret__, 'group_ids'),
         header_text=pulumi.get(__ret__, 'header_text'),
         id=pulumi.get(__ret__, 'id'),
@@ -1197,6 +1209,7 @@ def get_user(id: Optional[_builtins.int] = None,
         password_expired=pulumi.get(__ret__, 'password_expired'),
         password_set_at=pulumi.get(__ret__, 'password_set_at'),
         password_validity_days=pulumi.get(__ret__, 'password_validity_days'),
+        preferred_workspace_id=pulumi.get(__ret__, 'preferred_workspace_id'),
         primary_group_id=pulumi.get(__ret__, 'primary_group_id'),
         public_keys_count=pulumi.get(__ret__, 'public_keys_count'),
         readonly_site_admin=pulumi.get(__ret__, 'readonly_site_admin'),
@@ -1283,7 +1296,6 @@ def get_user_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
         created_at=pulumi.get(__response__, 'created_at'),
         dav_permission=pulumi.get(__response__, 'dav_permission'),
         days_remaining_until_password_expire=pulumi.get(__response__, 'days_remaining_until_password_expire'),
-        default_workspace_id=pulumi.get(__response__, 'default_workspace_id'),
         desktop_configuration_profile_id=pulumi.get(__response__, 'desktop_configuration_profile_id'),
         disabled=pulumi.get(__response__, 'disabled'),
         disabled_expired_or_inactive=pulumi.get(__response__, 'disabled_expired_or_inactive'),
@@ -1292,6 +1304,7 @@ def get_user_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
         filesystem_layout=pulumi.get(__response__, 'filesystem_layout'),
         first_login_at=pulumi.get(__response__, 'first_login_at'),
         ftp_permission=pulumi.get(__response__, 'ftp_permission'),
+        ftp_tls_session_reuse_required=pulumi.get(__response__, 'ftp_tls_session_reuse_required'),
         group_ids=pulumi.get(__response__, 'group_ids'),
         header_text=pulumi.get(__response__, 'header_text'),
         id=pulumi.get(__response__, 'id'),
@@ -1327,6 +1340,7 @@ def get_user_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
         password_expired=pulumi.get(__response__, 'password_expired'),
         password_set_at=pulumi.get(__response__, 'password_set_at'),
         password_validity_days=pulumi.get(__response__, 'password_validity_days'),
+        preferred_workspace_id=pulumi.get(__response__, 'preferred_workspace_id'),
         primary_group_id=pulumi.get(__response__, 'primary_group_id'),
         public_keys_count=pulumi.get(__response__, 'public_keys_count'),
         readonly_site_admin=pulumi.get(__response__, 'readonly_site_admin'),

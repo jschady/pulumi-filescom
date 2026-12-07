@@ -21,6 +21,12 @@ __all__ = [
     'AutomationDefinitionEdgeArgsDict',
     'AutomationDefinitionNodeArgs',
     'AutomationDefinitionNodeArgsDict',
+    'AutomationDefinitionNodeAddUserToGroupArgs',
+    'AutomationDefinitionNodeAddUserToGroupArgsDict',
+    'AutomationDefinitionNodeAddUserToGroupConfigArgs',
+    'AutomationDefinitionNodeAddUserToGroupConfigArgsDict',
+    'AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgs',
+    'AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgsDict',
     'AutomationDefinitionNodeAgentComputeArgs',
     'AutomationDefinitionNodeAgentComputeArgsDict',
     'AutomationDefinitionNodeAgentComputeConfigArgs',
@@ -33,6 +39,14 @@ __all__ = [
     'AutomationDefinitionNodeAggregateConfigArgsDict',
     'AutomationDefinitionNodeAggregateConfigOnErrorArgs',
     'AutomationDefinitionNodeAggregateConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeApplicationActionArgs',
+    'AutomationDefinitionNodeApplicationActionArgsDict',
+    'AutomationDefinitionNodeApplicationActionConfigArgs',
+    'AutomationDefinitionNodeApplicationActionConfigArgsDict',
+    'AutomationDefinitionNodeApplicationActionConfigMappingsArgs',
+    'AutomationDefinitionNodeApplicationActionConfigMappingsArgsDict',
+    'AutomationDefinitionNodeApplicationActionConfigOnErrorArgs',
+    'AutomationDefinitionNodeApplicationActionConfigOnErrorArgsDict',
     'AutomationDefinitionNodeAs2SendArgs',
     'AutomationDefinitionNodeAs2SendArgsDict',
     'AutomationDefinitionNodeAs2SendConfigArgs',
@@ -51,6 +65,30 @@ __all__ = [
     'AutomationDefinitionNodeCreateFolderConfigArgsDict',
     'AutomationDefinitionNodeCreateFolderConfigOnErrorArgs',
     'AutomationDefinitionNodeCreateFolderConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeCreateGroupArgs',
+    'AutomationDefinitionNodeCreateGroupArgsDict',
+    'AutomationDefinitionNodeCreateGroupConfigArgs',
+    'AutomationDefinitionNodeCreateGroupConfigArgsDict',
+    'AutomationDefinitionNodeCreateGroupConfigOnErrorArgs',
+    'AutomationDefinitionNodeCreateGroupConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeCreatePermissionArgs',
+    'AutomationDefinitionNodeCreatePermissionArgsDict',
+    'AutomationDefinitionNodeCreatePermissionConfigArgs',
+    'AutomationDefinitionNodeCreatePermissionConfigArgsDict',
+    'AutomationDefinitionNodeCreatePermissionConfigOnErrorArgs',
+    'AutomationDefinitionNodeCreatePermissionConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeCreateShareLinkArgs',
+    'AutomationDefinitionNodeCreateShareLinkArgsDict',
+    'AutomationDefinitionNodeCreateShareLinkConfigArgs',
+    'AutomationDefinitionNodeCreateShareLinkConfigArgsDict',
+    'AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgs',
+    'AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeCreateUserArgs',
+    'AutomationDefinitionNodeCreateUserArgsDict',
+    'AutomationDefinitionNodeCreateUserConfigArgs',
+    'AutomationDefinitionNodeCreateUserConfigArgsDict',
+    'AutomationDefinitionNodeCreateUserConfigOnErrorArgs',
+    'AutomationDefinitionNodeCreateUserConfigOnErrorArgsDict',
     'AutomationDefinitionNodeDeleteFileArgs',
     'AutomationDefinitionNodeDeleteFileArgsDict',
     'AutomationDefinitionNodeDeleteFileConfigArgs',
@@ -75,6 +113,12 @@ __all__ = [
     'AutomationDefinitionNodeFilterConfigArgsDict',
     'AutomationDefinitionNodeFilterConfigOnErrorArgs',
     'AutomationDefinitionNodeFilterConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeForEachArgs',
+    'AutomationDefinitionNodeForEachArgsDict',
+    'AutomationDefinitionNodeForEachConfigArgs',
+    'AutomationDefinitionNodeForEachConfigArgsDict',
+    'AutomationDefinitionNodeForEachConfigOnErrorArgs',
+    'AutomationDefinitionNodeForEachConfigOnErrorArgsDict',
     'AutomationDefinitionNodeGpgDecryptArgs',
     'AutomationDefinitionNodeGpgDecryptArgsDict',
     'AutomationDefinitionNodeGpgDecryptConfigArgs',
@@ -87,6 +131,12 @@ __all__ = [
     'AutomationDefinitionNodeGpgEncryptConfigArgsDict',
     'AutomationDefinitionNodeGpgEncryptConfigOnErrorArgs',
     'AutomationDefinitionNodeGpgEncryptConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeHttpRequestArgs',
+    'AutomationDefinitionNodeHttpRequestArgsDict',
+    'AutomationDefinitionNodeHttpRequestConfigArgs',
+    'AutomationDefinitionNodeHttpRequestConfigArgsDict',
+    'AutomationDefinitionNodeHttpRequestConfigOnErrorArgs',
+    'AutomationDefinitionNodeHttpRequestConfigOnErrorArgsDict',
     'AutomationDefinitionNodeIfArgs',
     'AutomationDefinitionNodeIfArgsDict',
     'AutomationDefinitionNodeIfConfigArgs',
@@ -105,6 +155,12 @@ __all__ = [
     'AutomationDefinitionNodeImportFileConfigArgsDict',
     'AutomationDefinitionNodeImportFileConfigOnErrorArgs',
     'AutomationDefinitionNodeImportFileConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeImportIntoDatabaseArgs',
+    'AutomationDefinitionNodeImportIntoDatabaseArgsDict',
+    'AutomationDefinitionNodeImportIntoDatabaseConfigArgs',
+    'AutomationDefinitionNodeImportIntoDatabaseConfigArgsDict',
+    'AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgs',
+    'AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgsDict',
     'AutomationDefinitionNodeJoinArgs',
     'AutomationDefinitionNodeJoinArgsDict',
     'AutomationDefinitionNodeJoinConfigArgs',
@@ -117,6 +173,30 @@ __all__ = [
     'AutomationDefinitionNodeMoveFileConfigArgsDict',
     'AutomationDefinitionNodeMoveFileConfigOnErrorArgs',
     'AutomationDefinitionNodeMoveFileConfigOnErrorArgsDict',
+    'AutomationDefinitionNodePublishAmazonSnsArgs',
+    'AutomationDefinitionNodePublishAmazonSnsArgsDict',
+    'AutomationDefinitionNodePublishAmazonSnsConfigArgs',
+    'AutomationDefinitionNodePublishAmazonSnsConfigArgsDict',
+    'AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgs',
+    'AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgsDict',
+    'AutomationDefinitionNodePublishAmazonSqsArgs',
+    'AutomationDefinitionNodePublishAmazonSqsArgsDict',
+    'AutomationDefinitionNodePublishAmazonSqsConfigArgs',
+    'AutomationDefinitionNodePublishAmazonSqsConfigArgsDict',
+    'AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgs',
+    'AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgsDict',
+    'AutomationDefinitionNodePublishAzureServiceBusArgs',
+    'AutomationDefinitionNodePublishAzureServiceBusArgsDict',
+    'AutomationDefinitionNodePublishAzureServiceBusConfigArgs',
+    'AutomationDefinitionNodePublishAzureServiceBusConfigArgsDict',
+    'AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgs',
+    'AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgsDict',
+    'AutomationDefinitionNodePublishGooglePubsubArgs',
+    'AutomationDefinitionNodePublishGooglePubsubArgsDict',
+    'AutomationDefinitionNodePublishGooglePubsubConfigArgs',
+    'AutomationDefinitionNodePublishGooglePubsubConfigArgsDict',
+    'AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgs',
+    'AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgsDict',
     'AutomationDefinitionNodeRunAutomationArgs',
     'AutomationDefinitionNodeRunAutomationArgsDict',
     'AutomationDefinitionNodeRunAutomationConfigArgs',
@@ -129,12 +209,24 @@ __all__ = [
     'AutomationDefinitionNodeRunSyncConfigArgsDict',
     'AutomationDefinitionNodeRunSyncConfigOnErrorArgs',
     'AutomationDefinitionNodeRunSyncConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeSendChatMessageArgs',
+    'AutomationDefinitionNodeSendChatMessageArgsDict',
+    'AutomationDefinitionNodeSendChatMessageConfigArgs',
+    'AutomationDefinitionNodeSendChatMessageConfigArgsDict',
+    'AutomationDefinitionNodeSendChatMessageConfigOnErrorArgs',
+    'AutomationDefinitionNodeSendChatMessageConfigOnErrorArgsDict',
     'AutomationDefinitionNodeSendEmailArgs',
     'AutomationDefinitionNodeSendEmailArgsDict',
     'AutomationDefinitionNodeSendEmailConfigArgs',
     'AutomationDefinitionNodeSendEmailConfigArgsDict',
     'AutomationDefinitionNodeSendEmailConfigOnErrorArgs',
     'AutomationDefinitionNodeSendEmailConfigOnErrorArgsDict',
+    'AutomationDefinitionNodeSendWebhookArgs',
+    'AutomationDefinitionNodeSendWebhookArgsDict',
+    'AutomationDefinitionNodeSendWebhookConfigArgs',
+    'AutomationDefinitionNodeSendWebhookConfigArgsDict',
+    'AutomationDefinitionNodeSendWebhookConfigOnErrorArgs',
+    'AutomationDefinitionNodeSendWebhookConfigOnErrorArgsDict',
     'AutomationDefinitionNodeSetMetadataArgs',
     'AutomationDefinitionNodeSetMetadataArgsDict',
     'AutomationDefinitionNodeSetMetadataConfigArgs',
@@ -175,6 +267,10 @@ __all__ = [
     'AutomationDefinitionNodeTriggerScheduledArgsDict',
     'AutomationDefinitionNodeTriggerScheduledConfigArgs',
     'AutomationDefinitionNodeTriggerScheduledConfigArgsDict',
+    'AutomationDefinitionNodeTriggerSharedArgs',
+    'AutomationDefinitionNodeTriggerSharedArgsDict',
+    'AutomationDefinitionNodeTriggerSharedConfigArgs',
+    'AutomationDefinitionNodeTriggerSharedConfigArgsDict',
     'AutomationDefinitionNodeTriggerWebhookArgs',
     'AutomationDefinitionNodeTriggerWebhookArgsDict',
     'AutomationDefinitionNodeTriggerWebhookConfigArgs',
@@ -197,6 +293,10 @@ __all__ = [
     'AutomationDefinitionNodeZipConfigArgsDict',
     'AutomationDefinitionNodeZipConfigOnErrorArgs',
     'AutomationDefinitionNodeZipConfigOnErrorArgsDict',
+    'DatabaseDestinationConfigArgs',
+    'DatabaseDestinationConfigArgsDict',
+    'ExpectationScheduleTimeExceptionArgs',
+    'ExpectationScheduleTimeExceptionArgsDict',
     'HolidayCalendarDefinitionArgs',
     'HolidayCalendarDefinitionArgsDict',
     'HolidayCalendarDefinitionMonthsArgs',
@@ -375,25 +475,40 @@ class AutomationDefinitionEdgeArgs:
 
 
 class AutomationDefinitionNodeArgsDict(TypedDict):
+    add_user_to_group: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupArgsDict']]]
     agent_compute: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeAgentComputeArgsDict']]]
     aggregate: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeAggregateArgsDict']]]
+    application_action: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeApplicationActionArgsDict']]]
     as2_send: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeAs2SendArgsDict']]]
     copy_file: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeCopyFileArgsDict']]]
     create_folder: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeCreateFolderArgsDict']]]
+    create_group: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeCreateGroupArgsDict']]]
+    create_permission: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeCreatePermissionArgsDict']]]
+    create_share_link: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkArgsDict']]]
+    create_user: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeCreateUserArgsDict']]]
     delete_file: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeDeleteFileArgsDict']]]
     document_convert: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeDocumentConvertArgsDict']]]
     extract: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeExtractArgsDict']]]
     filter: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeFilterArgsDict']]]
+    for_each: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeForEachArgsDict']]]
     gpg_decrypt: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeGpgDecryptArgsDict']]]
     gpg_encrypt: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeGpgEncryptArgsDict']]]
+    http_request: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeHttpRequestArgsDict']]]
     if_: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeIfArgsDict']]]
     image_convert: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeImageConvertArgsDict']]]
     import_file: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeImportFileArgsDict']]]
+    import_into_database: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeImportIntoDatabaseArgsDict']]]
     join: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeJoinArgsDict']]]
     move_file: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeMoveFileArgsDict']]]
+    publish_amazon_sns: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSnsArgsDict']]]
+    publish_amazon_sqs: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSqsArgsDict']]]
+    publish_azure_service_bus: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodePublishAzureServiceBusArgsDict']]]
+    publish_google_pubsub: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodePublishGooglePubsubArgsDict']]]
     run_automation: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeRunAutomationArgsDict']]]
     run_sync: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeRunSyncArgsDict']]]
+    send_chat_message: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeSendChatMessageArgsDict']]]
     send_email: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeSendEmailArgsDict']]]
+    send_webhook: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeSendWebhookArgsDict']]]
     set_metadata: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeSetMetadataArgsDict']]]
     switch: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeSwitchArgsDict']]]
     transform: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeTransformArgsDict']]]
@@ -402,6 +517,7 @@ class AutomationDefinitionNodeArgsDict(TypedDict):
     trigger_folder_creation: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeTriggerFolderCreationArgsDict']]]
     trigger_manual: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeTriggerManualArgsDict']]]
     trigger_scheduled: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeTriggerScheduledArgsDict']]]
+    trigger_shared: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedArgsDict']]]
     trigger_webhook: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeTriggerWebhookArgsDict']]]
     unzip: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeUnzipArgsDict']]]
     wait: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeWaitArgsDict']]]
@@ -410,25 +526,40 @@ class AutomationDefinitionNodeArgsDict(TypedDict):
 @pulumi.input_type
 class AutomationDefinitionNodeArgs:
     def __init__(__self__, *,
+                 add_user_to_group: pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupArgs']] = None,
                  agent_compute: pulumi.Input[Optional['AutomationDefinitionNodeAgentComputeArgs']] = None,
                  aggregate: pulumi.Input[Optional['AutomationDefinitionNodeAggregateArgs']] = None,
+                 application_action: pulumi.Input[Optional['AutomationDefinitionNodeApplicationActionArgs']] = None,
                  as2_send: pulumi.Input[Optional['AutomationDefinitionNodeAs2SendArgs']] = None,
                  copy_file: pulumi.Input[Optional['AutomationDefinitionNodeCopyFileArgs']] = None,
                  create_folder: pulumi.Input[Optional['AutomationDefinitionNodeCreateFolderArgs']] = None,
+                 create_group: pulumi.Input[Optional['AutomationDefinitionNodeCreateGroupArgs']] = None,
+                 create_permission: pulumi.Input[Optional['AutomationDefinitionNodeCreatePermissionArgs']] = None,
+                 create_share_link: pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkArgs']] = None,
+                 create_user: pulumi.Input[Optional['AutomationDefinitionNodeCreateUserArgs']] = None,
                  delete_file: pulumi.Input[Optional['AutomationDefinitionNodeDeleteFileArgs']] = None,
                  document_convert: pulumi.Input[Optional['AutomationDefinitionNodeDocumentConvertArgs']] = None,
                  extract: pulumi.Input[Optional['AutomationDefinitionNodeExtractArgs']] = None,
                  filter: pulumi.Input[Optional['AutomationDefinitionNodeFilterArgs']] = None,
+                 for_each: pulumi.Input[Optional['AutomationDefinitionNodeForEachArgs']] = None,
                  gpg_decrypt: pulumi.Input[Optional['AutomationDefinitionNodeGpgDecryptArgs']] = None,
                  gpg_encrypt: pulumi.Input[Optional['AutomationDefinitionNodeGpgEncryptArgs']] = None,
+                 http_request: pulumi.Input[Optional['AutomationDefinitionNodeHttpRequestArgs']] = None,
                  if_: pulumi.Input[Optional['AutomationDefinitionNodeIfArgs']] = None,
                  image_convert: pulumi.Input[Optional['AutomationDefinitionNodeImageConvertArgs']] = None,
                  import_file: pulumi.Input[Optional['AutomationDefinitionNodeImportFileArgs']] = None,
+                 import_into_database: pulumi.Input[Optional['AutomationDefinitionNodeImportIntoDatabaseArgs']] = None,
                  join: pulumi.Input[Optional['AutomationDefinitionNodeJoinArgs']] = None,
                  move_file: pulumi.Input[Optional['AutomationDefinitionNodeMoveFileArgs']] = None,
+                 publish_amazon_sns: pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSnsArgs']] = None,
+                 publish_amazon_sqs: pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSqsArgs']] = None,
+                 publish_azure_service_bus: pulumi.Input[Optional['AutomationDefinitionNodePublishAzureServiceBusArgs']] = None,
+                 publish_google_pubsub: pulumi.Input[Optional['AutomationDefinitionNodePublishGooglePubsubArgs']] = None,
                  run_automation: pulumi.Input[Optional['AutomationDefinitionNodeRunAutomationArgs']] = None,
                  run_sync: pulumi.Input[Optional['AutomationDefinitionNodeRunSyncArgs']] = None,
+                 send_chat_message: pulumi.Input[Optional['AutomationDefinitionNodeSendChatMessageArgs']] = None,
                  send_email: pulumi.Input[Optional['AutomationDefinitionNodeSendEmailArgs']] = None,
+                 send_webhook: pulumi.Input[Optional['AutomationDefinitionNodeSendWebhookArgs']] = None,
                  set_metadata: pulumi.Input[Optional['AutomationDefinitionNodeSetMetadataArgs']] = None,
                  switch: pulumi.Input[Optional['AutomationDefinitionNodeSwitchArgs']] = None,
                  transform: pulumi.Input[Optional['AutomationDefinitionNodeTransformArgs']] = None,
@@ -437,20 +568,33 @@ class AutomationDefinitionNodeArgs:
                  trigger_folder_creation: pulumi.Input[Optional['AutomationDefinitionNodeTriggerFolderCreationArgs']] = None,
                  trigger_manual: pulumi.Input[Optional['AutomationDefinitionNodeTriggerManualArgs']] = None,
                  trigger_scheduled: pulumi.Input[Optional['AutomationDefinitionNodeTriggerScheduledArgs']] = None,
+                 trigger_shared: pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedArgs']] = None,
                  trigger_webhook: pulumi.Input[Optional['AutomationDefinitionNodeTriggerWebhookArgs']] = None,
                  unzip: pulumi.Input[Optional['AutomationDefinitionNodeUnzipArgs']] = None,
                  wait: pulumi.Input[Optional['AutomationDefinitionNodeWaitArgs']] = None,
                  zip: pulumi.Input[Optional['AutomationDefinitionNodeZipArgs']] = None):
+        if add_user_to_group is not None:
+            pulumi.set(__self__, "add_user_to_group", add_user_to_group)
         if agent_compute is not None:
             pulumi.set(__self__, "agent_compute", agent_compute)
         if aggregate is not None:
             pulumi.set(__self__, "aggregate", aggregate)
+        if application_action is not None:
+            pulumi.set(__self__, "application_action", application_action)
         if as2_send is not None:
             pulumi.set(__self__, "as2_send", as2_send)
         if copy_file is not None:
             pulumi.set(__self__, "copy_file", copy_file)
         if create_folder is not None:
             pulumi.set(__self__, "create_folder", create_folder)
+        if create_group is not None:
+            pulumi.set(__self__, "create_group", create_group)
+        if create_permission is not None:
+            pulumi.set(__self__, "create_permission", create_permission)
+        if create_share_link is not None:
+            pulumi.set(__self__, "create_share_link", create_share_link)
+        if create_user is not None:
+            pulumi.set(__self__, "create_user", create_user)
         if delete_file is not None:
             pulumi.set(__self__, "delete_file", delete_file)
         if document_convert is not None:
@@ -459,26 +603,44 @@ class AutomationDefinitionNodeArgs:
             pulumi.set(__self__, "extract", extract)
         if filter is not None:
             pulumi.set(__self__, "filter", filter)
+        if for_each is not None:
+            pulumi.set(__self__, "for_each", for_each)
         if gpg_decrypt is not None:
             pulumi.set(__self__, "gpg_decrypt", gpg_decrypt)
         if gpg_encrypt is not None:
             pulumi.set(__self__, "gpg_encrypt", gpg_encrypt)
+        if http_request is not None:
+            pulumi.set(__self__, "http_request", http_request)
         if if_ is not None:
             pulumi.set(__self__, "if_", if_)
         if image_convert is not None:
             pulumi.set(__self__, "image_convert", image_convert)
         if import_file is not None:
             pulumi.set(__self__, "import_file", import_file)
+        if import_into_database is not None:
+            pulumi.set(__self__, "import_into_database", import_into_database)
         if join is not None:
             pulumi.set(__self__, "join", join)
         if move_file is not None:
             pulumi.set(__self__, "move_file", move_file)
+        if publish_amazon_sns is not None:
+            pulumi.set(__self__, "publish_amazon_sns", publish_amazon_sns)
+        if publish_amazon_sqs is not None:
+            pulumi.set(__self__, "publish_amazon_sqs", publish_amazon_sqs)
+        if publish_azure_service_bus is not None:
+            pulumi.set(__self__, "publish_azure_service_bus", publish_azure_service_bus)
+        if publish_google_pubsub is not None:
+            pulumi.set(__self__, "publish_google_pubsub", publish_google_pubsub)
         if run_automation is not None:
             pulumi.set(__self__, "run_automation", run_automation)
         if run_sync is not None:
             pulumi.set(__self__, "run_sync", run_sync)
+        if send_chat_message is not None:
+            pulumi.set(__self__, "send_chat_message", send_chat_message)
         if send_email is not None:
             pulumi.set(__self__, "send_email", send_email)
+        if send_webhook is not None:
+            pulumi.set(__self__, "send_webhook", send_webhook)
         if set_metadata is not None:
             pulumi.set(__self__, "set_metadata", set_metadata)
         if switch is not None:
@@ -495,6 +657,8 @@ class AutomationDefinitionNodeArgs:
             pulumi.set(__self__, "trigger_manual", trigger_manual)
         if trigger_scheduled is not None:
             pulumi.set(__self__, "trigger_scheduled", trigger_scheduled)
+        if trigger_shared is not None:
+            pulumi.set(__self__, "trigger_shared", trigger_shared)
         if trigger_webhook is not None:
             pulumi.set(__self__, "trigger_webhook", trigger_webhook)
         if unzip is not None:
@@ -503,6 +667,15 @@ class AutomationDefinitionNodeArgs:
             pulumi.set(__self__, "wait", wait)
         if zip is not None:
             pulumi.set(__self__, "zip", zip)
+
+    @_builtins.property
+    @pulumi.getter(name="addUserToGroup")
+    def add_user_to_group(self) -> pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupArgs']]:
+        return pulumi.get(self, "add_user_to_group")
+
+    @add_user_to_group.setter
+    def add_user_to_group(self, value: pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupArgs']]):
+        pulumi.set(self, "add_user_to_group", value)
 
     @_builtins.property
     @pulumi.getter(name="agentCompute")
@@ -521,6 +694,15 @@ class AutomationDefinitionNodeArgs:
     @aggregate.setter
     def aggregate(self, value: pulumi.Input[Optional['AutomationDefinitionNodeAggregateArgs']]):
         pulumi.set(self, "aggregate", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationAction")
+    def application_action(self) -> pulumi.Input[Optional['AutomationDefinitionNodeApplicationActionArgs']]:
+        return pulumi.get(self, "application_action")
+
+    @application_action.setter
+    def application_action(self, value: pulumi.Input[Optional['AutomationDefinitionNodeApplicationActionArgs']]):
+        pulumi.set(self, "application_action", value)
 
     @_builtins.property
     @pulumi.getter(name="as2Send")
@@ -548,6 +730,42 @@ class AutomationDefinitionNodeArgs:
     @create_folder.setter
     def create_folder(self, value: pulumi.Input[Optional['AutomationDefinitionNodeCreateFolderArgs']]):
         pulumi.set(self, "create_folder", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createGroup")
+    def create_group(self) -> pulumi.Input[Optional['AutomationDefinitionNodeCreateGroupArgs']]:
+        return pulumi.get(self, "create_group")
+
+    @create_group.setter
+    def create_group(self, value: pulumi.Input[Optional['AutomationDefinitionNodeCreateGroupArgs']]):
+        pulumi.set(self, "create_group", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createPermission")
+    def create_permission(self) -> pulumi.Input[Optional['AutomationDefinitionNodeCreatePermissionArgs']]:
+        return pulumi.get(self, "create_permission")
+
+    @create_permission.setter
+    def create_permission(self, value: pulumi.Input[Optional['AutomationDefinitionNodeCreatePermissionArgs']]):
+        pulumi.set(self, "create_permission", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createShareLink")
+    def create_share_link(self) -> pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkArgs']]:
+        return pulumi.get(self, "create_share_link")
+
+    @create_share_link.setter
+    def create_share_link(self, value: pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkArgs']]):
+        pulumi.set(self, "create_share_link", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createUser")
+    def create_user(self) -> pulumi.Input[Optional['AutomationDefinitionNodeCreateUserArgs']]:
+        return pulumi.get(self, "create_user")
+
+    @create_user.setter
+    def create_user(self, value: pulumi.Input[Optional['AutomationDefinitionNodeCreateUserArgs']]):
+        pulumi.set(self, "create_user", value)
 
     @_builtins.property
     @pulumi.getter(name="deleteFile")
@@ -586,6 +804,15 @@ class AutomationDefinitionNodeArgs:
         pulumi.set(self, "filter", value)
 
     @_builtins.property
+    @pulumi.getter(name="forEach")
+    def for_each(self) -> pulumi.Input[Optional['AutomationDefinitionNodeForEachArgs']]:
+        return pulumi.get(self, "for_each")
+
+    @for_each.setter
+    def for_each(self, value: pulumi.Input[Optional['AutomationDefinitionNodeForEachArgs']]):
+        pulumi.set(self, "for_each", value)
+
+    @_builtins.property
     @pulumi.getter(name="gpgDecrypt")
     def gpg_decrypt(self) -> pulumi.Input[Optional['AutomationDefinitionNodeGpgDecryptArgs']]:
         return pulumi.get(self, "gpg_decrypt")
@@ -602,6 +829,15 @@ class AutomationDefinitionNodeArgs:
     @gpg_encrypt.setter
     def gpg_encrypt(self, value: pulumi.Input[Optional['AutomationDefinitionNodeGpgEncryptArgs']]):
         pulumi.set(self, "gpg_encrypt", value)
+
+    @_builtins.property
+    @pulumi.getter(name="httpRequest")
+    def http_request(self) -> pulumi.Input[Optional['AutomationDefinitionNodeHttpRequestArgs']]:
+        return pulumi.get(self, "http_request")
+
+    @http_request.setter
+    def http_request(self, value: pulumi.Input[Optional['AutomationDefinitionNodeHttpRequestArgs']]):
+        pulumi.set(self, "http_request", value)
 
     @_builtins.property
     @pulumi.getter(name="if")
@@ -631,6 +867,15 @@ class AutomationDefinitionNodeArgs:
         pulumi.set(self, "import_file", value)
 
     @_builtins.property
+    @pulumi.getter(name="importIntoDatabase")
+    def import_into_database(self) -> pulumi.Input[Optional['AutomationDefinitionNodeImportIntoDatabaseArgs']]:
+        return pulumi.get(self, "import_into_database")
+
+    @import_into_database.setter
+    def import_into_database(self, value: pulumi.Input[Optional['AutomationDefinitionNodeImportIntoDatabaseArgs']]):
+        pulumi.set(self, "import_into_database", value)
+
+    @_builtins.property
     @pulumi.getter
     def join(self) -> pulumi.Input[Optional['AutomationDefinitionNodeJoinArgs']]:
         return pulumi.get(self, "join")
@@ -647,6 +892,42 @@ class AutomationDefinitionNodeArgs:
     @move_file.setter
     def move_file(self, value: pulumi.Input[Optional['AutomationDefinitionNodeMoveFileArgs']]):
         pulumi.set(self, "move_file", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publishAmazonSns")
+    def publish_amazon_sns(self) -> pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSnsArgs']]:
+        return pulumi.get(self, "publish_amazon_sns")
+
+    @publish_amazon_sns.setter
+    def publish_amazon_sns(self, value: pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSnsArgs']]):
+        pulumi.set(self, "publish_amazon_sns", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publishAmazonSqs")
+    def publish_amazon_sqs(self) -> pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSqsArgs']]:
+        return pulumi.get(self, "publish_amazon_sqs")
+
+    @publish_amazon_sqs.setter
+    def publish_amazon_sqs(self, value: pulumi.Input[Optional['AutomationDefinitionNodePublishAmazonSqsArgs']]):
+        pulumi.set(self, "publish_amazon_sqs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publishAzureServiceBus")
+    def publish_azure_service_bus(self) -> pulumi.Input[Optional['AutomationDefinitionNodePublishAzureServiceBusArgs']]:
+        return pulumi.get(self, "publish_azure_service_bus")
+
+    @publish_azure_service_bus.setter
+    def publish_azure_service_bus(self, value: pulumi.Input[Optional['AutomationDefinitionNodePublishAzureServiceBusArgs']]):
+        pulumi.set(self, "publish_azure_service_bus", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publishGooglePubsub")
+    def publish_google_pubsub(self) -> pulumi.Input[Optional['AutomationDefinitionNodePublishGooglePubsubArgs']]:
+        return pulumi.get(self, "publish_google_pubsub")
+
+    @publish_google_pubsub.setter
+    def publish_google_pubsub(self, value: pulumi.Input[Optional['AutomationDefinitionNodePublishGooglePubsubArgs']]):
+        pulumi.set(self, "publish_google_pubsub", value)
 
     @_builtins.property
     @pulumi.getter(name="runAutomation")
@@ -667,6 +948,15 @@ class AutomationDefinitionNodeArgs:
         pulumi.set(self, "run_sync", value)
 
     @_builtins.property
+    @pulumi.getter(name="sendChatMessage")
+    def send_chat_message(self) -> pulumi.Input[Optional['AutomationDefinitionNodeSendChatMessageArgs']]:
+        return pulumi.get(self, "send_chat_message")
+
+    @send_chat_message.setter
+    def send_chat_message(self, value: pulumi.Input[Optional['AutomationDefinitionNodeSendChatMessageArgs']]):
+        pulumi.set(self, "send_chat_message", value)
+
+    @_builtins.property
     @pulumi.getter(name="sendEmail")
     def send_email(self) -> pulumi.Input[Optional['AutomationDefinitionNodeSendEmailArgs']]:
         return pulumi.get(self, "send_email")
@@ -674,6 +964,15 @@ class AutomationDefinitionNodeArgs:
     @send_email.setter
     def send_email(self, value: pulumi.Input[Optional['AutomationDefinitionNodeSendEmailArgs']]):
         pulumi.set(self, "send_email", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sendWebhook")
+    def send_webhook(self) -> pulumi.Input[Optional['AutomationDefinitionNodeSendWebhookArgs']]:
+        return pulumi.get(self, "send_webhook")
+
+    @send_webhook.setter
+    def send_webhook(self, value: pulumi.Input[Optional['AutomationDefinitionNodeSendWebhookArgs']]):
+        pulumi.set(self, "send_webhook", value)
 
     @_builtins.property
     @pulumi.getter(name="setMetadata")
@@ -748,6 +1047,15 @@ class AutomationDefinitionNodeArgs:
         pulumi.set(self, "trigger_scheduled", value)
 
     @_builtins.property
+    @pulumi.getter(name="triggerShared")
+    def trigger_shared(self) -> pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedArgs']]:
+        return pulumi.get(self, "trigger_shared")
+
+    @trigger_shared.setter
+    def trigger_shared(self, value: pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedArgs']]):
+        pulumi.set(self, "trigger_shared", value)
+
+    @_builtins.property
     @pulumi.getter(name="triggerWebhook")
     def trigger_webhook(self) -> pulumi.Input[Optional['AutomationDefinitionNodeTriggerWebhookArgs']]:
         return pulumi.get(self, "trigger_webhook")
@@ -782,6 +1090,209 @@ class AutomationDefinitionNodeArgs:
     @zip.setter
     def zip(self, value: pulumi.Input[Optional['AutomationDefinitionNodeZipArgs']]):
         pulumi.set(self, "zip", value)
+
+
+class AutomationDefinitionNodeAddUserToGroupArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    config: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupConfigArgsDict']]]
+    """
+    Configuration fields for this node type.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeAddUserToGroupArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 config: pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupConfigArgs']] = None,
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input['AutomationDefinitionNodeAddUserToGroupConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "id", id)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupConfigArgs']]:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input[Optional['AutomationDefinitionNodeAddUserToGroupConfigArgs']]):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeAddUserToGroupConfigArgsDict(TypedDict):
+    group_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    group_id_expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    user_id_expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeAddUserToGroupConfigArgs:
+    def __init__(__self__, *,
+                 group_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 group_id_expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgs']]]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 user_id_expression: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] group_id_expression: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        :param pulumi.Input[_builtins.str] user_id_expression: A bare Files TransformScript expression, no braces.
+        """
+        if group_id is not None:
+            pulumi.set(__self__, "group_id", group_id)
+        if group_id_expression is not None:
+            pulumi.set(__self__, "group_id_expression", group_id_expression)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+        if user_id is not None:
+            pulumi.set(__self__, "user_id", user_id)
+        if user_id_expression is not None:
+            pulumi.set(__self__, "user_id_expression", user_id_expression)
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "group_id")
+
+    @group_id.setter
+    def group_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupIdExpression")
+    def group_id_expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "group_id_expression")
+
+    @group_id_expression.setter
+    def group_id_expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "group_id_expression", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "user_id")
+
+    @user_id.setter
+    def user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "user_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userIdExpression")
+    def user_id_expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "user_id_expression")
+
+    @user_id_expression.setter
+    def user_id_expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_id_expression", value)
+
+
+class AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeAddUserToGroupConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
 
 
 class AutomationDefinitionNodeAgentComputeArgsDict(TypedDict):
@@ -1063,6 +1574,258 @@ class AutomationDefinitionNodeAggregateConfigOnErrorArgsDict(TypedDict):
 
 @pulumi.input_type
 class AutomationDefinitionNodeAggregateConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeApplicationActionArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeApplicationActionConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeApplicationActionArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeApplicationActionConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeApplicationActionConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeApplicationActionConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeApplicationActionConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeApplicationActionConfigArgsDict(TypedDict):
+    action_key: pulumi.Input[_builtins.str]
+    application_key: pulumi.Input[_builtins.str]
+    connection_id: pulumi.Input[_builtins.int]
+    fingerprint: pulumi.Input[_builtins.str]
+    mappings: pulumi.Input[Mapping[str, pulumi.Input['AutomationDefinitionNodeApplicationActionConfigMappingsArgsDict']]]
+    """
+    Mappings keyed by field key from the application actions list.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeApplicationActionConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeApplicationActionConfigArgs:
+    def __init__(__self__, *,
+                 action_key: pulumi.Input[_builtins.str],
+                 application_key: pulumi.Input[_builtins.str],
+                 connection_id: pulumi.Input[_builtins.int],
+                 fingerprint: pulumi.Input[_builtins.str],
+                 mappings: pulumi.Input[Mapping[str, pulumi.Input['AutomationDefinitionNodeApplicationActionConfigMappingsArgs']]],
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeApplicationActionConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input['AutomationDefinitionNodeApplicationActionConfigMappingsArgs']]] mappings: Mappings keyed by field key from the application actions list.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeApplicationActionConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "action_key", action_key)
+        pulumi.set(__self__, "application_key", application_key)
+        pulumi.set(__self__, "connection_id", connection_id)
+        pulumi.set(__self__, "fingerprint", fingerprint)
+        pulumi.set(__self__, "mappings", mappings)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter(name="actionKey")
+    def action_key(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action_key")
+
+    @action_key.setter
+    def action_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationKey")
+    def application_key(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "application_key")
+
+    @application_key.setter
+    def application_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "application_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionId")
+    def connection_id(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "connection_id")
+
+    @connection_id.setter
+    def connection_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "connection_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def fingerprint(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "fingerprint")
+
+    @fingerprint.setter
+    def fingerprint(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "fingerprint", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mappings(self) -> pulumi.Input[Mapping[str, pulumi.Input['AutomationDefinitionNodeApplicationActionConfigMappingsArgs']]]:
+        """
+        Mappings keyed by field key from the application actions list.
+        """
+        return pulumi.get(self, "mappings")
+
+    @mappings.setter
+    def mappings(self, value: pulumi.Input[Mapping[str, pulumi.Input['AutomationDefinitionNodeApplicationActionConfigMappingsArgs']]]):
+        pulumi.set(self, "mappings", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeApplicationActionConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeApplicationActionConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodeApplicationActionConfigMappingsArgsDict(TypedDict):
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    literal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Any JSON value, written with jsonencode().
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeApplicationActionConfigMappingsArgs:
+    def __init__(__self__, *,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] expression: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[_builtins.str] literal: Any JSON value, written with jsonencode().
+        """
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if literal is not None:
+            pulumi.set(__self__, "literal", literal)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "expression")
+
+    @expression.setter
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def literal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Any JSON value, written with jsonencode().
+        """
+        return pulumi.get(self, "literal")
+
+    @literal.setter
+    def literal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal", value)
+
+
+class AutomationDefinitionNodeApplicationActionConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeApplicationActionConfigOnErrorArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
                  error: pulumi.Input[_builtins.str]):
@@ -1639,6 +2402,1056 @@ class AutomationDefinitionNodeCreateFolderConfigOnErrorArgsDict(TypedDict):
 
 @pulumi.input_type
 class AutomationDefinitionNodeCreateFolderConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeCreateGroupArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeCreateGroupConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateGroupArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeCreateGroupConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeCreateGroupConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeCreateGroupConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeCreateGroupConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeCreateGroupConfigArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    notes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateGroupConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateGroupConfigArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateGroupConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] notes: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeCreateGroupConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "name", name)
+        if notes is not None:
+            pulumi.set(__self__, "notes", notes)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def notes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "notes")
+
+    @notes.setter
+    def notes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateGroupConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateGroupConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodeCreateGroupConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateGroupConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeCreatePermissionArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreatePermissionArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeCreatePermissionConfigArgsDict(TypedDict):
+    permission: pulumi.Input[_builtins.str]
+    folder_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    group_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    group_id_expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+    recursive: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    user_id_expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreatePermissionConfigArgs:
+    def __init__(__self__, *,
+                 permission: pulumi.Input[_builtins.str],
+                 folder_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 group_id_expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigOnErrorArgs']]]] = None,
+                 recursive: pulumi.Input[Optional[_builtins.bool]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 user_id_expression: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] folder_path: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] group_id_expression: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        :param pulumi.Input[_builtins.str] user_id_expression: A bare Files TransformScript expression, no braces.
+        """
+        pulumi.set(__self__, "permission", permission)
+        if folder_path is not None:
+            pulumi.set(__self__, "folder_path", folder_path)
+        if group_id is not None:
+            pulumi.set(__self__, "group_id", group_id)
+        if group_id_expression is not None:
+            pulumi.set(__self__, "group_id_expression", group_id_expression)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+        if recursive is not None:
+            pulumi.set(__self__, "recursive", recursive)
+        if user_id is not None:
+            pulumi.set(__self__, "user_id", user_id)
+        if user_id_expression is not None:
+            pulumi.set(__self__, "user_id_expression", user_id_expression)
+
+    @_builtins.property
+    @pulumi.getter
+    def permission(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "permission")
+
+    @permission.setter
+    def permission(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "permission", value)
+
+    @_builtins.property
+    @pulumi.getter(name="folderPath")
+    def folder_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "folder_path")
+
+    @folder_path.setter
+    def folder_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "folder_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "group_id")
+
+    @group_id.setter
+    def group_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupIdExpression")
+    def group_id_expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "group_id_expression")
+
+    @group_id_expression.setter
+    def group_id_expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "group_id_expression", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreatePermissionConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def recursive(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "recursive")
+
+    @recursive.setter
+    def recursive(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "recursive", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "user_id")
+
+    @user_id.setter
+    def user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "user_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userIdExpression")
+    def user_id_expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "user_id_expression")
+
+    @user_id_expression.setter
+    def user_id_expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_id_expression", value)
+
+
+class AutomationDefinitionNodeCreatePermissionConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreatePermissionConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeCreateShareLinkArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    config: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkConfigArgsDict']]]
+    """
+    Configuration fields for this node type.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateShareLinkArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 config: pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkConfigArgs']] = None,
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input['AutomationDefinitionNodeCreateShareLinkConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "id", id)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkConfigArgs']]:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input[Optional['AutomationDefinitionNodeCreateShareLinkConfigArgs']]):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeCreateShareLinkConfigArgsDict(TypedDict):
+    clickwrap_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    expires_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    expires_in_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    internal_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    max_uses: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    note: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+    password_secret_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    permissions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    recipient_note: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    recipients: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    recipients_expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    require_registration: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    require_share_recipient: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    send_one_time_password_to_recipient_at_registration: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    start_access_on_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateShareLinkConfigArgs:
+    def __init__(__self__, *,
+                 clickwrap_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 expires_in_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+                 internal_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_uses: pulumi.Input[Optional[_builtins.int]] = None,
+                 note: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgs']]]] = None,
+                 password_secret_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 permissions: pulumi.Input[Optional[_builtins.str]] = None,
+                 recipient_note: pulumi.Input[Optional[_builtins.str]] = None,
+                 recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 recipients_expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_registration: pulumi.Input[Optional[_builtins.bool]] = None,
+                 require_share_recipient: pulumi.Input[Optional[_builtins.bool]] = None,
+                 send_one_time_password_to_recipient_at_registration: pulumi.Input[Optional[_builtins.bool]] = None,
+                 start_access_on_date: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] expires_at: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] internal_name: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] note: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        :param pulumi.Input[_builtins.str] recipient_note: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] recipients_expression: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[_builtins.str] start_access_on_date: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        if clickwrap_id is not None:
+            pulumi.set(__self__, "clickwrap_id", clickwrap_id)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if expires_at is not None:
+            pulumi.set(__self__, "expires_at", expires_at)
+        if expires_in_minutes is not None:
+            pulumi.set(__self__, "expires_in_minutes", expires_in_minutes)
+        if internal_name is not None:
+            pulumi.set(__self__, "internal_name", internal_name)
+        if max_uses is not None:
+            pulumi.set(__self__, "max_uses", max_uses)
+        if note is not None:
+            pulumi.set(__self__, "note", note)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+        if password_secret_id is not None:
+            pulumi.set(__self__, "password_secret_id", password_secret_id)
+        if permissions is not None:
+            pulumi.set(__self__, "permissions", permissions)
+        if recipient_note is not None:
+            pulumi.set(__self__, "recipient_note", recipient_note)
+        if recipients is not None:
+            pulumi.set(__self__, "recipients", recipients)
+        if recipients_expression is not None:
+            pulumi.set(__self__, "recipients_expression", recipients_expression)
+        if require_registration is not None:
+            pulumi.set(__self__, "require_registration", require_registration)
+        if require_share_recipient is not None:
+            pulumi.set(__self__, "require_share_recipient", require_share_recipient)
+        if send_one_time_password_to_recipient_at_registration is not None:
+            pulumi.set(__self__, "send_one_time_password_to_recipient_at_registration", send_one_time_password_to_recipient_at_registration)
+        if start_access_on_date is not None:
+            pulumi.set(__self__, "start_access_on_date", start_access_on_date)
+
+    @_builtins.property
+    @pulumi.getter(name="clickwrapId")
+    def clickwrap_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "clickwrap_id")
+
+    @clickwrap_id.setter
+    def clickwrap_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "clickwrap_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @expires_at.setter
+    def expires_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expires_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresInMinutes")
+    def expires_in_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "expires_in_minutes")
+
+    @expires_in_minutes.setter
+    def expires_in_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "expires_in_minutes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="internalName")
+    def internal_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "internal_name")
+
+    @internal_name.setter
+    def internal_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "internal_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxUses")
+    def max_uses(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "max_uses")
+
+    @max_uses.setter
+    def max_uses(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_uses", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def note(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "note")
+
+    @note.setter
+    def note(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "note", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordSecretId")
+    def password_secret_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "password_secret_id")
+
+    @password_secret_id.setter
+    def password_secret_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "password_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def permissions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "permissions")
+
+    @permissions.setter
+    def permissions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "permissions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recipientNote")
+    def recipient_note(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "recipient_note")
+
+    @recipient_note.setter
+    def recipient_note(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "recipient_note", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def recipients(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "recipients")
+
+    @recipients.setter
+    def recipients(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "recipients", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recipientsExpression")
+    def recipients_expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "recipients_expression")
+
+    @recipients_expression.setter
+    def recipients_expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "recipients_expression", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requireRegistration")
+    def require_registration(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "require_registration")
+
+    @require_registration.setter
+    def require_registration(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "require_registration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requireShareRecipient")
+    def require_share_recipient(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "require_share_recipient")
+
+    @require_share_recipient.setter
+    def require_share_recipient(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "require_share_recipient", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sendOneTimePasswordToRecipientAtRegistration")
+    def send_one_time_password_to_recipient_at_registration(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "send_one_time_password_to_recipient_at_registration")
+
+    @send_one_time_password_to_recipient_at_registration.setter
+    def send_one_time_password_to_recipient_at_registration(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "send_one_time_password_to_recipient_at_registration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startAccessOnDate")
+    def start_access_on_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "start_access_on_date")
+
+    @start_access_on_date.setter
+    def start_access_on_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "start_access_on_date", value)
+
+
+class AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateShareLinkConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeCreateUserArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeCreateUserConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateUserArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeCreateUserConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeCreateUserConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeCreateUserConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeCreateUserConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeCreateUserConfigArgsDict(TypedDict):
+    email: pulumi.Input[_builtins.str]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    username: pulumi.Input[_builtins.str]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    company: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    notes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateUserConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateUserConfigArgs:
+    def __init__(__self__, *,
+                 email: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str],
+                 company: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateUserConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] email: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] username: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] company: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] name: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] notes: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeCreateUserConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "email", email)
+        pulumi.set(__self__, "username", username)
+        if company is not None:
+            pulumi.set(__self__, "company", company)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if notes is not None:
+            pulumi.set(__self__, "notes", notes)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> pulumi.Input[_builtins.str]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "email")
+
+    @email.setter
+    def email(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "email", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[_builtins.str]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "username", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def company(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "company")
+
+    @company.setter
+    def company(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "company", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def notes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "notes")
+
+    @notes.setter
+    def notes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateUserConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeCreateUserConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodeCreateUserConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeCreateUserConfigOnErrorArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
                  error: pulumi.Input[_builtins.str]):
@@ -2371,8 +4184,8 @@ class AutomationDefinitionNodeFilterConfigOnErrorArgs:
         pulumi.set(self, "error", value)
 
 
-class AutomationDefinitionNodeGpgDecryptArgsDict(TypedDict):
-    config: pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigArgsDict']
+class AutomationDefinitionNodeForEachArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeForEachConfigArgsDict']
     """
     Configuration fields for this node type.
     """
@@ -2386,13 +4199,13 @@ class AutomationDefinitionNodeGpgDecryptArgsDict(TypedDict):
     """
 
 @pulumi.input_type
-class AutomationDefinitionNodeGpgDecryptArgs:
+class AutomationDefinitionNodeForEachArgs:
     def __init__(__self__, *,
-                 config: pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigArgs'],
+                 config: pulumi.Input['AutomationDefinitionNodeForEachConfigArgs'],
                  id: pulumi.Input[_builtins.str],
                  return_: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input['AutomationDefinitionNodeForEachConfigArgs'] config: Configuration fields for this node type.
         :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
         :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
         """
@@ -2403,14 +4216,14 @@ class AutomationDefinitionNodeGpgDecryptArgs:
 
     @_builtins.property
     @pulumi.getter
-    def config(self) -> pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigArgs']:
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeForEachConfigArgs']:
         """
         Configuration fields for this node type.
         """
         return pulumi.get(self, "config")
 
     @config.setter
-    def config(self, value: pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigArgs']):
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeForEachConfigArgs']):
         pulumi.set(self, "config", value)
 
     @_builtins.property
@@ -2438,12 +4251,168 @@ class AutomationDefinitionNodeGpgDecryptArgs:
         pulumi.set(self, "return_", value)
 
 
+class AutomationDefinitionNodeForEachConfigArgsDict(TypedDict):
+    list: pulumi.Input[_builtins.str]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeForEachConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeForEachConfigArgs:
+    def __init__(__self__, *,
+                 list: pulumi.Input[_builtins.str],
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeForEachConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] list: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeForEachConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "list", list)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter
+    def list(self) -> pulumi.Input[_builtins.str]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "list")
+
+    @list.setter
+    def list(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "list", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeForEachConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeForEachConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodeForEachConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeForEachConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeGpgDecryptArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    config: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeGpgDecryptConfigArgsDict']]]
+    """
+    Configuration fields for this node type.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeGpgDecryptArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 config: pulumi.Input[Optional['AutomationDefinitionNodeGpgDecryptConfigArgs']] = None,
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "id", id)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input[Optional['AutomationDefinitionNodeGpgDecryptConfigArgs']]:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input[Optional['AutomationDefinitionNodeGpgDecryptConfigArgs']]):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
 class AutomationDefinitionNodeGpgDecryptConfigArgsDict(TypedDict):
-    gpg_key_id: pulumi.Input[_builtins.int]
     destination: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
     """
+    gpg_key_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigOnErrorArgsDict']]]]]
     """
     Error handlers. Each item selects an error pattern and whether to continue or propagate it.
@@ -2453,30 +4422,22 @@ class AutomationDefinitionNodeGpgDecryptConfigArgsDict(TypedDict):
 @pulumi.input_type
 class AutomationDefinitionNodeGpgDecryptConfigArgs:
     def __init__(__self__, *,
-                 gpg_key_id: pulumi.Input[_builtins.int],
                  destination: pulumi.Input[Optional[_builtins.str]] = None,
+                 gpg_key_id: pulumi.Input[Optional[_builtins.int]] = None,
                  on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigOnErrorArgs']]]] = None,
                  overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] destination: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
         :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeGpgDecryptConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
         """
-        pulumi.set(__self__, "gpg_key_id", gpg_key_id)
         if destination is not None:
             pulumi.set(__self__, "destination", destination)
+        if gpg_key_id is not None:
+            pulumi.set(__self__, "gpg_key_id", gpg_key_id)
         if on_errors is not None:
             pulumi.set(__self__, "on_errors", on_errors)
         if overwrite_files is not None:
             pulumi.set(__self__, "overwrite_files", overwrite_files)
-
-    @_builtins.property
-    @pulumi.getter(name="gpgKeyId")
-    def gpg_key_id(self) -> pulumi.Input[_builtins.int]:
-        return pulumi.get(self, "gpg_key_id")
-
-    @gpg_key_id.setter
-    def gpg_key_id(self, value: pulumi.Input[_builtins.int]):
-        pulumi.set(self, "gpg_key_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -2489,6 +4450,15 @@ class AutomationDefinitionNodeGpgDecryptConfigArgs:
     @destination.setter
     def destination(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "destination", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpgKeyId")
+    def gpg_key_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "gpg_key_id")
+
+    @gpg_key_id.setter
+    def gpg_key_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "gpg_key_id", value)
 
     @_builtins.property
     @pulumi.getter(name="onErrors")
@@ -2702,6 +4672,233 @@ class AutomationDefinitionNodeGpgEncryptConfigOnErrorArgsDict(TypedDict):
 
 @pulumi.input_type
 class AutomationDefinitionNodeGpgEncryptConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeHttpRequestArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeHttpRequestConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeHttpRequestArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeHttpRequestConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeHttpRequestConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeHttpRequestConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeHttpRequestConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeHttpRequestConfigArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    auth_secret_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    headers: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeHttpRequestConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+    query: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+
+@pulumi.input_type
+class AutomationDefinitionNodeHttpRequestConfigArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str],
+                 auth_secret_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 method: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeHttpRequestConfigOnErrorArgs']]]] = None,
+                 query: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] url: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[_builtins.str] body: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeHttpRequestConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "url", url)
+        if auth_secret_id is not None:
+            pulumi.set(__self__, "auth_secret_id", auth_secret_id)
+        if body is not None:
+            pulumi.set(__self__, "body", body)
+        if headers is not None:
+            pulumi.set(__self__, "headers", headers)
+        if method is not None:
+            pulumi.set(__self__, "method", method)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+        if query is not None:
+            pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authSecretId")
+    def auth_secret_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "auth_secret_id")
+
+    @auth_secret_id.setter
+    def auth_secret_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "auth_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def body(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "body")
+
+    @body.setter
+    def body(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "body", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "headers")
+
+    @headers.setter
+    def headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "headers", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def method(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "method")
+
+    @method.setter
+    def method(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeHttpRequestConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeHttpRequestConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "query")
+
+    @query.setter
+    def query(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "query", value)
+
+
+class AutomationDefinitionNodeHttpRequestConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeHttpRequestConfigOnErrorArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
                  error: pulumi.Input[_builtins.str]):
@@ -3316,6 +5513,174 @@ class AutomationDefinitionNodeImportFileConfigOnErrorArgs:
         pulumi.set(self, "error", value)
 
 
+class AutomationDefinitionNodeImportIntoDatabaseArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeImportIntoDatabaseArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeImportIntoDatabaseConfigArgsDict(TypedDict):
+    database_destination_id: pulumi.Input[_builtins.int]
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+    rows: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeImportIntoDatabaseConfigArgs:
+    def __init__(__self__, *,
+                 database_destination_id: pulumi.Input[_builtins.int],
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgs']]]] = None,
+                 rows: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        :param pulumi.Input[_builtins.str] rows: A bare Files TransformScript expression, no braces.
+        """
+        pulumi.set(__self__, "database_destination_id", database_destination_id)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+        if rows is not None:
+            pulumi.set(__self__, "rows", rows)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseDestinationId")
+    def database_destination_id(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "database_destination_id")
+
+    @database_destination_id.setter
+    def database_destination_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "database_destination_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rows", value)
+
+
+class AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeImportIntoDatabaseConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
 class AutomationDefinitionNodeJoinArgsDict(TypedDict):
     config: pulumi.Input['AutomationDefinitionNodeJoinConfigArgsDict']
     """
@@ -3738,6 +6103,772 @@ class AutomationDefinitionNodeMoveFileConfigOnErrorArgs:
         pulumi.set(self, "error", value)
 
 
+class AutomationDefinitionNodePublishAmazonSnsArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAmazonSnsArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodePublishAmazonSnsConfigArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    aws_credentials_secret_id: pulumi.Input[_builtins.int]
+    payload: pulumi.Input[_builtins.str]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    message_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAmazonSnsConfigArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str],
+                 aws_credentials_secret_id: pulumi.Input[_builtins.int],
+                 payload: pulumi.Input[_builtins.str],
+                 message_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] payload: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "arn", arn)
+        pulumi.set(__self__, "aws_credentials_secret_id", aws_credentials_secret_id)
+        pulumi.set(__self__, "payload", payload)
+        if message_group_id is not None:
+            pulumi.set(__self__, "message_group_id", message_group_id)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsCredentialsSecretId")
+    def aws_credentials_secret_id(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "aws_credentials_secret_id")
+
+    @aws_credentials_secret_id.setter
+    def aws_credentials_secret_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "aws_credentials_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def payload(self) -> pulumi.Input[_builtins.str]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "payload")
+
+    @payload.setter
+    def payload(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "payload", value)
+
+    @_builtins.property
+    @pulumi.getter(name="messageGroupId")
+    def message_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "message_group_id")
+
+    @message_group_id.setter
+    def message_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "message_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAmazonSnsConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodePublishAmazonSqsArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAmazonSqsArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodePublishAmazonSqsConfigArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    aws_credentials_secret_id: pulumi.Input[_builtins.int]
+    payload: pulumi.Input[_builtins.str]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    message_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAmazonSqsConfigArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str],
+                 aws_credentials_secret_id: pulumi.Input[_builtins.int],
+                 payload: pulumi.Input[_builtins.str],
+                 message_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] payload: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "arn", arn)
+        pulumi.set(__self__, "aws_credentials_secret_id", aws_credentials_secret_id)
+        pulumi.set(__self__, "payload", payload)
+        if message_group_id is not None:
+            pulumi.set(__self__, "message_group_id", message_group_id)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsCredentialsSecretId")
+    def aws_credentials_secret_id(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "aws_credentials_secret_id")
+
+    @aws_credentials_secret_id.setter
+    def aws_credentials_secret_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "aws_credentials_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def payload(self) -> pulumi.Input[_builtins.str]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "payload")
+
+    @payload.setter
+    def payload(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "payload", value)
+
+    @_builtins.property
+    @pulumi.getter(name="messageGroupId")
+    def message_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "message_group_id")
+
+    @message_group_id.setter
+    def message_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "message_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAmazonSqsConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodePublishAzureServiceBusArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAzureServiceBusArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodePublishAzureServiceBusConfigArgsDict(TypedDict):
+    azure_credentials_secret_id: pulumi.Input[_builtins.int]
+    entity_path: pulumi.Input[_builtins.str]
+    namespace: pulumi.Input[_builtins.str]
+    payload: pulumi.Input[_builtins.str]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAzureServiceBusConfigArgs:
+    def __init__(__self__, *,
+                 azure_credentials_secret_id: pulumi.Input[_builtins.int],
+                 entity_path: pulumi.Input[_builtins.str],
+                 namespace: pulumi.Input[_builtins.str],
+                 payload: pulumi.Input[_builtins.str],
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] payload: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "azure_credentials_secret_id", azure_credentials_secret_id)
+        pulumi.set(__self__, "entity_path", entity_path)
+        pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "payload", payload)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter(name="azureCredentialsSecretId")
+    def azure_credentials_secret_id(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "azure_credentials_secret_id")
+
+    @azure_credentials_secret_id.setter
+    def azure_credentials_secret_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "azure_credentials_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="entityPath")
+    def entity_path(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "entity_path")
+
+    @entity_path.setter
+    def entity_path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "entity_path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "namespace")
+
+    @namespace.setter
+    def namespace(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "namespace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def payload(self) -> pulumi.Input[_builtins.str]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "payload")
+
+    @payload.setter
+    def payload(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "payload", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishAzureServiceBusConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodePublishGooglePubsubArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishGooglePubsubArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodePublishGooglePubsubConfigArgsDict(TypedDict):
+    google_credentials_secret_id: pulumi.Input[_builtins.int]
+    payload: pulumi.Input[_builtins.str]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    project_id: pulumi.Input[_builtins.str]
+    topic_id: pulumi.Input[_builtins.str]
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishGooglePubsubConfigArgs:
+    def __init__(__self__, *,
+                 google_credentials_secret_id: pulumi.Input[_builtins.int],
+                 payload: pulumi.Input[_builtins.str],
+                 project_id: pulumi.Input[_builtins.str],
+                 topic_id: pulumi.Input[_builtins.str],
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] payload: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "google_credentials_secret_id", google_credentials_secret_id)
+        pulumi.set(__self__, "payload", payload)
+        pulumi.set(__self__, "project_id", project_id)
+        pulumi.set(__self__, "topic_id", topic_id)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+
+    @_builtins.property
+    @pulumi.getter(name="googleCredentialsSecretId")
+    def google_credentials_secret_id(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "google_credentials_secret_id")
+
+    @google_credentials_secret_id.setter
+    def google_credentials_secret_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "google_credentials_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def payload(self) -> pulumi.Input[_builtins.str]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "payload")
+
+    @payload.setter
+    def payload(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "payload", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "project_id")
+
+    @project_id.setter
+    def project_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "project_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="topicId")
+    def topic_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "topic_id")
+
+    @topic_id.setter
+    def topic_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "topic_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+
+class AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodePublishGooglePubsubConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
 class AutomationDefinitionNodeRunAutomationArgsDict(TypedDict):
     config: pulumi.Input['AutomationDefinitionNodeRunAutomationConfigArgsDict']
     """
@@ -4046,6 +7177,224 @@ class AutomationDefinitionNodeRunSyncConfigOnErrorArgs:
         pulumi.set(self, "error", value)
 
 
+class AutomationDefinitionNodeSendChatMessageArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeSendChatMessageArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeSendChatMessageConfigArgsDict(TypedDict):
+    message: pulumi.Input[_builtins.str]
+    """
+    A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+    """
+    provider: pulumi.Input[_builtins.str]
+    webhook_url_secret_id: pulumi.Input[_builtins.int]
+    channel: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    icon_emoji: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class AutomationDefinitionNodeSendChatMessageConfigArgs:
+    def __init__(__self__, *,
+                 message: pulumi.Input[_builtins.str],
+                 provider: pulumi.Input[_builtins.str],
+                 webhook_url_secret_id: pulumi.Input[_builtins.int],
+                 channel: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon_emoji: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigOnErrorArgs']]]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] message: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "message", message)
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "webhook_url_secret_id", webhook_url_secret_id)
+        if channel is not None:
+            pulumi.set(__self__, "channel", channel)
+        if icon_emoji is not None:
+            pulumi.set(__self__, "icon_emoji", icon_emoji)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input[_builtins.str]:
+        """
+        A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "message", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="webhookUrlSecretId")
+    def webhook_url_secret_id(self) -> pulumi.Input[_builtins.int]:
+        return pulumi.get(self, "webhook_url_secret_id")
+
+    @webhook_url_secret_id.setter
+    def webhook_url_secret_id(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "webhook_url_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def channel(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "channel")
+
+    @channel.setter
+    def channel(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "channel", value)
+
+    @_builtins.property
+    @pulumi.getter(name="iconEmoji")
+    def icon_emoji(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "icon_emoji")
+
+    @icon_emoji.setter
+    def icon_emoji(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "icon_emoji", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendChatMessageConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class AutomationDefinitionNodeSendChatMessageConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeSendChatMessageConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
 class AutomationDefinitionNodeSendEmailArgsDict(TypedDict):
     config: pulumi.Input['AutomationDefinitionNodeSendEmailConfigArgsDict']
     """
@@ -4262,6 +7611,226 @@ class AutomationDefinitionNodeSendEmailConfigOnErrorArgsDict(TypedDict):
 
 @pulumi.input_type
 class AutomationDefinitionNodeSendEmailConfigOnErrorArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 error: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] error: A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "error", error)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> pulumi.Input[_builtins.str]:
+        """
+        A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+        """
+        return pulumi.get(self, "error")
+
+    @error.setter
+    def error(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "error", value)
+
+
+class AutomationDefinitionNodeSendWebhookArgsDict(TypedDict):
+    config: pulumi.Input['AutomationDefinitionNodeSendWebhookConfigArgsDict']
+    """
+    Configuration fields for this node type.
+    """
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    return_: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether this node's output is included in the Automation result.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeSendWebhookArgs:
+    def __init__(__self__, *,
+                 config: pulumi.Input['AutomationDefinitionNodeSendWebhookConfigArgs'],
+                 id: pulumi.Input[_builtins.str],
+                 return_: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['AutomationDefinitionNodeSendWebhookConfigArgs'] config: Configuration fields for this node type.
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input[_builtins.bool] return_: Whether this node's output is included in the Automation result.
+        """
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "id", id)
+        if return_ is not None:
+            pulumi.set(__self__, "return_", return_)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input['AutomationDefinitionNodeSendWebhookConfigArgs']:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input['AutomationDefinitionNodeSendWebhookConfigArgs']):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="return")
+    def return_(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this node's output is included in the Automation result.
+        """
+        return pulumi.get(self, "return_")
+
+    @return_.setter
+    def return_(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_", value)
+
+
+class AutomationDefinitionNodeSendWebhookConfigArgsDict(TypedDict):
+    payload: pulumi.Input[_builtins.str]
+    """
+    A bare Files TransformScript expression, no braces.
+    """
+    headers_secret_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendWebhookConfigOnErrorArgsDict']]]]]
+    """
+    Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+    """
+    signing_secret_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    url_secret_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    use_dedicated_ips: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class AutomationDefinitionNodeSendWebhookConfigArgs:
+    def __init__(__self__, *,
+                 payload: pulumi.Input[_builtins.str],
+                 headers_secret_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendWebhookConfigOnErrorArgs']]]] = None,
+                 signing_secret_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 url_secret_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 use_dedicated_ips: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] payload: A bare Files TransformScript expression, no braces.
+        :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeSendWebhookConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        pulumi.set(__self__, "payload", payload)
+        if headers_secret_id is not None:
+            pulumi.set(__self__, "headers_secret_id", headers_secret_id)
+        if on_errors is not None:
+            pulumi.set(__self__, "on_errors", on_errors)
+        if signing_secret_id is not None:
+            pulumi.set(__self__, "signing_secret_id", signing_secret_id)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+        if url_secret_id is not None:
+            pulumi.set(__self__, "url_secret_id", url_secret_id)
+        if use_dedicated_ips is not None:
+            pulumi.set(__self__, "use_dedicated_ips", use_dedicated_ips)
+
+    @_builtins.property
+    @pulumi.getter
+    def payload(self) -> pulumi.Input[_builtins.str]:
+        """
+        A bare Files TransformScript expression, no braces.
+        """
+        return pulumi.get(self, "payload")
+
+    @payload.setter
+    def payload(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "payload", value)
+
+    @_builtins.property
+    @pulumi.getter(name="headersSecretId")
+    def headers_secret_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "headers_secret_id")
+
+    @headers_secret_id.setter
+    def headers_secret_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "headers_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onErrors")
+    def on_errors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendWebhookConfigOnErrorArgs']]]]:
+        """
+        Error handlers. Each item selects an error pattern and whether to continue or propagate it.
+        """
+        return pulumi.get(self, "on_errors")
+
+    @on_errors.setter
+    def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeSendWebhookConfigOnErrorArgs']]]]):
+        pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signingSecretId")
+    def signing_secret_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "signing_secret_id")
+
+    @signing_secret_id.setter
+    def signing_secret_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "signing_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urlSecretId")
+    def url_secret_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "url_secret_id")
+
+    @url_secret_id.setter
+    def url_secret_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "url_secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="useDedicatedIps")
+    def use_dedicated_ips(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "use_dedicated_ips")
+
+    @use_dedicated_ips.setter
+    def use_dedicated_ips(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_dedicated_ips", value)
+
+
+class AutomationDefinitionNodeSendWebhookConfigOnErrorArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    error: pulumi.Input[_builtins.str]
+    """
+    A typed error family (not-found, processing-failure, service-unavailable), family/specific-error, or * for all.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeSendWebhookConfigOnErrorArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
                  error: pulumi.Input[_builtins.str]):
@@ -4720,13 +8289,15 @@ class AutomationDefinitionNodeTransformConfigArgsDict(TypedDict):
     """
     Error handlers. Each item selects an error pattern and whether to continue or propagate it.
     """
+    overwrite_files: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class AutomationDefinitionNodeTransformConfigArgs:
     def __init__(__self__, *,
                  fts: pulumi.Input[_builtins.str],
                  destination: pulumi.Input[Optional[_builtins.str]] = None,
-                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeTransformConfigOnErrorArgs']]]] = None):
+                 on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeTransformConfigOnErrorArgs']]]] = None,
+                 overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] destination: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
         :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeTransformConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
@@ -4736,6 +8307,8 @@ class AutomationDefinitionNodeTransformConfigArgs:
             pulumi.set(__self__, "destination", destination)
         if on_errors is not None:
             pulumi.set(__self__, "on_errors", on_errors)
+        if overwrite_files is not None:
+            pulumi.set(__self__, "overwrite_files", overwrite_files)
 
     @_builtins.property
     @pulumi.getter
@@ -4769,6 +8342,15 @@ class AutomationDefinitionNodeTransformConfigArgs:
     @on_errors.setter
     def on_errors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeTransformConfigOnErrorArgs']]]]):
         pulumi.set(self, "on_errors", value)
+
+    @_builtins.property
+    @pulumi.getter(name="overwriteFiles")
+    def overwrite_files(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "overwrite_files")
+
+    @overwrite_files.setter
+    def overwrite_files(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "overwrite_files", value)
 
 
 class AutomationDefinitionNodeTransformConfigOnErrorArgsDict(TypedDict):
@@ -5396,6 +8978,7 @@ class AutomationDefinitionNodeTriggerScheduledConfigArgsDict(TypedDict):
     recurring_days: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     schedule_days_of_weeks: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     schedule_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    schedule_interval_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     schedule_time_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     schedule_times_of_days: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -5416,6 +8999,7 @@ class AutomationDefinitionNodeTriggerScheduledConfigArgs:
                  recurring_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None):
@@ -5442,6 +9026,8 @@ class AutomationDefinitionNodeTriggerScheduledConfigArgs:
             pulumi.set(__self__, "schedule_days_of_weeks", schedule_days_of_weeks)
         if schedule_id is not None:
             pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes is not None:
+            pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone is not None:
             pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
         if schedule_times_of_days is not None:
@@ -5540,6 +9126,15 @@ class AutomationDefinitionNodeTriggerScheduledConfigArgs:
         pulumi.set(self, "schedule_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @schedule_interval_minutes.setter
+    def schedule_interval_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "schedule_interval_minutes", value)
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "schedule_time_zone")
@@ -5568,6 +9163,74 @@ class AutomationDefinitionNodeTriggerScheduledConfigArgs:
     @source.setter
     def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
+
+
+class AutomationDefinitionNodeTriggerSharedArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Unique node ID within the graph.
+    """
+    config: NotRequired[pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedConfigArgsDict']]]
+    """
+    Configuration fields for this node type.
+    """
+
+@pulumi.input_type
+class AutomationDefinitionNodeTriggerSharedArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 config: pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedConfigArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Unique node ID within the graph.
+        :param pulumi.Input['AutomationDefinitionNodeTriggerSharedConfigArgs'] config: Configuration fields for this node type.
+        """
+        pulumi.set(__self__, "id", id)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique node ID within the graph.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedConfigArgs']]:
+        """
+        Configuration fields for this node type.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input[Optional['AutomationDefinitionNodeTriggerSharedConfigArgs']]):
+        pulumi.set(self, "config", value)
+
+
+class AutomationDefinitionNodeTriggerSharedConfigArgsDict(TypedDict):
+    form_field_set_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class AutomationDefinitionNodeTriggerSharedConfigArgs:
+    def __init__(__self__, *,
+                 form_field_set_id: pulumi.Input[Optional[_builtins.int]] = None):
+        if form_field_set_id is not None:
+            pulumi.set(__self__, "form_field_set_id", form_field_set_id)
+
+    @_builtins.property
+    @pulumi.getter(name="formFieldSetId")
+    def form_field_set_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "form_field_set_id")
+
+    @form_field_set_id.setter
+    def form_field_set_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "form_field_set_id", value)
 
 
 class AutomationDefinitionNodeTriggerWebhookArgsDict(TypedDict):
@@ -5619,6 +9282,9 @@ class AutomationDefinitionNodeTriggerWebhookArgs:
 
 
 class AutomationDefinitionNodeTriggerWebhookConfigArgsDict(TypedDict):
+    allowed_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    bearer_token_sha256: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    destination: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     exclude_pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -5627,18 +9293,29 @@ class AutomationDefinitionNodeTriggerWebhookConfigArgsDict(TypedDict):
     """
     A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
     """
+    upload_file: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class AutomationDefinitionNodeTriggerWebhookConfigArgs:
     def __init__(__self__, *,
+                 allowed_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 bearer_token_sha256: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination: pulumi.Input[Optional[_builtins.str]] = None,
                  exclude_pattern: pulumi.Input[Optional[_builtins.str]] = None,
                  limit: pulumi.Input[Optional[_builtins.int]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  path_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
-                 source: pulumi.Input[Optional[_builtins.str]] = None):
+                 source: pulumi.Input[Optional[_builtins.str]] = None,
+                 upload_file: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] source: A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
         """
+        if allowed_ips is not None:
+            pulumi.set(__self__, "allowed_ips", allowed_ips)
+        if bearer_token_sha256 is not None:
+            pulumi.set(__self__, "bearer_token_sha256", bearer_token_sha256)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
         if exclude_pattern is not None:
             pulumi.set(__self__, "exclude_pattern", exclude_pattern)
         if limit is not None:
@@ -5649,6 +9326,35 @@ class AutomationDefinitionNodeTriggerWebhookConfigArgs:
             pulumi.set(__self__, "path_time_zone", path_time_zone)
         if source is not None:
             pulumi.set(__self__, "source", source)
+        if upload_file is not None:
+            pulumi.set(__self__, "upload_file", upload_file)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedIps")
+    def allowed_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_ips")
+
+    @allowed_ips.setter
+    def allowed_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bearerTokenSha256")
+    def bearer_token_sha256(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "bearer_token_sha256")
+
+    @bearer_token_sha256.setter
+    def bearer_token_sha256(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bearer_token_sha256", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "destination")
+
+    @destination.setter
+    def destination(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "destination", value)
 
     @_builtins.property
     @pulumi.getter(name="excludePattern")
@@ -5697,6 +9403,15 @@ class AutomationDefinitionNodeTriggerWebhookConfigArgs:
     @source.setter
     def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="uploadFile")
+    def upload_file(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "upload_file")
+
+    @upload_file.setter
+    def upload_file(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "upload_file", value)
 
 
 class AutomationDefinitionNodeUnzipArgsDict(TypedDict):
@@ -6091,6 +9806,7 @@ class AutomationDefinitionNodeZipConfigArgsDict(TypedDict):
     """
     A string value. Supports {{ fts }} interpolation, evaluated per item at execution time. In path fields, {{ fts }} supplies one file or folder name; {{{ fts }}} supplies a path fragment.
     """
+    archive_format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     on_errors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeZipConfigOnErrorArgsDict']]]]]
     """
     Error handlers. Each item selects an error pattern and whether to continue or propagate it.
@@ -6101,6 +9817,7 @@ class AutomationDefinitionNodeZipConfigArgsDict(TypedDict):
 class AutomationDefinitionNodeZipConfigArgs:
     def __init__(__self__, *,
                  destination: pulumi.Input[_builtins.str],
+                 archive_format: pulumi.Input[Optional[_builtins.str]] = None,
                  on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeZipConfigOnErrorArgs']]]] = None,
                  overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None):
         """
@@ -6108,6 +9825,8 @@ class AutomationDefinitionNodeZipConfigArgs:
         :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeZipConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
         """
         pulumi.set(__self__, "destination", destination)
+        if archive_format is not None:
+            pulumi.set(__self__, "archive_format", archive_format)
         if on_errors is not None:
             pulumi.set(__self__, "on_errors", on_errors)
         if overwrite_files is not None:
@@ -6124,6 +9843,15 @@ class AutomationDefinitionNodeZipConfigArgs:
     @destination.setter
     def destination(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "destination", value)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveFormat")
+    def archive_format(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "archive_format")
+
+    @archive_format.setter
+    def archive_format(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "archive_format", value)
 
     @_builtins.property
     @pulumi.getter(name="onErrors")
@@ -6185,6 +9913,62 @@ class AutomationDefinitionNodeZipConfigOnErrorArgs:
     @error.setter
     def error(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "error", value)
+
+
+class DatabaseDestinationConfigArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DatabaseDestinationConfigArgs:
+    def __init__(__self__):
+        pass
+
+
+class ExpectationScheduleTimeExceptionArgsDict(TypedDict):
+    holiday_region: pulumi.Input[_builtins.str]
+    """
+    Built-in holiday region or custom Holiday Calendar code identifying exception dates.
+    """
+    times_of_days: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Replacement schedule times in HH:MM or H-H:MM format, in the effective schedule time zone.
+    """
+
+@pulumi.input_type
+class ExpectationScheduleTimeExceptionArgs:
+    def __init__(__self__, *,
+                 holiday_region: pulumi.Input[_builtins.str],
+                 times_of_days: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] holiday_region: Built-in holiday region or custom Holiday Calendar code identifying exception dates.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] times_of_days: Replacement schedule times in HH:MM or H-H:MM format, in the effective schedule time zone.
+        """
+        pulumi.set(__self__, "holiday_region", holiday_region)
+        pulumi.set(__self__, "times_of_days", times_of_days)
+
+    @_builtins.property
+    @pulumi.getter(name="holidayRegion")
+    def holiday_region(self) -> pulumi.Input[_builtins.str]:
+        """
+        Built-in holiday region or custom Holiday Calendar code identifying exception dates.
+        """
+        return pulumi.get(self, "holiday_region")
+
+    @holiday_region.setter
+    def holiday_region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "holiday_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timesOfDays")
+    def times_of_days(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Replacement schedule times in HH:MM or H-H:MM format, in the effective schedule time zone.
+        """
+        return pulumi.get(self, "times_of_days")
+
+    @times_of_days.setter
+    def times_of_days(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "times_of_days", value)
 
 
 class HolidayCalendarDefinitionArgsDict(TypedDict):
@@ -6786,6 +10570,10 @@ class HolidayCalendarDefinitionMonthsWeekdayRuleArgsDict(TypedDict):
     """
     Occurrence of the weekday in the month. Negative values count from the end of the month.
     """
+    day_offset: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Days to add to the selected weekday before applying observed. For example, week 4, wday 4,<span pulumi-lang-nodejs=" dayOffset " pulumi-lang-dotnet=" DayOffset " pulumi-lang-go=" dayOffset " pulumi-lang-python=" day_offset " pulumi-lang-yaml=" dayOffset " pulumi-lang-java=" dayOffset " pulumi-lang-hcl=" day_offset "> dayOffset </span>1 selects the day after Thanksgiving.
+    """
     end_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exclusive end of a partial-day window in 24-hour HH:MM or HH:MM:SS format. Must be later than start_time.
@@ -6812,6 +10600,7 @@ class HolidayCalendarDefinitionMonthsWeekdayRuleArgs:
     def __init__(__self__, *,
                  wday: pulumi.Input[_builtins.int],
                  week: pulumi.Input[_builtins.int],
+                 day_offset: pulumi.Input[Optional[_builtins.int]] = None,
                  end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  observed: pulumi.Input[Optional[_builtins.str]] = None,
@@ -6820,6 +10609,7 @@ class HolidayCalendarDefinitionMonthsWeekdayRuleArgs:
         """
         :param pulumi.Input[_builtins.int] wday: Day of the week, where 0 is Sunday and 6 is Saturday.
         :param pulumi.Input[_builtins.int] week: Occurrence of the weekday in the month. Negative values count from the end of the month.
+        :param pulumi.Input[_builtins.int] day_offset: Days to add to the selected weekday before applying observed. For example, week 4, wday 4,<span pulumi-lang-nodejs=" dayOffset " pulumi-lang-dotnet=" DayOffset " pulumi-lang-go=" dayOffset " pulumi-lang-python=" day_offset " pulumi-lang-yaml=" dayOffset " pulumi-lang-java=" dayOffset " pulumi-lang-hcl=" day_offset "> dayOffset </span>1 selects the day after Thanksgiving.
         :param pulumi.Input[_builtins.str] end_time: Exclusive end of a partial-day window in 24-hour HH:MM or HH:MM:SS format. Must be later than start_time.
         :param pulumi.Input[_builtins.str] name: Optional rule name.
         :param pulumi.Input[_builtins.str] observed: Optional function used to move the selected date when it falls on a weekend.
@@ -6828,6 +10618,8 @@ class HolidayCalendarDefinitionMonthsWeekdayRuleArgs:
         """
         pulumi.set(__self__, "wday", wday)
         pulumi.set(__self__, "week", week)
+        if day_offset is not None:
+            pulumi.set(__self__, "day_offset", day_offset)
         if end_time is not None:
             pulumi.set(__self__, "end_time", end_time)
         if name is not None:
@@ -6862,6 +10654,18 @@ class HolidayCalendarDefinitionMonthsWeekdayRuleArgs:
     @week.setter
     def week(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "week", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dayOffset")
+    def day_offset(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Days to add to the selected weekday before applying observed. For example, week 4, wday 4,<span pulumi-lang-nodejs=" dayOffset " pulumi-lang-dotnet=" DayOffset " pulumi-lang-go=" dayOffset " pulumi-lang-python=" day_offset " pulumi-lang-yaml=" dayOffset " pulumi-lang-java=" dayOffset " pulumi-lang-hcl=" day_offset "> dayOffset </span>1 selects the day after Thanksgiving.
+        """
+        return pulumi.get(self, "day_offset")
+
+    @day_offset.setter
+    def day_offset(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "day_offset", value)
 
     @_builtins.property
     @pulumi.getter(name="endTime")

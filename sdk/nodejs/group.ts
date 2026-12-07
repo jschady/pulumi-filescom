@@ -124,6 +124,10 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly notes: pulumi.Output<string>;
     /**
+     * Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+     */
+    declare public readonly preferredWorkspaceId: pulumi.Output<number>;
+    /**
      * If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
      */
     declare public readonly restapiPermission: pulumi.Output<boolean>;
@@ -174,6 +178,7 @@ export class Group extends pulumi.CustomResource {
             resourceInputs["integrationCentricProfileId"] = state?.integrationCentricProfileId;
             resourceInputs["name"] = state?.name;
             resourceInputs["notes"] = state?.notes;
+            resourceInputs["preferredWorkspaceId"] = state?.preferredWorkspaceId;
             resourceInputs["restapiPermission"] = state?.restapiPermission;
             resourceInputs["s3CompatibleEndpointPermission"] = state?.s3CompatibleEndpointPermission;
             resourceInputs["sftpPermission"] = state?.sftpPermission;
@@ -192,6 +197,7 @@ export class Group extends pulumi.CustomResource {
             resourceInputs["integrationCentricProfileId"] = args?.integrationCentricProfileId;
             resourceInputs["name"] = args?.name;
             resourceInputs["notes"] = args?.notes;
+            resourceInputs["preferredWorkspaceId"] = args?.preferredWorkspaceId;
             resourceInputs["restapiPermission"] = args?.restapiPermission;
             resourceInputs["s3CompatibleEndpointPermission"] = args?.s3CompatibleEndpointPermission;
             resourceInputs["sftpPermission"] = args?.sftpPermission;
@@ -245,6 +251,10 @@ export interface GroupState {
      * Notes about this group
      */
     notes?: pulumi.Input<string | undefined>;
+    /**
+     * Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+     */
+    preferredWorkspaceId?: pulumi.Input<number | undefined>;
     /**
      * If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
      */
@@ -315,6 +325,10 @@ export interface GroupArgs {
      * Notes about this group
      */
     notes?: pulumi.Input<string | undefined>;
+    /**
+     * Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+     */
+    preferredWorkspaceId?: pulumi.Input<number | undefined>;
     /**
      * If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
      */

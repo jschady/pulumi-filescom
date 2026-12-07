@@ -20,6 +20,11 @@ export type ApiKey = import("./apiKey").ApiKey;
 export const ApiKey: typeof import("./apiKey").ApiKey = null as any;
 utilities.lazyLoad(exports, ["ApiKey"], () => require("./apiKey"));
 
+export { ApplicationConnectionArgs, ApplicationConnectionState } from "./applicationConnection";
+export type ApplicationConnection = import("./applicationConnection").ApplicationConnection;
+export const ApplicationConnection: typeof import("./applicationConnection").ApplicationConnection = null as any;
+utilities.lazyLoad(exports, ["ApplicationConnection"], () => require("./applicationConnection"));
+
 export { As2PartnerArgs, As2PartnerState } from "./as2Partner";
 export type As2Partner = import("./as2Partner").As2Partner;
 export const As2Partner: typeof import("./as2Partner").As2Partner = null as any;
@@ -50,6 +55,11 @@ export type BundleNotification = import("./bundleNotification").BundleNotificati
 export const BundleNotification: typeof import("./bundleNotification").BundleNotification = null as any;
 utilities.lazyLoad(exports, ["BundleNotification"], () => require("./bundleNotification"));
 
+export { CertificateArgs, CertificateState } from "./certificate";
+export type Certificate = import("./certificate").Certificate;
+export const Certificate: typeof import("./certificate").Certificate = null as any;
+utilities.lazyLoad(exports, ["Certificate"], () => require("./certificate"));
+
 export { ChildSiteManagementPolicyArgs, ChildSiteManagementPolicyState } from "./childSiteManagementPolicy";
 export type ChildSiteManagementPolicy = import("./childSiteManagementPolicy").ChildSiteManagementPolicy;
 export const ChildSiteManagementPolicy: typeof import("./childSiteManagementPolicy").ChildSiteManagementPolicy = null as any;
@@ -64,6 +74,11 @@ export { CustomDomainArgs, CustomDomainState } from "./customDomain";
 export type CustomDomain = import("./customDomain").CustomDomain;
 export const CustomDomain: typeof import("./customDomain").CustomDomain = null as any;
 utilities.lazyLoad(exports, ["CustomDomain"], () => require("./customDomain"));
+
+export { DatabaseDestinationArgs, DatabaseDestinationState } from "./databaseDestination";
+export type DatabaseDestination = import("./databaseDestination").DatabaseDestination;
+export const DatabaseDestination: typeof import("./databaseDestination").DatabaseDestination = null as any;
+utilities.lazyLoad(exports, ["DatabaseDestination"], () => require("./databaseDestination"));
 
 export { DesktopConfigurationProfileArgs, DesktopConfigurationProfileState } from "./desktopConfigurationProfile";
 export type DesktopConfigurationProfile = import("./desktopConfigurationProfile").DesktopConfigurationProfile;
@@ -130,6 +145,11 @@ export const getApiKey: typeof import("./getApiKey").getApiKey = null as any;
 export const getApiKeyOutput: typeof import("./getApiKey").getApiKeyOutput = null as any;
 utilities.lazyLoad(exports, ["getApiKey","getApiKeyOutput"], () => require("./getApiKey"));
 
+export { GetApplicationConnectionArgs, GetApplicationConnectionResult, GetApplicationConnectionOutputArgs } from "./getApplicationConnection";
+export const getApplicationConnection: typeof import("./getApplicationConnection").getApplicationConnection = null as any;
+export const getApplicationConnectionOutput: typeof import("./getApplicationConnection").getApplicationConnectionOutput = null as any;
+utilities.lazyLoad(exports, ["getApplicationConnection","getApplicationConnectionOutput"], () => require("./getApplicationConnection"));
+
 export { GetAs2IncomingMessageArgs, GetAs2IncomingMessageResult, GetAs2IncomingMessageOutputArgs } from "./getAs2IncomingMessage";
 export const getAs2IncomingMessage: typeof import("./getAs2IncomingMessage").getAs2IncomingMessage = null as any;
 export const getAs2IncomingMessageOutput: typeof import("./getAs2IncomingMessage").getAs2IncomingMessageOutput = null as any;
@@ -155,6 +175,11 @@ export const getAutomationRun: typeof import("./getAutomationRun").getAutomation
 export const getAutomationRunOutput: typeof import("./getAutomationRun").getAutomationRunOutput = null as any;
 utilities.lazyLoad(exports, ["getAutomationRun","getAutomationRunOutput"], () => require("./getAutomationRun"));
 
+export { GetAutomationVersionArgs, GetAutomationVersionResult, GetAutomationVersionOutputArgs } from "./getAutomationVersion";
+export const getAutomationVersion: typeof import("./getAutomationVersion").getAutomationVersion = null as any;
+export const getAutomationVersionOutput: typeof import("./getAutomationVersion").getAutomationVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getAutomationVersion","getAutomationVersionOutput"], () => require("./getAutomationVersion"));
+
 export { GetBehaviorArgs, GetBehaviorResult, GetBehaviorOutputArgs } from "./getBehavior";
 export const getBehavior: typeof import("./getBehavior").getBehavior = null as any;
 export const getBehaviorOutput: typeof import("./getBehavior").getBehaviorOutput = null as any;
@@ -169,6 +194,11 @@ export { GetBundleNotificationArgs, GetBundleNotificationResult, GetBundleNotifi
 export const getBundleNotification: typeof import("./getBundleNotification").getBundleNotification = null as any;
 export const getBundleNotificationOutput: typeof import("./getBundleNotification").getBundleNotificationOutput = null as any;
 utilities.lazyLoad(exports, ["getBundleNotification","getBundleNotificationOutput"], () => require("./getBundleNotification"));
+
+export { GetCertificateArgs, GetCertificateResult, GetCertificateOutputArgs } from "./getCertificate";
+export const getCertificate: typeof import("./getCertificate").getCertificate = null as any;
+export const getCertificateOutput: typeof import("./getCertificate").getCertificateOutput = null as any;
+utilities.lazyLoad(exports, ["getCertificate","getCertificateOutput"], () => require("./getCertificate"));
 
 export { GetChatSessionArgs, GetChatSessionResult, GetChatSessionOutputArgs } from "./getChatSession";
 export const getChatSession: typeof import("./getChatSession").getChatSession = null as any;
@@ -189,6 +219,11 @@ export { GetCustomDomainArgs, GetCustomDomainResult, GetCustomDomainOutputArgs }
 export const getCustomDomain: typeof import("./getCustomDomain").getCustomDomain = null as any;
 export const getCustomDomainOutput: typeof import("./getCustomDomain").getCustomDomainOutput = null as any;
 utilities.lazyLoad(exports, ["getCustomDomain","getCustomDomainOutput"], () => require("./getCustomDomain"));
+
+export { GetDatabaseDestinationArgs, GetDatabaseDestinationResult, GetDatabaseDestinationOutputArgs } from "./getDatabaseDestination";
+export const getDatabaseDestination: typeof import("./getDatabaseDestination").getDatabaseDestination = null as any;
+export const getDatabaseDestinationOutput: typeof import("./getDatabaseDestination").getDatabaseDestinationOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabaseDestination","getDatabaseDestinationOutput"], () => require("./getDatabaseDestination"));
 
 export { GetDesktopConfigurationProfileArgs, GetDesktopConfigurationProfileResult, GetDesktopConfigurationProfileOutputArgs } from "./getDesktopConfigurationProfile";
 export const getDesktopConfigurationProfile: typeof import("./getDesktopConfigurationProfile").getDesktopConfigurationProfile = null as any;
@@ -409,6 +444,11 @@ export { GetShareGroupArgs, GetShareGroupResult, GetShareGroupOutputArgs } from 
 export const getShareGroup: typeof import("./getShareGroup").getShareGroup = null as any;
 export const getShareGroupOutput: typeof import("./getShareGroup").getShareGroupOutput = null as any;
 utilities.lazyLoad(exports, ["getShareGroup","getShareGroupOutput"], () => require("./getShareGroup"));
+
+export { GetSharedWorkflowArgs, GetSharedWorkflowResult, GetSharedWorkflowOutputArgs } from "./getSharedWorkflow";
+export const getSharedWorkflow: typeof import("./getSharedWorkflow").getSharedWorkflow = null as any;
+export const getSharedWorkflowOutput: typeof import("./getSharedWorkflow").getSharedWorkflowOutput = null as any;
+utilities.lazyLoad(exports, ["getSharedWorkflow","getSharedWorkflowOutput"], () => require("./getSharedWorkflow"));
 
 export { GetSiemHttpDestinationArgs, GetSiemHttpDestinationResult, GetSiemHttpDestinationOutputArgs } from "./getSiemHttpDestination";
 export const getSiemHttpDestination: typeof import("./getSiemHttpDestination").getSiemHttpDestination = null as any;
@@ -683,6 +723,8 @@ const _module = {
                 return new AiTask(name, <any>undefined, { urn })
             case "filescom:index/apiKey:ApiKey":
                 return new ApiKey(name, <any>undefined, { urn })
+            case "filescom:index/applicationConnection:ApplicationConnection":
+                return new ApplicationConnection(name, <any>undefined, { urn })
             case "filescom:index/as2Partner:As2Partner":
                 return new As2Partner(name, <any>undefined, { urn })
             case "filescom:index/as2Station:As2Station":
@@ -695,12 +737,16 @@ const _module = {
                 return new Bundle(name, <any>undefined, { urn })
             case "filescom:index/bundleNotification:BundleNotification":
                 return new BundleNotification(name, <any>undefined, { urn })
+            case "filescom:index/certificate:Certificate":
+                return new Certificate(name, <any>undefined, { urn })
             case "filescom:index/childSiteManagementPolicy:ChildSiteManagementPolicy":
                 return new ChildSiteManagementPolicy(name, <any>undefined, { urn })
             case "filescom:index/clickwrap:Clickwrap":
                 return new Clickwrap(name, <any>undefined, { urn })
             case "filescom:index/customDomain:CustomDomain":
                 return new CustomDomain(name, <any>undefined, { urn })
+            case "filescom:index/databaseDestination:DatabaseDestination":
+                return new DatabaseDestination(name, <any>undefined, { urn })
             case "filescom:index/desktopConfigurationProfile:DesktopConfigurationProfile":
                 return new DesktopConfigurationProfile(name, <any>undefined, { urn })
             case "filescom:index/eventChannel:EventChannel":
@@ -795,15 +841,18 @@ const _module = {
 pulumi.runtime.registerResourceModule("filescom", "index/aiAssistantPersonality", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/aiTask", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/apiKey", _module)
+pulumi.runtime.registerResourceModule("filescom", "index/applicationConnection", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/as2Partner", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/as2Station", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/automation", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/behavior", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/bundle", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/bundleNotification", _module)
+pulumi.runtime.registerResourceModule("filescom", "index/certificate", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/childSiteManagementPolicy", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/clickwrap", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/customDomain", _module)
+pulumi.runtime.registerResourceModule("filescom", "index/databaseDestination", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/desktopConfigurationProfile", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/eventChannel", _module)
 pulumi.runtime.registerResourceModule("filescom", "index/eventSubscription", _module)

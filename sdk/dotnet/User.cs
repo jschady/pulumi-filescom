@@ -57,7 +57,7 @@ namespace Jschady.Filescom
     ///         BypassSiteAllowedIps = false,
     ///         DavPermission = true,
     ///         DesktopConfigurationProfileId = 1,
-    ///         DefaultWorkspaceId = 1,
+    ///         PreferredWorkspaceId = 1,
     ///         Disabled = true,
     ///         FilesystemLayout = "site_root",
     ///         FtpPermission = true,
@@ -94,6 +94,7 @@ namespace Jschady.Filescom
     ///         SiteAdmin = true,
     ///         SkipWelcomeScreen = true,
     ///         SslRequired = "always_require",
+    ///         FtpTlsSessionReuseRequired = "use_system_setting",
     ///         SsoStrategyId = 1,
     ///         Require2fa = "always_require",
     ///         Tags = "example",
@@ -253,12 +254,6 @@ namespace Jschady.Filescom
         public Output<int> DaysRemainingUntilPasswordExpire { get; private set; } = null!;
 
         /// <summary>
-        /// Workspace ID the user should land in by default when more than one Workspace is available.
-        /// </summary>
-        [Output("defaultWorkspaceId")]
-        public Output<int> DefaultWorkspaceId { get; private set; } = null!;
-
-        /// <summary>
         /// Desktop Configuration Profile ID assigned directly to this user, if any.
         /// </summary>
         [Output("desktopConfigurationProfileId")]
@@ -305,6 +300,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("ftpPermission")]
         public Output<bool> FtpPermission { get; private set; } = null!;
+
+        /// <summary>
+        /// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+        /// </summary>
+        [Output("ftpTlsSessionReuseRequired")]
+        public Output<string> FtpTlsSessionReuseRequired { get; private set; } = null!;
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -544,6 +545,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("passwordValidityDays")]
         public Output<int> PasswordValidityDays { get; private set; } = null!;
+
+        /// <summary>
+        /// Workspace ID the user should land in by default when more than one Workspace is available.
+        /// </summary>
+        [Output("preferredWorkspaceId")]
+        public Output<int> PreferredWorkspaceId { get; private set; } = null!;
 
         /// <summary>
         /// Primary group ID for Group Admin scoping
@@ -895,12 +902,6 @@ namespace Jschady.Filescom
         public Input<bool>? DavPermission { get; set; }
 
         /// <summary>
-        /// Workspace ID the user should land in by default when more than one Workspace is available.
-        /// </summary>
-        [Input("defaultWorkspaceId")]
-        public Input<int>? DefaultWorkspaceId { get; set; }
-
-        /// <summary>
         /// Desktop Configuration Profile ID assigned directly to this user, if any.
         /// </summary>
         [Input("desktopConfigurationProfileId")]
@@ -929,6 +930,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("ftpPermission")]
         public Input<bool>? FtpPermission { get; set; }
+
+        /// <summary>
+        /// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+        /// </summary>
+        [Input("ftpTlsSessionReuseRequired")]
+        public Input<string>? FtpTlsSessionReuseRequired { get; set; }
 
         [Input("grantPermission")]
         private Input<string>? _grantPermission;
@@ -1128,6 +1135,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("passwordValidityDays")]
         public Input<int>? PasswordValidityDays { get; set; }
+
+        /// <summary>
+        /// Workspace ID the user should land in by default when more than one Workspace is available.
+        /// </summary>
+        [Input("preferredWorkspaceId")]
+        public Input<int>? PreferredWorkspaceId { get; set; }
 
         /// <summary>
         /// Primary group ID for Group Admin scoping
@@ -1452,12 +1465,6 @@ namespace Jschady.Filescom
         public Input<int>? DaysRemainingUntilPasswordExpire { get; set; }
 
         /// <summary>
-        /// Workspace ID the user should land in by default when more than one Workspace is available.
-        /// </summary>
-        [Input("defaultWorkspaceId")]
-        public Input<int>? DefaultWorkspaceId { get; set; }
-
-        /// <summary>
         /// Desktop Configuration Profile ID assigned directly to this user, if any.
         /// </summary>
         [Input("desktopConfigurationProfileId")]
@@ -1504,6 +1511,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("ftpPermission")]
         public Input<bool>? FtpPermission { get; set; }
+
+        /// <summary>
+        /// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+        /// </summary>
+        [Input("ftpTlsSessionReuseRequired")]
+        public Input<string>? FtpTlsSessionReuseRequired { get; set; }
 
         [Input("grantPermission")]
         private Input<string>? _grantPermission;
@@ -1793,6 +1806,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("passwordValidityDays")]
         public Input<int>? PasswordValidityDays { get; set; }
+
+        /// <summary>
+        /// Workspace ID the user should land in by default when more than one Workspace is available.
+        /// </summary>
+        [Input("preferredWorkspaceId")]
+        public Input<int>? PreferredWorkspaceId { get; set; }
 
         /// <summary>
         /// Primary group ID for Group Admin scoping

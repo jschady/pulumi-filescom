@@ -114,7 +114,7 @@ class GetPublicKeyResult:
     @pulumi.getter(name="generatedPrivateKey")
     def generated_private_key(self) -> _builtins.str:
         """
-        Only returned when generating keys. Private key generated for the user.
+        Available for 60 minutes after key creation, only to the API key or login session that requested generation.
         """
         return pulumi.get(self, "generated_private_key")
 
@@ -212,6 +212,8 @@ def get_public_key(id: Optional[_builtins.int] = None,
 
     When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
 
+    Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
+
     Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 
     When generating new SSH keys, here are the available options: Files.com supports multiple SSH key algorithms: RSA (default 4096 bits, range 1024-4096 in 8-bit increments), DSA (1024 bits only), Ed25519 (256 bits), and ECDSA (256, 384, or 521 bits). When generating keys, the system uses these default lengths unless a specific length is specified.
@@ -258,6 +260,8 @@ def get_public_key_output(id: pulumi.Input[Optional[_builtins.int]] = None,
     A PublicKey is used to authenticate to Files.com via SFTP (SSH File Transfer Protocol). This method of authentication allows users to use their private key (which is never shared with Files.com) to authenticate themselves against the PublicKey stored on Files.com.
 
     When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
+
+    Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
 
     Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 

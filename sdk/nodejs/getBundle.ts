@@ -105,13 +105,17 @@ export interface GetBundleResult {
      */
     readonly dontAllowFoldersInUploads: boolean;
     /**
-     * Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+     * Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
      */
     readonly dontSeparateSubmissionsByFolder: boolean;
     /**
      * Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
      */
     readonly effectiveExpiresAt: string;
+    /**
+     * Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+     */
+    readonly effectiveMaxUses: number;
     /**
      * Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
      */
@@ -141,7 +145,7 @@ export interface GetBundleResult {
      */
     readonly internalName: string;
     /**
-     * Maximum number of times bundle can be accessed
+     * Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
      */
     readonly maxUses: number;
     /**

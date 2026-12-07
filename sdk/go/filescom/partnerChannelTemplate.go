@@ -42,6 +42,12 @@ import (
 //				FromPartnerManagedFolderPaths: pulumi.StringArray{
 //					pulumi.String("claims/received"),
 //				},
+//				FromPartnerUploadForms: pulumi.Any{
+//					map[string]interface{}{
+//						"path":           "reports/monthly",
+//						"formFieldSetId": 1,
+//					},
+//				},
 //				FromPartnerRoutePathPattern: pulumi.String("processing/{{partner_name}}/from-partner"),
 //				ToPartnerFolderName:         pulumi.String("outgoing"),
 //				ToPartnerManagedFolderPaths: pulumi.StringArray{
@@ -86,6 +92,8 @@ type PartnerChannelTemplate struct {
 	FromPartnerManagedFolderPaths pulumi.StringArrayOutput `pulumi:"fromPartnerManagedFolderPaths"`
 	// Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
 	FromPartnerRoutePathPattern pulumi.StringOutput `pulumi:"fromPartnerRoutePathPattern"`
+	// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+	FromPartnerUploadForms pulumi.AnyOutput `pulumi:"fromPartnerUploadForms"`
 	// The name of the Partner Channel Template.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -147,6 +155,8 @@ type partnerChannelTemplateState struct {
 	FromPartnerManagedFolderPaths []string `pulumi:"fromPartnerManagedFolderPaths"`
 	// Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
 	FromPartnerRoutePathPattern *string `pulumi:"fromPartnerRoutePathPattern"`
+	// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+	FromPartnerUploadForms interface{} `pulumi:"fromPartnerUploadForms"`
 	// The name of the Partner Channel Template.
 	Name *string `pulumi:"name"`
 	// Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -176,6 +186,8 @@ type PartnerChannelTemplateState struct {
 	FromPartnerManagedFolderPaths pulumi.StringArrayInput
 	// Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
 	FromPartnerRoutePathPattern pulumi.StringPtrInput
+	// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+	FromPartnerUploadForms pulumi.Input
 	// The name of the Partner Channel Template.
 	Name pulumi.StringPtrInput
 	// Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -211,6 +223,8 @@ type partnerChannelTemplateArgs struct {
 	FromPartnerManagedFolderPaths []string `pulumi:"fromPartnerManagedFolderPaths"`
 	// Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
 	FromPartnerRoutePathPattern *string `pulumi:"fromPartnerRoutePathPattern"`
+	// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+	FromPartnerUploadForms interface{} `pulumi:"fromPartnerUploadForms"`
 	// The name of the Partner Channel Template.
 	Name *string `pulumi:"name"`
 	// Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -237,6 +251,8 @@ type PartnerChannelTemplateArgs struct {
 	FromPartnerManagedFolderPaths pulumi.StringArrayInput
 	// Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
 	FromPartnerRoutePathPattern pulumi.StringPtrInput
+	// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+	FromPartnerUploadForms pulumi.Input
 	// The name of the Partner Channel Template.
 	Name pulumi.StringPtrInput
 	// Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -368,6 +384,11 @@ func (o PartnerChannelTemplateOutput) FromPartnerManagedFolderPaths() pulumi.Str
 // Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
 func (o PartnerChannelTemplateOutput) FromPartnerRoutePathPattern() pulumi.StringOutput {
 	return o.ApplyT(func(v *PartnerChannelTemplate) pulumi.StringOutput { return v.FromPartnerRoutePathPattern }).(pulumi.StringOutput)
+}
+
+// Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+func (o PartnerChannelTemplateOutput) FromPartnerUploadForms() pulumi.AnyOutput {
+	return o.ApplyT(func(v *PartnerChannelTemplate) pulumi.AnyOutput { return v.FromPartnerUploadForms }).(pulumi.AnyOutput)
 }
 
 // The name of the Partner Channel Template.

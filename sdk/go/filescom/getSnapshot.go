@@ -70,6 +70,8 @@ type LookupSnapshotResult struct {
 	Id int `pulumi:"id"`
 	// A name for the snapshot.
 	Name string `pulumi:"name"`
+	// Shared Workflow for which the Snapshot was created.
+	SharedWorkflowId int `pulumi:"sharedWorkflowId"`
 	// The user that created this snapshot, if applicable.
 	UserId int `pulumi:"userId"`
 	// Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
@@ -129,6 +131,11 @@ func (o LookupSnapshotResultOutput) Id() pulumi.IntOutput {
 // A name for the snapshot.
 func (o LookupSnapshotResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSnapshotResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Shared Workflow for which the Snapshot was created.
+func (o LookupSnapshotResultOutput) SharedWorkflowId() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupSnapshotResult) int { return v.SharedWorkflowId }).(pulumi.IntOutput)
 }
 
 // The user that created this snapshot, if applicable.

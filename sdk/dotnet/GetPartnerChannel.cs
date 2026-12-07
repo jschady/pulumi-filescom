@@ -406,6 +406,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string FromPartnerRoutePath;
         /// <summary>
+        /// Form Field Sets attached to From Partner upload destinations.
+        /// </summary>
+        public readonly object FromPartnerUploadForms;
+        /// <summary>
         /// The unique ID of the Partner Channel.
         /// </summary>
         public readonly int Id;
@@ -464,6 +468,8 @@ namespace Jschady.Filescom
 
             string fromPartnerRoutePath,
 
+            object fromPartnerUploadForms,
+
             int id,
 
             int partnerChannelTemplateId,
@@ -492,6 +498,7 @@ namespace Jschady.Filescom
             FromPartnerFolderPath = fromPartnerFolderPath;
             FromPartnerManagedFolderPaths = fromPartnerManagedFolderPaths;
             FromPartnerRoutePath = fromPartnerRoutePath;
+            FromPartnerUploadForms = fromPartnerUploadForms;
             Id = id;
             PartnerChannelTemplateId = partnerChannelTemplateId;
             PartnerId = partnerId;

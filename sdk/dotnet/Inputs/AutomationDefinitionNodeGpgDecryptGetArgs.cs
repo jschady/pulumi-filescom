@@ -16,8 +16,8 @@ namespace Jschady.Filescom.Inputs
         /// <summary>
         /// Configuration fields for this node type.
         /// </summary>
-        [Input("config", required: true)]
-        public Input<Inputs.AutomationDefinitionNodeGpgDecryptConfigGetArgs> Config { get; set; } = null!;
+        [Input("config")]
+        public Input<Inputs.AutomationDefinitionNodeGpgDecryptConfigGetArgs>? Config { get; set; }
 
         /// <summary>
         /// Unique node ID within the graph.

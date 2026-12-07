@@ -24,6 +24,9 @@
             "files_api_key": {
                 "current": "filescom:index/apiKey:ApiKey"
             },
+            "files_application_connection": {
+                "current": "filescom:index/applicationConnection:ApplicationConnection"
+            },
             "files_as2_partner": {
                 "current": "filescom:index/as2Partner:As2Partner"
             },
@@ -42,6 +45,17 @@
                                 "maxItemsOne": false,
                                 "elem": {
                                     "fields": {
+                                        "add_user_to_group": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "agent_compute": {
                                             "fields": {
                                                 "config": {
@@ -54,6 +68,17 @@
                                             }
                                         },
                                         "aggregate": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "application_action": {
                                             "fields": {
                                                 "config": {
                                                     "fields": {
@@ -96,6 +121,53 @@
                                                         "destinations": {
                                                             "maxItemsOne": false
                                                         },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_group": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_permission": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_share_link": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "recipients": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_user": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
                                                         "on_error": {
                                                             "maxItemsOne": false
                                                         }
@@ -147,6 +219,17 @@
                                                 }
                                             }
                                         },
+                                        "for_each": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "gpg_decrypt": {
                                             "fields": {
                                                 "config": {
@@ -159,6 +242,17 @@
                                             }
                                         },
                                         "gpg_encrypt": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "http_request": {
                                             "fields": {
                                                 "config": {
                                                     "fields": {
@@ -205,6 +299,17 @@
                                                 }
                                             }
                                         },
+                                        "import_into_database": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "join": {
                                             "fields": {
                                                 "config": {
@@ -223,6 +328,50 @@
                                                         "destinations": {
                                                             "maxItemsOne": false
                                                         },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_amazon_sns": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_amazon_sqs": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_azure_service_bus": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_google_pubsub": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
                                                         "on_error": {
                                                             "maxItemsOne": false
                                                         }
@@ -255,6 +404,17 @@
                                                 }
                                             }
                                         },
+                                        "send_chat_message": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "send_email": {
                                             "fields": {
                                                 "config": {
@@ -272,6 +432,17 @@
                                                             "maxItemsOne": false
                                                         },
                                                         "to": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "send_webhook": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
                                                             "maxItemsOne": false
                                                         }
                                                     }
@@ -353,6 +524,17 @@
                                                 }
                                             }
                                         },
+                                        "trigger_webhook": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "allowed_ips": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "unzip": {
                                             "fields": {
                                                 "config": {
@@ -406,6 +588,15 @@
                     "schedule_times_of_day": {
                         "maxItemsOne": false
                     },
+                    "shared_trigger_group_ids": {
+                        "maxItemsOne": false
+                    },
+                    "shared_trigger_partner_ids": {
+                        "maxItemsOne": false
+                    },
+                    "shared_trigger_user_ids": {
+                        "maxItemsOne": false
+                    },
                     "sync_ids": {
                         "maxItemsOne": false
                     },
@@ -430,6 +621,20 @@
             },
             "files_bundle_notification": {
                 "current": "filescom:index/bundleNotification:BundleNotification"
+            },
+            "files_certificate": {
+                "current": "filescom:index/certificate:Certificate",
+                "fields": {
+                    "certificate_extra_domains": {
+                        "maxItemsOne": false
+                    },
+                    "domains": {
+                        "maxItemsOne": false
+                    },
+                    "ip_addresses": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "files_child_site_management_policy": {
                 "current": "filescom:index/childSiteManagementPolicy:ChildSiteManagementPolicy",
@@ -459,6 +664,9 @@
                     }
                 }
             },
+            "files_database_destination": {
+                "current": "filescom:index/databaseDestination:DatabaseDestination"
+            },
             "files_desktop_configuration_profile": {
                 "current": "filescom:index/desktopConfigurationProfile:DesktopConfigurationProfile"
             },
@@ -487,6 +695,16 @@
                     },
                     "schedule_days_of_week": {
                         "maxItemsOne": false
+                    },
+                    "schedule_time_exceptions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "times_of_day": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "schedule_times_of_day": {
                         "maxItemsOne": false
@@ -825,6 +1043,9 @@
             "files_api_key": {
                 "current": "filescom:index/getApiKey:getApiKey"
             },
+            "files_application_connection": {
+                "current": "filescom:index/getApplicationConnection:getApplicationConnection"
+            },
             "files_as2_incoming_message": {
                 "current": "filescom:index/getAs2IncomingMessage:getAs2IncomingMessage"
             },
@@ -846,6 +1067,17 @@
                                 "maxItemsOne": false,
                                 "elem": {
                                     "fields": {
+                                        "add_user_to_group": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "agent_compute": {
                                             "fields": {
                                                 "config": {
@@ -858,6 +1090,17 @@
                                             }
                                         },
                                         "aggregate": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "application_action": {
                                             "fields": {
                                                 "config": {
                                                     "fields": {
@@ -900,6 +1143,53 @@
                                                         "destinations": {
                                                             "maxItemsOne": false
                                                         },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_group": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_permission": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_share_link": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "recipients": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_user": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
                                                         "on_error": {
                                                             "maxItemsOne": false
                                                         }
@@ -951,6 +1241,17 @@
                                                 }
                                             }
                                         },
+                                        "for_each": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "gpg_decrypt": {
                                             "fields": {
                                                 "config": {
@@ -963,6 +1264,17 @@
                                             }
                                         },
                                         "gpg_encrypt": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "http_request": {
                                             "fields": {
                                                 "config": {
                                                     "fields": {
@@ -1009,6 +1321,17 @@
                                                 }
                                             }
                                         },
+                                        "import_into_database": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "join": {
                                             "fields": {
                                                 "config": {
@@ -1027,6 +1350,50 @@
                                                         "destinations": {
                                                             "maxItemsOne": false
                                                         },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_amazon_sns": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_amazon_sqs": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_azure_service_bus": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_google_pubsub": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
                                                         "on_error": {
                                                             "maxItemsOne": false
                                                         }
@@ -1059,6 +1426,17 @@
                                                 }
                                             }
                                         },
+                                        "send_chat_message": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "send_email": {
                                             "fields": {
                                                 "config": {
@@ -1076,6 +1454,17 @@
                                                             "maxItemsOne": false
                                                         },
                                                         "to": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "send_webhook": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
                                                             "maxItemsOne": false
                                                         }
                                                     }
@@ -1157,6 +1546,17 @@
                                                 }
                                             }
                                         },
+                                        "trigger_webhook": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "allowed_ips": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
                                         "unzip": {
                                             "fields": {
                                                 "config": {
@@ -1210,6 +1610,15 @@
                     "schedule_times_of_day": {
                         "maxItemsOne": false
                     },
+                    "shared_trigger_group_ids": {
+                        "maxItemsOne": false
+                    },
+                    "shared_trigger_partner_ids": {
+                        "maxItemsOne": false
+                    },
+                    "shared_trigger_user_ids": {
+                        "maxItemsOne": false
+                    },
                     "sync_ids": {
                         "maxItemsOne": false
                     },
@@ -1224,6 +1633,548 @@
             "files_automation_run": {
                 "current": "filescom:index/getAutomationRun:getAutomationRun"
             },
+            "files_automation_version": {
+                "current": "filescom:index/getAutomationVersion:getAutomationVersion",
+                "fields": {
+                    "definition": {
+                        "fields": {
+                            "edges": {
+                                "maxItemsOne": false
+                            },
+                            "nodes": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "add_user_to_group": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "agent_compute": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "aggregate": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "application_action": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "as2_send": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "copy_file": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "destinations": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_folder": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "destinations": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_group": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_permission": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_share_link": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "recipients": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "create_user": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "delete_file": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "document_convert": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "extract": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "filter": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "for_each": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "gpg_decrypt": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "gpg_encrypt": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "http_request": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "if": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "image_convert": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "import_file": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "destinations": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "import_into_database": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "join": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "move_file": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "destinations": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_amazon_sns": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_amazon_sqs": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_azure_service_bus": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "publish_google_pubsub": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "run_automation": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "run_sync": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "sync_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "send_chat_message": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "send_email": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "attachments": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "bcc": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "cc": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "to": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "send_webhook": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "set_metadata": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "switch": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "cases": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "transform": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "trigger_action": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "trigger_actions": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "trigger_email": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "allowed_senders": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "trigger_scheduled": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "recurring_days": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "schedule_days_of_week": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "schedule_times_of_day": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "trigger_webhook": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "allowed_ips": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "unzip": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "wait": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "zip": {
+                                            "fields": {
+                                                "config": {
+                                                    "fields": {
+                                                        "on_error": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "files_behavior": {
                 "current": "filescom:index/getBehavior:getBehavior"
             },
@@ -1237,6 +2188,17 @@
             },
             "files_bundle_notification": {
                 "current": "filescom:index/getBundleNotification:getBundleNotification"
+            },
+            "files_certificate": {
+                "current": "filescom:index/getCertificate:getCertificate",
+                "fields": {
+                    "domains": {
+                        "maxItemsOne": false
+                    },
+                    "ip_addresses": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "files_chat_session": {
                 "current": "filescom:index/getChatSession:getChatSession"
@@ -1268,6 +2230,9 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "files_database_destination": {
+                "current": "filescom:index/getDatabaseDestination:getDatabaseDestination"
             },
             "files_desktop_configuration_profile": {
                 "current": "filescom:index/getDesktopConfigurationProfile:getDesktopConfigurationProfile"
@@ -1303,6 +2268,16 @@
                     },
                     "schedule_days_of_week": {
                         "maxItemsOne": false
+                    },
+                    "schedule_time_exceptions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "times_of_day": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "schedule_times_of_day": {
                         "maxItemsOne": false
@@ -1577,6 +2552,9 @@
             "files_share_group": {
                 "current": "filescom:index/getShareGroup:getShareGroup"
             },
+            "files_shared_workflow": {
+                "current": "filescom:index/getSharedWorkflow:getSharedWorkflow"
+            },
             "files_siem_http_destination": {
                 "current": "filescom:index/getSiemHttpDestination:getSiemHttpDestination"
             },
@@ -1709,6 +2687,13 @@
                     }
                 }
             },
+            "files_application_connection": {
+                "fields": {
+                    "id": {
+                        "type": "string"
+                    }
+                }
+            },
             "files_as2_partner": {
                 "fields": {
                     "id": {
@@ -1751,6 +2736,13 @@
                     }
                 }
             },
+            "files_certificate": {
+                "fields": {
+                    "id": {
+                        "type": "string"
+                    }
+                }
+            },
             "files_child_site_management_policy": {
                 "fields": {
                     "id": {
@@ -1766,6 +2758,13 @@
                 }
             },
             "files_custom_domain": {
+                "fields": {
+                    "id": {
+                        "type": "string"
+                    }
+                }
+            },
+            "files_database_destination": {
                 "fields": {
                     "id": {
                         "type": "string"
