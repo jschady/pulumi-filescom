@@ -19,8 +19,8 @@ namespace Jschady.Filescom.Inputs
         [Input("destination")]
         public Input<string>? Destination { get; set; }
 
-        [Input("gpgKeyId", required: true)]
-        public Input<int> GpgKeyId { get; set; } = null!;
+        [Input("gpgKeyId")]
+        public Input<int>? GpgKeyId { get; set; }
 
         [Input("onErrors")]
         private InputList<Inputs.AutomationDefinitionNodeGpgDecryptConfigOnErrorGetArgs>? _onErrors;

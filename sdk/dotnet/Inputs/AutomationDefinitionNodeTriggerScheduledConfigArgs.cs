@@ -53,6 +53,9 @@ namespace Jschady.Filescom.Inputs
         [Input("scheduleId")]
         public Input<int>? ScheduleId { get; set; }
 
+        [Input("scheduleIntervalMinutes")]
+        public Input<int>? ScheduleIntervalMinutes { get; set; }
+
         [Input("scheduleTimeZone")]
         public Input<string>? ScheduleTimeZone { get; set; }
 

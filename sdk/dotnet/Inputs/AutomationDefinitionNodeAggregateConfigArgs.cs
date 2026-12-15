@@ -13,6 +13,12 @@ namespace Jschady.Filescom.Inputs
 
     public sealed class AutomationDefinitionNodeAggregateConfigArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// A bare Files TransformScript expression, no braces.
+        /// </summary>
+        [Input("groupBy")]
+        public Input<string>? GroupBy { get; set; }
+
         [Input("onErrors")]
         private InputList<Inputs.AutomationDefinitionNodeAggregateConfigOnErrorArgs>? _onErrors;
 

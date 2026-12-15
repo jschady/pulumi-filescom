@@ -46,7 +46,7 @@ class PartnerArgs:
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
         :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template assigned to this Partner.
@@ -179,7 +179,7 @@ class PartnerArgs:
     @pulumi.getter(name="ccEmailsToResponsibleParty")
     def cc_emails_to_responsible_party(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         """
         return pulumi.get(self, "cc_emails_to_responsible_party")
 
@@ -328,7 +328,7 @@ class _PartnerState:
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param Any connections: Approved Connected Sites relationships for this Partner, in both directions. Empty when this Partner has no connections. Read-only.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
@@ -460,7 +460,7 @@ class _PartnerState:
     @pulumi.getter(name="ccEmailsToResponsibleParty")
     def cc_emails_to_responsible_party(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         """
         return pulumi.get(self, "cc_emails_to_responsible_party")
 
@@ -699,7 +699,7 @@ class Partner(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
         :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template assigned to this Partner.
@@ -865,7 +865,7 @@ class Partner(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param Any connections: Approved Connected Sites relationships for this Partner, in both directions. Empty when this Partner has no connections. Read-only.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
@@ -1004,7 +1004,7 @@ class Partner(pulumi.CustomResource):
     @pulumi.getter(name="ccEmailsToResponsibleParty")
     def cc_emails_to_responsible_party(self) -> pulumi.Output[_builtins.bool]:
         """
-        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         """
         return pulumi.get(self, "cc_emails_to_responsible_party")
 

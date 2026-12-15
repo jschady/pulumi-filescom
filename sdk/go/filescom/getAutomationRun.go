@@ -62,6 +62,8 @@ type GetAutomationRunArgs struct {
 
 // A collection of values returned by getAutomationRun.
 type GetAutomationRunResult struct {
+	// Normalized application action metadata keyed by pinned action fingerprint.
+	ApplicationActions interface{} `pulumi:"applicationActions"`
 	// ID of the associated Automation.
 	AutomationId int `pulumi:"automationId"`
 	// ID of the immutable Automation version pinned by this run.
@@ -80,6 +82,10 @@ type GetAutomationRunResult struct {
 	FailedOperations int `pulumi:"failedOperations"`
 	// ID.
 	Id int `pulumi:"id"`
+	// Interface from which the Shared Workflow was started.
+	InitiatingInterface string `pulumi:"initiatingInterface"`
+	// User who initiated a Shared Workflow run.
+	InitiatingUserId int `pulumi:"initiatingUserId"`
 	// Link to the run journal artifact.
 	JournalUrl string `pulumi:"journalUrl"`
 	// Status and execution stage for each node in this run. For performance reasons, this is not provided when listing Automation runs.
@@ -140,6 +146,11 @@ func (o GetAutomationRunResultOutput) ToGetAutomationRunResultOutputWithContext(
 	return o
 }
 
+// Normalized application action metadata keyed by pinned action fingerprint.
+func (o GetAutomationRunResultOutput) ApplicationActions() pulumi.AnyOutput {
+	return o.ApplyT(func(v GetAutomationRunResult) interface{} { return v.ApplicationActions }).(pulumi.AnyOutput)
+}
+
 // ID of the associated Automation.
 func (o GetAutomationRunResultOutput) AutomationId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutomationRunResult) int { return v.AutomationId }).(pulumi.IntOutput)
@@ -183,6 +194,16 @@ func (o GetAutomationRunResultOutput) FailedOperations() pulumi.IntOutput {
 // ID.
 func (o GetAutomationRunResultOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAutomationRunResult) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Interface from which the Shared Workflow was started.
+func (o GetAutomationRunResultOutput) InitiatingInterface() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutomationRunResult) string { return v.InitiatingInterface }).(pulumi.StringOutput)
+}
+
+// User who initiated a Shared Workflow run.
+func (o GetAutomationRunResultOutput) InitiatingUserId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAutomationRunResult) int { return v.InitiatingUserId }).(pulumi.IntOutput)
 }
 
 // Link to the run journal artifact.

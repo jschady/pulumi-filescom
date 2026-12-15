@@ -60,7 +60,7 @@ import (
 //				BypassSiteAllowedIps:                   pulumi.Bool(false),
 //				DavPermission:                          pulumi.Bool(true),
 //				DesktopConfigurationProfileId:          pulumi.Int(1),
-//				DefaultWorkspaceId:                     pulumi.Int(1),
+//				PreferredWorkspaceId:                   pulumi.Int(1),
 //				Disabled:                               pulumi.Bool(true),
 //				FilesystemLayout:                       pulumi.String("site_root"),
 //				FtpPermission:                          pulumi.Bool(true),
@@ -97,6 +97,7 @@ import (
 //				SiteAdmin:                              pulumi.Bool(true),
 //				SkipWelcomeScreen:                      pulumi.Bool(true),
 //				SslRequired:                            pulumi.String("always_require"),
+//				FtpTlsSessionReuseRequired:             pulumi.String("use_system_setting"),
 //				SsoStrategyId:                          pulumi.Int(1),
 //				Require2fa:                             pulumi.String("always_require"),
 //				Tags:                                   pulumi.String("example"),
@@ -175,8 +176,6 @@ type User struct {
 	DavPermission pulumi.BoolOutput `pulumi:"davPermission"`
 	// Number of days remaining until password expires
 	DaysRemainingUntilPasswordExpire pulumi.IntOutput `pulumi:"daysRemainingUntilPasswordExpire"`
-	// Workspace ID the user should land in by default when more than one Workspace is available.
-	DefaultWorkspaceId pulumi.IntOutput `pulumi:"defaultWorkspaceId"`
 	// Desktop Configuration Profile ID assigned directly to this user, if any.
 	DesktopConfigurationProfileId pulumi.IntOutput `pulumi:"desktopConfigurationProfileId"`
 	// Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
@@ -193,6 +192,8 @@ type User struct {
 	FirstLoginAt pulumi.StringOutput `pulumi:"firstLoginAt"`
 	// Can the user access with FTP/FTPS?
 	FtpPermission pulumi.BoolOutput `pulumi:"ftpPermission"`
+	// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+	FtpTlsSessionReuseRequired pulumi.StringOutput `pulumi:"ftpTlsSessionReuseRequired"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
 	GrantPermission pulumi.StringPtrOutput `pulumi:"grantPermission"`
@@ -276,6 +277,8 @@ type User struct {
 	PasswordSetAt pulumi.StringOutput `pulumi:"passwordSetAt"`
 	// Number of days to allow user to use the same password
 	PasswordValidityDays pulumi.IntOutput `pulumi:"passwordValidityDays"`
+	// Workspace ID the user should land in by default when more than one Workspace is available.
+	PreferredWorkspaceId pulumi.IntOutput `pulumi:"preferredWorkspaceId"`
 	// Primary group ID for Group Admin scoping
 	PrimaryGroupId pulumi.IntOutput `pulumi:"primaryGroupId"`
 	// Number of public keys associated with this user
@@ -450,8 +453,6 @@ type userState struct {
 	DavPermission *bool `pulumi:"davPermission"`
 	// Number of days remaining until password expires
 	DaysRemainingUntilPasswordExpire *int `pulumi:"daysRemainingUntilPasswordExpire"`
-	// Workspace ID the user should land in by default when more than one Workspace is available.
-	DefaultWorkspaceId *int `pulumi:"defaultWorkspaceId"`
 	// Desktop Configuration Profile ID assigned directly to this user, if any.
 	DesktopConfigurationProfileId *int `pulumi:"desktopConfigurationProfileId"`
 	// Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
@@ -468,6 +469,8 @@ type userState struct {
 	FirstLoginAt *string `pulumi:"firstLoginAt"`
 	// Can the user access with FTP/FTPS?
 	FtpPermission *bool `pulumi:"ftpPermission"`
+	// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+	FtpTlsSessionReuseRequired *string `pulumi:"ftpTlsSessionReuseRequired"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
 	GrantPermission *string `pulumi:"grantPermission"`
@@ -551,6 +554,8 @@ type userState struct {
 	PasswordSetAt *string `pulumi:"passwordSetAt"`
 	// Number of days to allow user to use the same password
 	PasswordValidityDays *int `pulumi:"passwordValidityDays"`
+	// Workspace ID the user should land in by default when more than one Workspace is available.
+	PreferredWorkspaceId *int `pulumi:"preferredWorkspaceId"`
 	// Primary group ID for Group Admin scoping
 	PrimaryGroupId *int `pulumi:"primaryGroupId"`
 	// Number of public keys associated with this user
@@ -654,8 +659,6 @@ type UserState struct {
 	DavPermission pulumi.BoolPtrInput
 	// Number of days remaining until password expires
 	DaysRemainingUntilPasswordExpire pulumi.IntPtrInput
-	// Workspace ID the user should land in by default when more than one Workspace is available.
-	DefaultWorkspaceId pulumi.IntPtrInput
 	// Desktop Configuration Profile ID assigned directly to this user, if any.
 	DesktopConfigurationProfileId pulumi.IntPtrInput
 	// Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
@@ -672,6 +675,8 @@ type UserState struct {
 	FirstLoginAt pulumi.StringPtrInput
 	// Can the user access with FTP/FTPS?
 	FtpPermission pulumi.BoolPtrInput
+	// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+	FtpTlsSessionReuseRequired pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
 	GrantPermission pulumi.StringPtrInput
@@ -755,6 +760,8 @@ type UserState struct {
 	PasswordSetAt pulumi.StringPtrInput
 	// Number of days to allow user to use the same password
 	PasswordValidityDays pulumi.IntPtrInput
+	// Workspace ID the user should land in by default when more than one Workspace is available.
+	PreferredWorkspaceId pulumi.IntPtrInput
 	// Primary group ID for Group Admin scoping
 	PrimaryGroupId pulumi.IntPtrInput
 	// Number of public keys associated with this user
@@ -854,8 +861,6 @@ type userArgs struct {
 	Company *string `pulumi:"company"`
 	// Can the user connect with WebDAV?
 	DavPermission *bool `pulumi:"davPermission"`
-	// Workspace ID the user should land in by default when more than one Workspace is available.
-	DefaultWorkspaceId *int `pulumi:"defaultWorkspaceId"`
 	// Desktop Configuration Profile ID assigned directly to this user, if any.
 	DesktopConfigurationProfileId *int `pulumi:"desktopConfigurationProfileId"`
 	// Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
@@ -866,6 +871,8 @@ type userArgs struct {
 	FilesystemLayout *string `pulumi:"filesystemLayout"`
 	// Can the user access with FTP/FTPS?
 	FtpPermission *bool `pulumi:"ftpPermission"`
+	// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+	FtpTlsSessionReuseRequired *string `pulumi:"ftpTlsSessionReuseRequired"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
 	GrantPermission *string `pulumi:"grantPermission"`
@@ -919,6 +926,8 @@ type userArgs struct {
 	PasswordConfirmation *string `pulumi:"passwordConfirmation"`
 	// Number of days to allow user to use the same password
 	PasswordValidityDays *int `pulumi:"passwordValidityDays"`
+	// Workspace ID the user should land in by default when more than one Workspace is available.
+	PreferredWorkspaceId *int `pulumi:"preferredWorkspaceId"`
 	// Primary group ID for Group Admin scoping
 	PrimaryGroupId *int `pulumi:"primaryGroupId"`
 	// Is the user an allowed to view all (non-billing) site configuration for this site?
@@ -1001,8 +1010,6 @@ type UserArgs struct {
 	Company pulumi.StringPtrInput
 	// Can the user connect with WebDAV?
 	DavPermission pulumi.BoolPtrInput
-	// Workspace ID the user should land in by default when more than one Workspace is available.
-	DefaultWorkspaceId pulumi.IntPtrInput
 	// Desktop Configuration Profile ID assigned directly to this user, if any.
 	DesktopConfigurationProfileId pulumi.IntPtrInput
 	// Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
@@ -1013,6 +1020,8 @@ type UserArgs struct {
 	FilesystemLayout pulumi.StringPtrInput
 	// Can the user access with FTP/FTPS?
 	FtpPermission pulumi.BoolPtrInput
+	// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+	FtpTlsSessionReuseRequired pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Permission to grant on the User Root upon creation, or on the Workspace root when the User Root is blank. For the Default Workspace, a blank User Root uses the site root. <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span> on a Custom Workspace's root grants Workspace Administrator access; on a subfolder it grants Folder Admin access. Can be blank or <span pulumi-lang-nodejs="`admin`" pulumi-lang-dotnet="`Admin`" pulumi-lang-go="`admin`" pulumi-lang-python="`admin`" pulumi-lang-yaml="`admin`" pulumi-lang-java="`admin`" pulumi-lang-hcl="`admin`">`admin`</span>, <span pulumi-lang-nodejs="`full`" pulumi-lang-dotnet="`Full`" pulumi-lang-go="`full`" pulumi-lang-python="`full`" pulumi-lang-yaml="`full`" pulumi-lang-java="`full`" pulumi-lang-hcl="`full`">`full`</span>, <span pulumi-lang-nodejs="`read`" pulumi-lang-dotnet="`Read`" pulumi-lang-go="`read`" pulumi-lang-python="`read`" pulumi-lang-yaml="`read`" pulumi-lang-java="`read`" pulumi-lang-hcl="`read`">`read`</span>, <span pulumi-lang-nodejs="`write`" pulumi-lang-dotnet="`Write`" pulumi-lang-go="`write`" pulumi-lang-python="`write`" pulumi-lang-yaml="`write`" pulumi-lang-java="`write`" pulumi-lang-hcl="`write`">`write`</span>, <span pulumi-lang-nodejs="`list`" pulumi-lang-dotnet="`List`" pulumi-lang-go="`list`" pulumi-lang-python="`list`" pulumi-lang-yaml="`list`" pulumi-lang-java="`list`" pulumi-lang-hcl="`list`">`list`</span>, `read+write`, `list+write`, or <span pulumi-lang-nodejs="`history`" pulumi-lang-dotnet="`History`" pulumi-lang-go="`history`" pulumi-lang-python="`history`" pulumi-lang-yaml="`history`" pulumi-lang-java="`history`" pulumi-lang-hcl="`history`">`history`</span>.
 	GrantPermission pulumi.StringPtrInput
@@ -1066,6 +1075,8 @@ type UserArgs struct {
 	PasswordConfirmation pulumi.StringPtrInput
 	// Number of days to allow user to use the same password
 	PasswordValidityDays pulumi.IntPtrInput
+	// Workspace ID the user should land in by default when more than one Workspace is available.
+	PreferredWorkspaceId pulumi.IntPtrInput
 	// Primary group ID for Group Admin scoping
 	PrimaryGroupId pulumi.IntPtrInput
 	// Is the user an allowed to view all (non-billing) site configuration for this site?
@@ -1310,11 +1321,6 @@ func (o UserOutput) DaysRemainingUntilPasswordExpire() pulumi.IntOutput {
 	return o.ApplyT(func(v *User) pulumi.IntOutput { return v.DaysRemainingUntilPasswordExpire }).(pulumi.IntOutput)
 }
 
-// Workspace ID the user should land in by default when more than one Workspace is available.
-func (o UserOutput) DefaultWorkspaceId() pulumi.IntOutput {
-	return o.ApplyT(func(v *User) pulumi.IntOutput { return v.DefaultWorkspaceId }).(pulumi.IntOutput)
-}
-
 // Desktop Configuration Profile ID assigned directly to this user, if any.
 func (o UserOutput) DesktopConfigurationProfileId() pulumi.IntOutput {
 	return o.ApplyT(func(v *User) pulumi.IntOutput { return v.DesktopConfigurationProfileId }).(pulumi.IntOutput)
@@ -1353,6 +1359,11 @@ func (o UserOutput) FirstLoginAt() pulumi.StringOutput {
 // Can the user access with FTP/FTPS?
 func (o UserOutput) FtpPermission() pulumi.BoolOutput {
 	return o.ApplyT(func(v *User) pulumi.BoolOutput { return v.FtpPermission }).(pulumi.BoolOutput)
+}
+
+// FTP TLS session reuse requirement: use_system_setting, always_require, or never_require
+func (o UserOutput) FtpTlsSessionReuseRequired() pulumi.StringOutput {
+	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.FtpTlsSessionReuseRequired }).(pulumi.StringOutput)
 }
 
 // **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -1553,6 +1564,11 @@ func (o UserOutput) PasswordSetAt() pulumi.StringOutput {
 // Number of days to allow user to use the same password
 func (o UserOutput) PasswordValidityDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *User) pulumi.IntOutput { return v.PasswordValidityDays }).(pulumi.IntOutput)
+}
+
+// Workspace ID the user should land in by default when more than one Workspace is available.
+func (o UserOutput) PreferredWorkspaceId() pulumi.IntOutput {
+	return o.ApplyT(func(v *User) pulumi.IntOutput { return v.PreferredWorkspaceId }).(pulumi.IntOutput)
 }
 
 // Primary group ID for Group Admin scoping

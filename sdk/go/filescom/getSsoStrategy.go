@@ -142,6 +142,8 @@ type GetSsoStrategyResult struct {
 	ProvisionTimeZone string `pulumi:"provisionTimeZone"`
 	// Auto-provision users?
 	ProvisionUsers bool `pulumi:"provisionUsers"`
+	// Username domain that can publicly discover this SSO provider on this site. Set to null to turn off discovery.
+	PublicSsoDomain string `pulumi:"publicSsoDomain"`
 	// Identity provider sha256 cert fingerprint if saml*provider*metadata_url is not available.
 	SamlProviderCertFingerprint string `pulumi:"samlProviderCertFingerprint"`
 	// Identity provider issuer url
@@ -400,6 +402,11 @@ func (o GetSsoStrategyResultOutput) ProvisionTimeZone() pulumi.StringOutput {
 // Auto-provision users?
 func (o GetSsoStrategyResultOutput) ProvisionUsers() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSsoStrategyResult) bool { return v.ProvisionUsers }).(pulumi.BoolOutput)
+}
+
+// Username domain that can publicly discover this SSO provider on this site. Set to null to turn off discovery.
+func (o GetSsoStrategyResultOutput) PublicSsoDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSsoStrategyResult) string { return v.PublicSsoDomain }).(pulumi.StringOutput)
 }
 
 // Identity provider sha256 cert fingerprint if saml*provider*metadata_url is not available.

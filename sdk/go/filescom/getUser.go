@@ -109,8 +109,6 @@ type LookupUserResult struct {
 	DavPermission bool `pulumi:"davPermission"`
 	// Number of days remaining until password expires
 	DaysRemainingUntilPasswordExpire int `pulumi:"daysRemainingUntilPasswordExpire"`
-	// Workspace ID the user should land in by default when more than one Workspace is available.
-	DefaultWorkspaceId int `pulumi:"defaultWorkspaceId"`
 	// Desktop Configuration Profile ID assigned directly to this user, if any.
 	DesktopConfigurationProfileId int `pulumi:"desktopConfigurationProfileId"`
 	// Is user disabled? Disabled users cannot log in, and do not count for billing purposes. Users can be automatically disabled after an inactivity period via a Site setting or schedule to be deactivated after specific date.
@@ -127,6 +125,8 @@ type LookupUserResult struct {
 	FirstLoginAt string `pulumi:"firstLoginAt"`
 	// Can the user access with FTP/FTPS?
 	FtpPermission bool `pulumi:"ftpPermission"`
+	// FTP TLS session reuse requirement: use*system*setting, always*require, or never*require
+	FtpTlsSessionReuseRequired string `pulumi:"ftpTlsSessionReuseRequired"`
 	// Comma-separated list of group IDs of which this user is a member
 	GroupIds string `pulumi:"groupIds"`
 	// Text to display to the user in the header of the UI
@@ -197,6 +197,8 @@ type LookupUserResult struct {
 	PasswordSetAt string `pulumi:"passwordSetAt"`
 	// Number of days to allow user to use the same password
 	PasswordValidityDays int `pulumi:"passwordValidityDays"`
+	// Workspace ID the user should land in by default when more than one Workspace is available.
+	PreferredWorkspaceId int `pulumi:"preferredWorkspaceId"`
 	// Primary group ID for Group Admin scoping
 	PrimaryGroupId int `pulumi:"primaryGroupId"`
 	// Number of public keys associated with this user
@@ -370,11 +372,6 @@ func (o LookupUserResultOutput) DaysRemainingUntilPasswordExpire() pulumi.IntOut
 	return o.ApplyT(func(v LookupUserResult) int { return v.DaysRemainingUntilPasswordExpire }).(pulumi.IntOutput)
 }
 
-// Workspace ID the user should land in by default when more than one Workspace is available.
-func (o LookupUserResultOutput) DefaultWorkspaceId() pulumi.IntOutput {
-	return o.ApplyT(func(v LookupUserResult) int { return v.DefaultWorkspaceId }).(pulumi.IntOutput)
-}
-
 // Desktop Configuration Profile ID assigned directly to this user, if any.
 func (o LookupUserResultOutput) DesktopConfigurationProfileId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupUserResult) int { return v.DesktopConfigurationProfileId }).(pulumi.IntOutput)
@@ -413,6 +410,11 @@ func (o LookupUserResultOutput) FirstLoginAt() pulumi.StringOutput {
 // Can the user access with FTP/FTPS?
 func (o LookupUserResultOutput) FtpPermission() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupUserResult) bool { return v.FtpPermission }).(pulumi.BoolOutput)
+}
+
+// FTP TLS session reuse requirement: use*system*setting, always*require, or never*require
+func (o LookupUserResultOutput) FtpTlsSessionReuseRequired() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupUserResult) string { return v.FtpTlsSessionReuseRequired }).(pulumi.StringOutput)
 }
 
 // Comma-separated list of group IDs of which this user is a member
@@ -588,6 +590,11 @@ func (o LookupUserResultOutput) PasswordSetAt() pulumi.StringOutput {
 // Number of days to allow user to use the same password
 func (o LookupUserResultOutput) PasswordValidityDays() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupUserResult) int { return v.PasswordValidityDays }).(pulumi.IntOutput)
+}
+
+// Workspace ID the user should land in by default when more than one Workspace is available.
+func (o LookupUserResultOutput) PreferredWorkspaceId() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupUserResult) int { return v.PreferredWorkspaceId }).(pulumi.IntOutput)
 }
 
 // Primary group ID for Group Admin scoping

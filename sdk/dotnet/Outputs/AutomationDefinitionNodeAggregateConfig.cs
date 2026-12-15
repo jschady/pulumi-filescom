@@ -15,13 +15,21 @@ namespace Jschady.Filescom.Outputs
     public sealed class AutomationDefinitionNodeAggregateConfig
     {
         /// <summary>
+        /// A bare Files TransformScript expression, no braces.
+        /// </summary>
+        public readonly string? GroupBy;
+        /// <summary>
         /// Error handlers. Each item selects an error pattern and whether to continue or propagate it.
         /// </summary>
         public readonly ImmutableArray<Outputs.AutomationDefinitionNodeAggregateConfigOnError> OnErrors;
 
         [OutputConstructor]
-        private AutomationDefinitionNodeAggregateConfig(ImmutableArray<Outputs.AutomationDefinitionNodeAggregateConfigOnError> onErrors)
+        private AutomationDefinitionNodeAggregateConfig(
+            string? groupBy,
+
+            ImmutableArray<Outputs.AutomationDefinitionNodeAggregateConfigOnError> onErrors)
         {
+            GroupBy = groupBy;
             OnErrors = onErrors;
         }
     }

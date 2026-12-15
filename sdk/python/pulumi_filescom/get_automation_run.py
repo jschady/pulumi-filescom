@@ -26,7 +26,10 @@ class GetAutomationRunResult:
     """
     A collection of values returned by getAutomationRun.
     """
-    def __init__(__self__, automation_id=None, automation_version_id=None, cancel_requested_at=None, completed_at=None, created_at=None, definition=None, execution_nodes=None, failed_operations=None, id=None, journal_url=None, node_states=None, rerun_from_node_id=None, rerun_of_run_id=None, retried_at=None, retried_in_run_id=None, retry_at=None, retry_of_run_id=None, runtime=None, status=None, status_messages_url=None, successful_operations=None, version=None, workspace_id=None):
+    def __init__(__self__, application_actions=None, automation_id=None, automation_version_id=None, cancel_requested_at=None, completed_at=None, created_at=None, definition=None, execution_nodes=None, failed_operations=None, id=None, initiating_interface=None, initiating_user_id=None, journal_url=None, node_states=None, rerun_from_node_id=None, rerun_of_run_id=None, retried_at=None, retried_in_run_id=None, retry_at=None, retry_of_run_id=None, runtime=None, status=None, status_messages_url=None, successful_operations=None, version=None, workspace_id=None):
+        if application_actions and not isinstance(application_actions, dict):
+            raise TypeError("Expected argument 'application_actions' to be a dict")
+        pulumi.set(__self__, "application_actions", application_actions)
         if automation_id and not isinstance(automation_id, int):
             raise TypeError("Expected argument 'automation_id' to be a int")
         pulumi.set(__self__, "automation_id", automation_id)
@@ -54,6 +57,12 @@ class GetAutomationRunResult:
         if id and not isinstance(id, int):
             raise TypeError("Expected argument 'id' to be a int")
         pulumi.set(__self__, "id", id)
+        if initiating_interface and not isinstance(initiating_interface, str):
+            raise TypeError("Expected argument 'initiating_interface' to be a str")
+        pulumi.set(__self__, "initiating_interface", initiating_interface)
+        if initiating_user_id and not isinstance(initiating_user_id, int):
+            raise TypeError("Expected argument 'initiating_user_id' to be a int")
+        pulumi.set(__self__, "initiating_user_id", initiating_user_id)
         if journal_url and not isinstance(journal_url, str):
             raise TypeError("Expected argument 'journal_url' to be a str")
         pulumi.set(__self__, "journal_url", journal_url)
@@ -96,6 +105,14 @@ class GetAutomationRunResult:
         if workspace_id and not isinstance(workspace_id, int):
             raise TypeError("Expected argument 'workspace_id' to be a int")
         pulumi.set(__self__, "workspace_id", workspace_id)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationActions")
+    def application_actions(self) -> Any:
+        """
+        Normalized application action metadata keyed by pinned action fingerprint.
+        """
+        return pulumi.get(self, "application_actions")
 
     @_builtins.property
     @pulumi.getter(name="automationId")
@@ -168,6 +185,22 @@ class GetAutomationRunResult:
         ID.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="initiatingInterface")
+    def initiating_interface(self) -> _builtins.str:
+        """
+        Interface from which the Shared Workflow was started.
+        """
+        return pulumi.get(self, "initiating_interface")
+
+    @_builtins.property
+    @pulumi.getter(name="initiatingUserId")
+    def initiating_user_id(self) -> _builtins.int:
+        """
+        User who initiated a Shared Workflow run.
+        """
+        return pulumi.get(self, "initiating_user_id")
 
     @_builtins.property
     @pulumi.getter(name="journalUrl")
@@ -288,6 +321,7 @@ class AwaitableGetAutomationRunResult(GetAutomationRunResult):
         if False:
             yield self
         return GetAutomationRunResult(
+            application_actions=self.application_actions,
             automation_id=self.automation_id,
             automation_version_id=self.automation_version_id,
             cancel_requested_at=self.cancel_requested_at,
@@ -297,6 +331,8 @@ class AwaitableGetAutomationRunResult(GetAutomationRunResult):
             execution_nodes=self.execution_nodes,
             failed_operations=self.failed_operations,
             id=self.id,
+            initiating_interface=self.initiating_interface,
+            initiating_user_id=self.initiating_user_id,
             journal_url=self.journal_url,
             node_states=self.node_states,
             rerun_from_node_id=self.rerun_from_node_id,
@@ -342,6 +378,7 @@ def get_automation_run(id: Optional[_builtins.int] = None,
     __ret__ = pulumi.runtime.invoke('filescom:index/getAutomationRun:getAutomationRun', __args__, opts=opts, typ=GetAutomationRunResult).value
 
     return AwaitableGetAutomationRunResult(
+        application_actions=pulumi.get(__ret__, 'application_actions'),
         automation_id=pulumi.get(__ret__, 'automation_id'),
         automation_version_id=pulumi.get(__ret__, 'automation_version_id'),
         cancel_requested_at=pulumi.get(__ret__, 'cancel_requested_at'),
@@ -351,6 +388,8 @@ def get_automation_run(id: Optional[_builtins.int] = None,
         execution_nodes=pulumi.get(__ret__, 'execution_nodes'),
         failed_operations=pulumi.get(__ret__, 'failed_operations'),
         id=pulumi.get(__ret__, 'id'),
+        initiating_interface=pulumi.get(__ret__, 'initiating_interface'),
+        initiating_user_id=pulumi.get(__ret__, 'initiating_user_id'),
         journal_url=pulumi.get(__ret__, 'journal_url'),
         node_states=pulumi.get(__ret__, 'node_states'),
         rerun_from_node_id=pulumi.get(__ret__, 'rerun_from_node_id'),
@@ -393,6 +432,7 @@ def get_automation_run_output(id: pulumi.Input[Optional[_builtins.int]] = None,
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('filescom:index/getAutomationRun:getAutomationRun', __args__, opts=opts, typ=GetAutomationRunResult)
     return __ret__.apply(lambda __response__: GetAutomationRunResult(
+        application_actions=pulumi.get(__response__, 'application_actions'),
         automation_id=pulumi.get(__response__, 'automation_id'),
         automation_version_id=pulumi.get(__response__, 'automation_version_id'),
         cancel_requested_at=pulumi.get(__response__, 'cancel_requested_at'),
@@ -402,6 +442,8 @@ def get_automation_run_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         execution_nodes=pulumi.get(__response__, 'execution_nodes'),
         failed_operations=pulumi.get(__response__, 'failed_operations'),
         id=pulumi.get(__response__, 'id'),
+        initiating_interface=pulumi.get(__response__, 'initiating_interface'),
+        initiating_user_id=pulumi.get(__response__, 'initiating_user_id'),
         journal_url=pulumi.get(__response__, 'journal_url'),
         node_states=pulumi.get(__response__, 'node_states'),
         rerun_from_node_id=pulumi.get(__response__, 'rerun_from_node_id'),

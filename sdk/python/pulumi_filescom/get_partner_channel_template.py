@@ -26,7 +26,7 @@ class GetPartnerChannelTemplateResult:
     """
     A collection of values returned by getPartnerChannelTemplate.
     """
-    def __init__(__self__, direction=None, effective_from_partner_folder_name=None, effective_to_partner_folder_name=None, from_partner_folder_name=None, from_partner_managed_folder_paths=None, from_partner_route_path_pattern=None, id=None, name=None, path=None, to_partner_folder_name=None, to_partner_managed_folder_paths=None, to_partner_route_path_pattern=None, use_channel_root=None, workspace_id=None):
+    def __init__(__self__, direction=None, effective_from_partner_folder_name=None, effective_to_partner_folder_name=None, from_partner_folder_name=None, from_partner_managed_folder_paths=None, from_partner_route_path_pattern=None, from_partner_upload_forms=None, id=None, name=None, path=None, to_partner_folder_name=None, to_partner_managed_folder_paths=None, to_partner_route_path_pattern=None, use_channel_root=None, workspace_id=None):
         if direction and not isinstance(direction, str):
             raise TypeError("Expected argument 'direction' to be a str")
         pulumi.set(__self__, "direction", direction)
@@ -45,6 +45,9 @@ class GetPartnerChannelTemplateResult:
         if from_partner_route_path_pattern and not isinstance(from_partner_route_path_pattern, str):
             raise TypeError("Expected argument 'from_partner_route_path_pattern' to be a str")
         pulumi.set(__self__, "from_partner_route_path_pattern", from_partner_route_path_pattern)
+        if from_partner_upload_forms and not isinstance(from_partner_upload_forms, dict):
+            raise TypeError("Expected argument 'from_partner_upload_forms' to be a dict")
+        pulumi.set(__self__, "from_partner_upload_forms", from_partner_upload_forms)
         if id and not isinstance(id, int):
             raise TypeError("Expected argument 'id' to be a int")
         pulumi.set(__self__, "id", id)
@@ -117,6 +120,14 @@ class GetPartnerChannelTemplateResult:
         Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
         """
         return pulumi.get(self, "from_partner_route_path_pattern")
+
+    @_builtins.property
+    @pulumi.getter(name="fromPartnerUploadForms")
+    def from_partner_upload_forms(self) -> Any:
+        """
+        Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+        """
+        return pulumi.get(self, "from_partner_upload_forms")
 
     @_builtins.property
     @pulumi.getter
@@ -195,6 +206,7 @@ class AwaitableGetPartnerChannelTemplateResult(GetPartnerChannelTemplateResult):
             from_partner_folder_name=self.from_partner_folder_name,
             from_partner_managed_folder_paths=self.from_partner_managed_folder_paths,
             from_partner_route_path_pattern=self.from_partner_route_path_pattern,
+            from_partner_upload_forms=self.from_partner_upload_forms,
             id=self.id,
             name=self.name,
             path=self.path,
@@ -242,6 +254,7 @@ def get_partner_channel_template(id: Optional[_builtins.int] = None,
         from_partner_folder_name=pulumi.get(__ret__, 'from_partner_folder_name'),
         from_partner_managed_folder_paths=pulumi.get(__ret__, 'from_partner_managed_folder_paths'),
         from_partner_route_path_pattern=pulumi.get(__ret__, 'from_partner_route_path_pattern'),
+        from_partner_upload_forms=pulumi.get(__ret__, 'from_partner_upload_forms'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         path=pulumi.get(__ret__, 'path'),
@@ -286,6 +299,7 @@ def get_partner_channel_template_output(id: pulumi.Input[Optional[_builtins.int]
         from_partner_folder_name=pulumi.get(__response__, 'from_partner_folder_name'),
         from_partner_managed_folder_paths=pulumi.get(__response__, 'from_partner_managed_folder_paths'),
         from_partner_route_path_pattern=pulumi.get(__response__, 'from_partner_route_path_pattern'),
+        from_partner_upload_forms=pulumi.get(__response__, 'from_partner_upload_forms'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         path=pulumi.get(__response__, 'path'),
