@@ -19,6 +19,8 @@ namespace Jschady.Filescom
         /// 
         /// Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
         /// 
+        /// Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
+        /// 
         /// ## Example Usage
         /// 
         /// &lt;!--Start PulumiCodeChooser --&gt;
@@ -132,6 +134,8 @@ namespace Jschady.Filescom
         /// 
         /// Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
         /// 
+        /// Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
+        /// 
         /// ## Example Usage
         /// 
         /// &lt;!--Start PulumiCodeChooser --&gt;
@@ -244,6 +248,8 @@ namespace Jschady.Filescom
         /// All permissions can be managed via Groups, and Groups can also be synced to your identity platform via LDAP or SCIM.
         /// 
         /// Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
+        /// 
+        /// Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
         /// 
         /// ## Example Usage
         /// 
@@ -398,7 +404,7 @@ namespace Jschady.Filescom
     public sealed class GetGroupResult
     {
         /// <summary>
-        /// Comma-delimited list of user IDs who are group administrators (separated by commas)
+        /// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in &lt;span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`"&gt;`userIds`&lt;/span&gt;.
         /// </summary>
         public readonly string AdminIds;
         /// <summary>
@@ -438,6 +444,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string Notes;
         /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        public readonly int PreferredWorkspaceId;
+        /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.
         /// </summary>
         public readonly bool RestapiPermission;
@@ -454,7 +464,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly int SiteId;
         /// <summary>
-        /// Comma-delimited list of user IDs who belong to this group (separated by commas)
+        /// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         /// </summary>
         public readonly string UserIds;
         /// <summary>
@@ -488,6 +498,8 @@ namespace Jschady.Filescom
 
             string notes,
 
+            int preferredWorkspaceId,
+
             bool restapiPermission,
 
             bool s3CompatibleEndpointPermission,
@@ -512,6 +524,7 @@ namespace Jschady.Filescom
             IntegrationCentricProfileId = integrationCentricProfileId;
             Name = name;
             Notes = notes;
+            PreferredWorkspaceId = preferredWorkspaceId;
             RestapiPermission = restapiPermission;
             S3CompatibleEndpointPermission = s3CompatibleEndpointPermission;
             SftpPermission = sftpPermission;

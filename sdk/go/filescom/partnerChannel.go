@@ -36,6 +36,12 @@ import (
 //				FromPartnerManagedFolderPaths: pulumi.StringArray{
 //					pulumi.String("claims/received"),
 //				},
+//				FromPartnerUploadForms: pulumi.Any{
+//					map[string]interface{}{
+//						"path":           "reports/monthly",
+//						"formFieldSetId": 1,
+//					},
+//				},
 //				FromPartnerRoutePath: pulumi.String("processing/from-partner"),
 //				ToPartnerFolderName:  pulumi.String("outgoing"),
 //				ToPartnerManagedFolderPaths: pulumi.StringArray{
@@ -84,6 +90,8 @@ type PartnerChannel struct {
 	FromPartnerManagedFolderPaths pulumi.StringArrayOutput `pulumi:"fromPartnerManagedFolderPaths"`
 	// Optional route path for files uploaded by the Partner.
 	FromPartnerRoutePath pulumi.StringOutput `pulumi:"fromPartnerRoutePath"`
+	// Form Field Sets attached to From Partner upload destinations.
+	FromPartnerUploadForms pulumi.AnyOutput `pulumi:"fromPartnerUploadForms"`
 	// ID of the Partner Channel Template that manages this Channel, if any.
 	PartnerChannelTemplateId pulumi.IntOutput `pulumi:"partnerChannelTemplateId"`
 	// ID of the Partner this Channel belongs to.
@@ -156,6 +164,8 @@ type partnerChannelState struct {
 	FromPartnerManagedFolderPaths []string `pulumi:"fromPartnerManagedFolderPaths"`
 	// Optional route path for files uploaded by the Partner.
 	FromPartnerRoutePath *string `pulumi:"fromPartnerRoutePath"`
+	// Form Field Sets attached to From Partner upload destinations.
+	FromPartnerUploadForms interface{} `pulumi:"fromPartnerUploadForms"`
 	// ID of the Partner Channel Template that manages this Channel, if any.
 	PartnerChannelTemplateId *int `pulumi:"partnerChannelTemplateId"`
 	// ID of the Partner this Channel belongs to.
@@ -193,6 +203,8 @@ type PartnerChannelState struct {
 	FromPartnerManagedFolderPaths pulumi.StringArrayInput
 	// Optional route path for files uploaded by the Partner.
 	FromPartnerRoutePath pulumi.StringPtrInput
+	// Form Field Sets attached to From Partner upload destinations.
+	FromPartnerUploadForms pulumi.Input
 	// ID of the Partner Channel Template that manages this Channel, if any.
 	PartnerChannelTemplateId pulumi.IntPtrInput
 	// ID of the Partner this Channel belongs to.
@@ -232,6 +244,8 @@ type partnerChannelArgs struct {
 	FromPartnerManagedFolderPaths []string `pulumi:"fromPartnerManagedFolderPaths"`
 	// Optional route path for files uploaded by the Partner.
 	FromPartnerRoutePath *string `pulumi:"fromPartnerRoutePath"`
+	// Form Field Sets attached to From Partner upload destinations.
+	FromPartnerUploadForms interface{} `pulumi:"fromPartnerUploadForms"`
 	// ID of the Partner this Channel belongs to.
 	PartnerId int `pulumi:"partnerId"`
 	// Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -258,6 +272,8 @@ type PartnerChannelArgs struct {
 	FromPartnerManagedFolderPaths pulumi.StringArrayInput
 	// Optional route path for files uploaded by the Partner.
 	FromPartnerRoutePath pulumi.StringPtrInput
+	// Form Field Sets attached to From Partner upload destinations.
+	FromPartnerUploadForms pulumi.Input
 	// ID of the Partner this Channel belongs to.
 	PartnerId pulumi.IntInput
 	// Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -399,6 +415,11 @@ func (o PartnerChannelOutput) FromPartnerManagedFolderPaths() pulumi.StringArray
 // Optional route path for files uploaded by the Partner.
 func (o PartnerChannelOutput) FromPartnerRoutePath() pulumi.StringOutput {
 	return o.ApplyT(func(v *PartnerChannel) pulumi.StringOutput { return v.FromPartnerRoutePath }).(pulumi.StringOutput)
+}
+
+// Form Field Sets attached to From Partner upload destinations.
+func (o PartnerChannelOutput) FromPartnerUploadForms() pulumi.AnyOutput {
+	return o.ApplyT(func(v *PartnerChannel) pulumi.AnyOutput { return v.FromPartnerUploadForms }).(pulumi.AnyOutput)
 }
 
 // ID of the Partner Channel Template that manages this Channel, if any.

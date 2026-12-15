@@ -91,10 +91,12 @@ type LookupBundleResult struct {
 	Description string `pulumi:"description"`
 	// Should folder uploads be prevented?
 	DontAllowFoldersInUploads bool `pulumi:"dontAllowFoldersInUploads"`
-	// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+	// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 	DontSeparateSubmissionsByFolder bool `pulumi:"dontSeparateSubmissionsByFolder"`
 	// Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
 	EffectiveExpiresAt string `pulumi:"effectiveExpiresAt"`
+	// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+	EffectiveMaxUses int `pulumi:"effectiveMaxUses"`
 	// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
 	ExpiresAt string `pulumi:"expiresAt"`
 	// Custom Form to use
@@ -109,7 +111,7 @@ type LookupBundleResult struct {
 	InboxId int `pulumi:"inboxId"`
 	// Internal name for identifying this Share Link.
 	InternalName string `pulumi:"internalName"`
-	// Maximum number of times bundle can be accessed
+	// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 	MaxUses int `pulumi:"maxUses"`
 	// Bundle internal note
 	Note string `pulumi:"note"`
@@ -265,7 +267,7 @@ func (o LookupBundleResultOutput) DontAllowFoldersInUploads() pulumi.BoolOutput 
 	return o.ApplyT(func(v LookupBundleResult) bool { return v.DontAllowFoldersInUploads }).(pulumi.BoolOutput)
 }
 
-// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 func (o LookupBundleResultOutput) DontSeparateSubmissionsByFolder() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupBundleResult) bool { return v.DontSeparateSubmissionsByFolder }).(pulumi.BoolOutput)
 }
@@ -273,6 +275,11 @@ func (o LookupBundleResultOutput) DontSeparateSubmissionsByFolder() pulumi.BoolO
 // Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
 func (o LookupBundleResultOutput) EffectiveExpiresAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBundleResult) string { return v.EffectiveExpiresAt }).(pulumi.StringOutput)
+}
+
+// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+func (o LookupBundleResultOutput) EffectiveMaxUses() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupBundleResult) int { return v.EffectiveMaxUses }).(pulumi.IntOutput)
 }
 
 // Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
@@ -310,7 +317,7 @@ func (o LookupBundleResultOutput) InternalName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBundleResult) string { return v.InternalName }).(pulumi.StringOutput)
 }
 
-// Maximum number of times bundle can be accessed
+// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 func (o LookupBundleResultOutput) MaxUses() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupBundleResult) int { return v.MaxUses }).(pulumi.IntOutput)
 }

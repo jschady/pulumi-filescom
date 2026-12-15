@@ -532,7 +532,11 @@ class Behavior(pulumi.CustomResource):
                 "auto_decrypt": {
                     "gpg_key_ids": [1],
                     "algorithm": "PGP/GPG",
-                    "suffix": ".gpg",
+                    "suffixes": [
+                        ".gpg",
+                        ".pgp",
+                        ".asc",
+                    ],
                     "ignore_mdc_error": False,
                 },
             })
@@ -864,7 +868,11 @@ class Behavior(pulumi.CustomResource):
                 "auto_decrypt": {
                     "gpg_key_ids": [1],
                     "algorithm": "PGP/GPG",
-                    "suffix": ".gpg",
+                    "suffixes": [
+                        ".gpg",
+                        ".pgp",
+                        ".asc",
+                    ],
                     "ignore_mdc_error": False,
                 },
             })

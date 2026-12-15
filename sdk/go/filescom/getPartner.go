@@ -70,7 +70,7 @@ type LookupPartnerResult struct {
 	AllowUserCreation bool `pulumi:"allowUserCreation"`
 	// A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
 	AllowedIps string `pulumi:"allowedIps"`
-	// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+	// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 	CcEmailsToResponsibleParty bool `pulumi:"ccEmailsToResponsibleParty"`
 	// Approved Connected Sites relationships for this Partner, in both directions. Empty when this Partner has no connections. Read-only.
 	Connections interface{} `pulumi:"connections"`
@@ -162,7 +162,7 @@ func (o LookupPartnerResultOutput) AllowedIps() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPartnerResult) string { return v.AllowedIps }).(pulumi.StringOutput)
 }
 
-// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 func (o LookupPartnerResultOutput) CcEmailsToResponsibleParty() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupPartnerResult) bool { return v.CcEmailsToResponsibleParty }).(pulumi.BoolOutput)
 }

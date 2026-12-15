@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AiTask{}
 	case "filescom:index/apiKey:ApiKey":
 		r = &ApiKey{}
+	case "filescom:index/applicationConnection:ApplicationConnection":
+		r = &ApplicationConnection{}
 	case "filescom:index/as2Partner:As2Partner":
 		r = &As2Partner{}
 	case "filescom:index/as2Station:As2Station":
@@ -39,12 +41,16 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Bundle{}
 	case "filescom:index/bundleNotification:BundleNotification":
 		r = &BundleNotification{}
+	case "filescom:index/certificate:Certificate":
+		r = &Certificate{}
 	case "filescom:index/childSiteManagementPolicy:ChildSiteManagementPolicy":
 		r = &ChildSiteManagementPolicy{}
 	case "filescom:index/clickwrap:Clickwrap":
 		r = &Clickwrap{}
 	case "filescom:index/customDomain:CustomDomain":
 		r = &CustomDomain{}
+	case "filescom:index/databaseDestination:DatabaseDestination":
+		r = &DatabaseDestination{}
 	case "filescom:index/desktopConfigurationProfile:DesktopConfigurationProfile":
 		r = &DesktopConfigurationProfile{}
 	case "filescom:index/eventChannel:EventChannel":
@@ -179,6 +185,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"filescom",
+		"index/applicationConnection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"filescom",
 		"index/as2Partner",
 		&module{version},
 	)
@@ -209,6 +220,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"filescom",
+		"index/certificate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"filescom",
 		"index/childSiteManagementPolicy",
 		&module{version},
 	)
@@ -220,6 +236,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"filescom",
 		"index/customDomain",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"filescom",
+		"index/databaseDestination",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

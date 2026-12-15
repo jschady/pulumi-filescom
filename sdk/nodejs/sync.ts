@@ -39,6 +39,7 @@ import * as utilities from "./utilities";
  *         2,
  *         4,
  *     ],
+ *     scheduleIntervalMinutes: 15,
  *     scheduleTimeZone: "Eastern Time (US & Canada)",
  *     scheduleTimesOfDays: [
  *         "06:30",
@@ -181,6 +182,10 @@ export class Sync extends pulumi.CustomResource {
      */
     declare public readonly scheduleId: pulumi.Output<number>;
     /**
+     * Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+     */
+    declare public readonly scheduleIntervalMinutes: pulumi.Output<number>;
+    /**
      * Time zone for the schedule. If not set, times are interpreted as UTC.
      */
     declare public readonly scheduleTimeZone: pulumi.Output<string>;
@@ -265,6 +270,7 @@ export class Sync extends pulumi.CustomResource {
             resourceInputs["recurringDays"] = state?.recurringDays;
             resourceInputs["scheduleDaysOfWeeks"] = state?.scheduleDaysOfWeeks;
             resourceInputs["scheduleId"] = state?.scheduleId;
+            resourceInputs["scheduleIntervalMinutes"] = state?.scheduleIntervalMinutes;
             resourceInputs["scheduleTimeZone"] = state?.scheduleTimeZone;
             resourceInputs["scheduleTimesOfDays"] = state?.scheduleTimesOfDays;
             resourceInputs["siteId"] = state?.siteId;
@@ -296,6 +302,7 @@ export class Sync extends pulumi.CustomResource {
             resourceInputs["recurringDays"] = args?.recurringDays;
             resourceInputs["scheduleDaysOfWeeks"] = args?.scheduleDaysOfWeeks;
             resourceInputs["scheduleId"] = args?.scheduleId;
+            resourceInputs["scheduleIntervalMinutes"] = args?.scheduleIntervalMinutes;
             resourceInputs["scheduleTimeZone"] = args?.scheduleTimeZone;
             resourceInputs["scheduleTimesOfDays"] = args?.scheduleTimesOfDays;
             resourceInputs["srcPath"] = args?.srcPath;
@@ -398,6 +405,10 @@ export interface SyncState {
      * If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
      */
     scheduleId?: pulumi.Input<number | undefined>;
+    /**
+     * Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+     */
+    scheduleIntervalMinutes?: pulumi.Input<number | undefined>;
     /**
      * Time zone for the schedule. If not set, times are interpreted as UTC.
      */
@@ -520,6 +531,10 @@ export interface SyncArgs {
      * If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
      */
     scheduleId?: pulumi.Input<number | undefined>;
+    /**
+     * Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+     */
+    scheduleIntervalMinutes?: pulumi.Input<number | undefined>;
     /**
      * Time zone for the schedule. If not set, times are interpreted as UTC.
      */

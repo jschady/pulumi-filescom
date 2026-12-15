@@ -544,6 +544,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly bool ProvisionUsers;
         /// <summary>
+        /// Username domain that can publicly discover this SSO provider on this site. Set to null to turn off discovery.
+        /// </summary>
+        public readonly string PublicSsoDomain;
+        /// <summary>
         /// Identity provider sha256 cert fingerprint if saml*provider*metadata_url is not available.
         /// </summary>
         public readonly string SamlProviderCertFingerprint;
@@ -676,6 +680,8 @@ namespace Jschady.Filescom
 
             bool provisionUsers,
 
+            string publicSsoDomain,
+
             string samlProviderCertFingerprint,
 
             string samlProviderIssuerUrl,
@@ -741,6 +747,7 @@ namespace Jschady.Filescom
             ProvisionSiteAdminGroups = provisionSiteAdminGroups;
             ProvisionTimeZone = provisionTimeZone;
             ProvisionUsers = provisionUsers;
+            PublicSsoDomain = publicSsoDomain;
             SamlProviderCertFingerprint = samlProviderCertFingerprint;
             SamlProviderIssuerUrl = samlProviderIssuerUrl;
             SamlProviderMetadataContent = samlProviderMetadataContent;

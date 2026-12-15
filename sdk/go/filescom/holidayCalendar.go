@@ -60,9 +60,10 @@ import (
 //						"11": &filescom.HolidayCalendarDefinitionMonthsArgs{
 //							WeekdayRules: filescom.HolidayCalendarDefinitionMonthsWeekdayRuleArray{
 //								&filescom.HolidayCalendarDefinitionMonthsWeekdayRuleArgs{
-//									Name: pulumi.String("Thanksgiving"),
-//									Week: pulumi.Int(4),
-//									Wday: pulumi.Int(4),
+//									Name:      pulumi.String("Day after Thanksgiving"),
+//									Week:      pulumi.Int(4),
+//									Wday:      pulumi.Int(4),
+//									DayOffset: pulumi.Int(1),
 //								},
 //							},
 //						},

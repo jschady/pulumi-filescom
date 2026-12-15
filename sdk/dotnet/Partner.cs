@@ -99,7 +99,7 @@ namespace Jschady.Filescom
         public Output<string> AllowedIps { get; private set; } = null!;
 
         /// <summary>
-        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, emails sent to Partner users are copied to the responsible User or Group.
+        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         /// </summary>
         [Output("ccEmailsToResponsibleParty")]
         public Output<bool> CcEmailsToResponsibleParty { get; private set; } = null!;
@@ -266,7 +266,7 @@ namespace Jschady.Filescom
         public Input<string>? AllowedIps { get; set; }
 
         /// <summary>
-        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, emails sent to Partner users are copied to the responsible User or Group.
+        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         /// </summary>
         [Input("ccEmailsToResponsibleParty")]
         public Input<bool>? CcEmailsToResponsibleParty { get; set; }
@@ -376,7 +376,7 @@ namespace Jschady.Filescom
         public Input<string>? AllowedIps { get; set; }
 
         /// <summary>
-        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, emails sent to Partner users are copied to the responsible User or Group.
+        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         /// </summary>
         [Input("ccEmailsToResponsibleParty")]
         public Input<bool>? CcEmailsToResponsibleParty { get; set; }

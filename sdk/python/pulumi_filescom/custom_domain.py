@@ -23,6 +23,7 @@ class CustomDomainArgs:
                  available_to_all_workspaces: pulumi.Input[Optional[_builtins.bool]] = None,
                  destination: pulumi.Input[Optional[_builtins.str]] = None,
                  folder_behavior_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 s3_cors_allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
@@ -30,8 +31,9 @@ class CustomDomainArgs:
 
         :param pulumi.Input[_builtins.str] domain: Customer-owned domain name.
         :param pulumi.Input[_builtins.bool] available_to_all_workspaces: Allow all workspaces to use this default-workspace Custom Domain.
-        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
+        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, <span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`">`fileContent`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
         :param pulumi.Input[_builtins.int] folder_behavior_id: Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when <span pulumi-lang-nodejs="`destination`" pulumi-lang-dotnet="`Destination`" pulumi-lang-go="`destination`" pulumi-lang-python="`destination`" pulumi-lang-yaml="`destination`" pulumi-lang-java="`destination`" pulumi-lang-hcl="`destination`">`destination`</span> becomes <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span>.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] s3_cors_allowed_origins: Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         :param pulumi.Input[_builtins.int] ssl_certificate_id: Current SSL certificate ID.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID (0 for the default workspace).
         """
@@ -42,6 +44,8 @@ class CustomDomainArgs:
             pulumi.set(__self__, "destination", destination)
         if folder_behavior_id is not None:
             pulumi.set(__self__, "folder_behavior_id", folder_behavior_id)
+        if s3_cors_allowed_origins is not None:
+            pulumi.set(__self__, "s3_cors_allowed_origins", s3_cors_allowed_origins)
         if ssl_certificate_id is not None:
             pulumi.set(__self__, "ssl_certificate_id", ssl_certificate_id)
         if workspace_id is not None:
@@ -75,7 +79,7 @@ class CustomDomainArgs:
     @pulumi.getter
     def destination(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
+        Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, <span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`">`fileContent`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
         """
         return pulumi.get(self, "destination")
 
@@ -94,6 +98,18 @@ class CustomDomainArgs:
     @folder_behavior_id.setter
     def folder_behavior_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "folder_behavior_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3CorsAllowedOrigins")
+    def s3_cors_allowed_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
+        """
+        return pulumi.get(self, "s3_cors_allowed_origins")
+
+    @s3_cors_allowed_origins.setter
+    def s3_cors_allowed_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "s3_cors_allowed_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="sslCertificateId")
@@ -132,6 +148,7 @@ class _CustomDomainState:
                  folder_behavior_id: pulumi.Input[Optional[_builtins.int]] = None,
                  ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  outbound_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 s3_cors_allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.int]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None):
@@ -141,12 +158,13 @@ class _CustomDomainState:
         :param pulumi.Input[_builtins.bool] available_to_all_workspaces: Allow all workspaces to use this default-workspace Custom Domain.
         :param pulumi.Input[_builtins.bool] brick_managed: Is this domain's SSL certificate automatically managed and renewed by Files.com?
         :param pulumi.Input[_builtins.str] created_at: When this Custom Domain was created.
-        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
+        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, <span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`">`fileContent`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
         :param pulumi.Input[_builtins.str] dns_status: Current DNS verification status.
         :param pulumi.Input[_builtins.str] domain: Customer-owned domain name.
         :param pulumi.Input[_builtins.int] folder_behavior_id: Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when <span pulumi-lang-nodejs="`destination`" pulumi-lang-dotnet="`Destination`" pulumi-lang-go="`destination`" pulumi-lang-python="`destination`" pulumi-lang-yaml="`destination`" pulumi-lang-java="`destination`" pulumi-lang-hcl="`destination`">`destination`</span> becomes <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span>.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: Dedicated public IP addresses allocated to this Custom Domain.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outbound_ip_addresses: Eligible public IP addresses for Remote Server outbound connections. Empty when this Custom Domain is not eligible for outbound selection.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] s3_cors_allowed_origins: Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         :param pulumi.Input[_builtins.int] ssl_certificate_id: Current SSL certificate ID.
         :param pulumi.Input[_builtins.str] updated_at: When this Custom Domain was last updated.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID (0 for the default workspace).
@@ -169,6 +187,8 @@ class _CustomDomainState:
             pulumi.set(__self__, "ip_addresses", ip_addresses)
         if outbound_ip_addresses is not None:
             pulumi.set(__self__, "outbound_ip_addresses", outbound_ip_addresses)
+        if s3_cors_allowed_origins is not None:
+            pulumi.set(__self__, "s3_cors_allowed_origins", s3_cors_allowed_origins)
         if ssl_certificate_id is not None:
             pulumi.set(__self__, "ssl_certificate_id", ssl_certificate_id)
         if updated_at is not None:
@@ -216,7 +236,7 @@ class _CustomDomainState:
     @pulumi.getter
     def destination(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
+        Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, <span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`">`fileContent`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
         """
         return pulumi.get(self, "destination")
 
@@ -285,6 +305,18 @@ class _CustomDomainState:
         pulumi.set(self, "outbound_ip_addresses", value)
 
     @_builtins.property
+    @pulumi.getter(name="s3CorsAllowedOrigins")
+    def s3_cors_allowed_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
+        """
+        return pulumi.get(self, "s3_cors_allowed_origins")
+
+    @s3_cors_allowed_origins.setter
+    def s3_cors_allowed_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "s3_cors_allowed_origins", value)
+
+    @_builtins.property
     @pulumi.getter(name="sslCertificateId")
     def ssl_certificate_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -331,6 +363,7 @@ class CustomDomain(pulumi.CustomResource):
                  destination: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  folder_behavior_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 s3_cors_allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
@@ -348,6 +381,7 @@ class CustomDomain(pulumi.CustomResource):
             available_to_all_workspaces=False,
             workspace_id=0,
             destination="site_alias",
+            s3_cors_allowed_origins=["https://portal.example.com"],
             folder_behavior_id=1,
             ssl_certificate_id=1,
             domain="files.example.com")
@@ -368,9 +402,10 @@ class CustomDomain(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] available_to_all_workspaces: Allow all workspaces to use this default-workspace Custom Domain.
-        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
+        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, <span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`">`fileContent`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
         :param pulumi.Input[_builtins.str] domain: Customer-owned domain name.
         :param pulumi.Input[_builtins.int] folder_behavior_id: Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when <span pulumi-lang-nodejs="`destination`" pulumi-lang-dotnet="`Destination`" pulumi-lang-go="`destination`" pulumi-lang-python="`destination`" pulumi-lang-yaml="`destination`" pulumi-lang-java="`destination`" pulumi-lang-hcl="`destination`">`destination`</span> becomes <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span>.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] s3_cors_allowed_origins: Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         :param pulumi.Input[_builtins.int] ssl_certificate_id: Current SSL certificate ID.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID (0 for the default workspace).
         """
@@ -394,6 +429,7 @@ class CustomDomain(pulumi.CustomResource):
             available_to_all_workspaces=False,
             workspace_id=0,
             destination="site_alias",
+            s3_cors_allowed_origins=["https://portal.example.com"],
             folder_behavior_id=1,
             ssl_certificate_id=1,
             domain="files.example.com")
@@ -430,6 +466,7 @@ class CustomDomain(pulumi.CustomResource):
                  destination: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  folder_behavior_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 s3_cors_allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ssl_certificate_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
@@ -447,6 +484,7 @@ class CustomDomain(pulumi.CustomResource):
                 raise TypeError("Missing required property 'domain'")
             __props__.__dict__["domain"] = domain
             __props__.__dict__["folder_behavior_id"] = folder_behavior_id
+            __props__.__dict__["s3_cors_allowed_origins"] = s3_cors_allowed_origins
             __props__.__dict__["ssl_certificate_id"] = ssl_certificate_id
             __props__.__dict__["workspace_id"] = workspace_id
             __props__.__dict__["brick_managed"] = None
@@ -474,6 +512,7 @@ class CustomDomain(pulumi.CustomResource):
             folder_behavior_id: pulumi.Input[Optional[_builtins.int]] = None,
             ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             outbound_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            s3_cors_allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ssl_certificate_id: pulumi.Input[Optional[_builtins.int]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'CustomDomain':
@@ -487,12 +526,13 @@ class CustomDomain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] available_to_all_workspaces: Allow all workspaces to use this default-workspace Custom Domain.
         :param pulumi.Input[_builtins.bool] brick_managed: Is this domain's SSL certificate automatically managed and renewed by Files.com?
         :param pulumi.Input[_builtins.str] created_at: When this Custom Domain was created.
-        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
+        :param pulumi.Input[_builtins.str] destination: Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, <span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`">`fileContent`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
         :param pulumi.Input[_builtins.str] dns_status: Current DNS verification status.
         :param pulumi.Input[_builtins.str] domain: Customer-owned domain name.
         :param pulumi.Input[_builtins.int] folder_behavior_id: Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when <span pulumi-lang-nodejs="`destination`" pulumi-lang-dotnet="`Destination`" pulumi-lang-go="`destination`" pulumi-lang-python="`destination`" pulumi-lang-yaml="`destination`" pulumi-lang-java="`destination`" pulumi-lang-hcl="`destination`">`destination`</span> becomes <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span>.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: Dedicated public IP addresses allocated to this Custom Domain.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outbound_ip_addresses: Eligible public IP addresses for Remote Server outbound connections. Empty when this Custom Domain is not eligible for outbound selection.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] s3_cors_allowed_origins: Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
         :param pulumi.Input[_builtins.int] ssl_certificate_id: Current SSL certificate ID.
         :param pulumi.Input[_builtins.str] updated_at: When this Custom Domain was last updated.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID (0 for the default workspace).
@@ -510,6 +550,7 @@ class CustomDomain(pulumi.CustomResource):
         __props__.__dict__["folder_behavior_id"] = folder_behavior_id
         __props__.__dict__["ip_addresses"] = ip_addresses
         __props__.__dict__["outbound_ip_addresses"] = outbound_ip_addresses
+        __props__.__dict__["s3_cors_allowed_origins"] = s3_cors_allowed_origins
         __props__.__dict__["ssl_certificate_id"] = ssl_certificate_id
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["workspace_id"] = workspace_id
@@ -527,6 +568,7 @@ class CustomDomain(pulumi.CustomResource):
             folder_behavior_id: pulumi.Input[Optional[_builtins.int]] = None,
             ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             outbound_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            s3_cors_allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ssl_certificate_id: pulumi.Input[Optional[_builtins.int]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
@@ -540,6 +582,7 @@ class CustomDomain(pulumi.CustomResource):
         __props__["folderBehaviorId"] = folder_behavior_id
         __props__["ipAddresses"] = ip_addresses
         __props__["outboundIpAddresses"] = outbound_ip_addresses
+        __props__["s3CorsAllowedOrigins"] = s3_cors_allowed_origins
         __props__["sslCertificateId"] = ssl_certificate_id
         __props__["updatedAt"] = updated_at
         __props__["workspaceId"] = workspace_id
@@ -573,7 +616,7 @@ class CustomDomain(pulumi.CustomResource):
     @pulumi.getter
     def destination(self) -> pulumi.Output[_builtins.str]:
         """
-        Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
+        Where this custom domain routes. Can be <span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`">`siteAlias`</span>, <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span>, <span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`">`s3Endpoint`</span>, <span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`">`fileContent`</span>, or <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to <span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`">`unassigned`</span> automatically when a bound <span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`">`publicHosting`</span> folder behavior is deleted, and can be set manually via the API for any reason.
         """
         return pulumi.get(self, "destination")
 
@@ -616,6 +659,14 @@ class CustomDomain(pulumi.CustomResource):
         Eligible public IP addresses for Remote Server outbound connections. Empty when this Custom Domain is not eligible for outbound selection.
         """
         return pulumi.get(self, "outbound_ip_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="s3CorsAllowedOrigins")
+    def s3_cors_allowed_origins(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
+        """
+        return pulumi.get(self, "s3_cors_allowed_origins")
 
     @_builtins.property
     @pulumi.getter(name="sslCertificateId")

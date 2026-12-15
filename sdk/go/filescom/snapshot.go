@@ -31,9 +31,10 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := filescom.NewSnapshot(ctx, "example_snapshot", &filescom.SnapshotArgs{
-//				ExpiresAt:   pulumi.String("2000-01-01T01:00:00Z"),
-//				Name:        pulumi.String("My Snapshot"),
-//				WorkspaceId: pulumi.Int(0),
+//				ExpiresAt:        pulumi.String("2000-01-01T01:00:00Z"),
+//				Name:             pulumi.String("My Snapshot"),
+//				WorkspaceId:      pulumi.Int(0),
+//				SharedWorkflowId: pulumi.Int(1),
 //			})
 //			if err != nil {
 //				return err
@@ -68,6 +69,8 @@ type Snapshot struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// An array of paths to add to the snapshot.
 	Paths pulumi.StringArrayOutput `pulumi:"paths"`
+	// Shared Workflow for which the Snapshot was created.
+	SharedWorkflowId pulumi.IntOutput `pulumi:"sharedWorkflowId"`
 	// The user that created this snapshot, if applicable.
 	UserId pulumi.IntOutput `pulumi:"userId"`
 	// Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
@@ -122,6 +125,8 @@ type snapshotState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// An array of paths to add to the snapshot.
 	Paths []string `pulumi:"paths"`
+	// Shared Workflow for which the Snapshot was created.
+	SharedWorkflowId *int `pulumi:"sharedWorkflowId"`
 	// The user that created this snapshot, if applicable.
 	UserId *int `pulumi:"userId"`
 	// Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
@@ -140,6 +145,8 @@ type SnapshotState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// An array of paths to add to the snapshot.
 	Paths pulumi.StringArrayInput
+	// Shared Workflow for which the Snapshot was created.
+	SharedWorkflowId pulumi.IntPtrInput
 	// The user that created this snapshot, if applicable.
 	UserId pulumi.IntPtrInput
 	// Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
@@ -164,6 +171,8 @@ type snapshotArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// An array of paths to add to the snapshot.
 	Paths []string `pulumi:"paths"`
+	// Shared Workflow for which the Snapshot was created.
+	SharedWorkflowId *int `pulumi:"sharedWorkflowId"`
 	// Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
 	WorkspaceId *int `pulumi:"workspaceId"`
 }
@@ -177,6 +186,8 @@ type SnapshotArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// An array of paths to add to the snapshot.
 	Paths pulumi.StringArrayInput
+	// Shared Workflow for which the Snapshot was created.
+	SharedWorkflowId pulumi.IntPtrInput
 	// Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
 	WorkspaceId pulumi.IntPtrInput
 }
@@ -292,6 +303,11 @@ func (o SnapshotOutput) Name() pulumi.StringOutput {
 // An array of paths to add to the snapshot.
 func (o SnapshotOutput) Paths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringArrayOutput { return v.Paths }).(pulumi.StringArrayOutput)
+}
+
+// Shared Workflow for which the Snapshot was created.
+func (o SnapshotOutput) SharedWorkflowId() pulumi.IntOutput {
+	return o.ApplyT(func(v *Snapshot) pulumi.IntOutput { return v.SharedWorkflowId }).(pulumi.IntOutput)
 }
 
 // The user that created this snapshot, if applicable.

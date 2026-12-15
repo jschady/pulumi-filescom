@@ -57,7 +57,8 @@ import (
 //					pulumi.Int(2),
 //					pulumi.Int(4),
 //				},
-//				ScheduleTimeZone: pulumi.String("Eastern Time (US & Canada)"),
+//				ScheduleIntervalMinutes: pulumi.Int(15),
+//				ScheduleTimeZone:        pulumi.String("Eastern Time (US & Canada)"),
 //				ScheduleTimesOfDays: pulumi.StringArray{
 //					pulumi.String("06:30"),
 //					pulumi.String("14:30"),
@@ -130,6 +131,8 @@ type Sync struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayOutput `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 	ScheduleId pulumi.IntOutput `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntOutput `pulumi:"scheduleIntervalMinutes"`
 	// Time zone for the schedule. If not set, times are interpreted as UTC.
 	ScheduleTimeZone pulumi.StringOutput `pulumi:"scheduleTimeZone"`
 	// Times of day to run in HH:MM format. For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
@@ -226,6 +229,8 @@ type syncState struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 	ScheduleId *int `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes *int `pulumi:"scheduleIntervalMinutes"`
 	// Time zone for the schedule. If not set, times are interpreted as UTC.
 	ScheduleTimeZone *string `pulumi:"scheduleTimeZone"`
 	// Times of day to run in HH:MM format. For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
@@ -293,6 +298,8 @@ type SyncState struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayInput
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 	ScheduleId pulumi.IntPtrInput
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntPtrInput
 	// Time zone for the schedule. If not set, times are interpreted as UTC.
 	ScheduleTimeZone pulumi.StringPtrInput
 	// Times of day to run in HH:MM format. For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
@@ -364,6 +371,8 @@ type syncArgs struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 	ScheduleId *int `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes *int `pulumi:"scheduleIntervalMinutes"`
 	// Time zone for the schedule. If not set, times are interpreted as UTC.
 	ScheduleTimeZone *string `pulumi:"scheduleTimeZone"`
 	// Times of day to run in HH:MM format. For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
@@ -416,6 +425,8 @@ type SyncArgs struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayInput
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 	ScheduleId pulumi.IntPtrInput
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntPtrInput
 	// Time zone for the schedule. If not set, times are interpreted as UTC.
 	ScheduleTimeZone pulumi.StringPtrInput
 	// Times of day to run in HH:MM format. For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
@@ -614,6 +625,11 @@ func (o SyncOutput) ScheduleDaysOfWeeks() pulumi.IntArrayOutput {
 // If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the sync's schedule fields.
 func (o SyncOutput) ScheduleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Sync) pulumi.IntOutput { return v.ScheduleId }).(pulumi.IntOutput)
+}
+
+// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+func (o SyncOutput) ScheduleIntervalMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v *Sync) pulumi.IntOutput { return v.ScheduleIntervalMinutes }).(pulumi.IntOutput)
 }
 
 // Time zone for the schedule. If not set, times are interpreted as UTC.

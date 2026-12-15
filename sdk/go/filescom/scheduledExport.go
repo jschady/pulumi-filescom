@@ -50,6 +50,7 @@ import (
 //					pulumi.Int(3),
 //					pulumi.Int(5),
 //				},
+//				ScheduleIntervalMinutes: pulumi.Int(15),
 //				ScheduleTimesOfDays: pulumi.StringArray{
 //					pulumi.String("06:30"),
 //				},
@@ -110,6 +111,8 @@ type ScheduledExport struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayOutput `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the scheduled export's schedule fields.
 	ScheduleId pulumi.IntOutput `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntOutput `pulumi:"scheduleIntervalMinutes"`
 	// Time zone used by the scheduled export schedule.
 	ScheduleTimeZone pulumi.StringOutput `pulumi:"scheduleTimeZone"`
 	// Times of day in HH:MM format for the scheduled export schedule.
@@ -187,6 +190,8 @@ type scheduledExportState struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the scheduled export's schedule fields.
 	ScheduleId *int `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes *int `pulumi:"scheduleIntervalMinutes"`
 	// Time zone used by the scheduled export schedule.
 	ScheduleTimeZone *string `pulumi:"scheduleTimeZone"`
 	// Times of day in HH:MM format for the scheduled export schedule.
@@ -232,6 +237,8 @@ type ScheduledExportState struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayInput
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the scheduled export's schedule fields.
 	ScheduleId pulumi.IntPtrInput
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntPtrInput
 	// Time zone used by the scheduled export schedule.
 	ScheduleTimeZone pulumi.StringPtrInput
 	// Times of day in HH:MM format for the scheduled export schedule.
@@ -275,6 +282,8 @@ type scheduledExportArgs struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the scheduled export's schedule fields.
 	ScheduleId *int `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes *int `pulumi:"scheduleIntervalMinutes"`
 	// Time zone used by the scheduled export schedule.
 	ScheduleTimeZone *string `pulumi:"scheduleTimeZone"`
 	// Times of day in HH:MM format for the scheduled export schedule.
@@ -307,6 +316,8 @@ type ScheduledExportArgs struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayInput
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the scheduled export's schedule fields.
 	ScheduleId pulumi.IntPtrInput
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntPtrInput
 	// Time zone used by the scheduled export schedule.
 	ScheduleTimeZone pulumi.StringPtrInput
 	// Times of day in HH:MM format for the scheduled export schedule.
@@ -482,6 +493,11 @@ func (o ScheduledExportOutput) ScheduleDaysOfWeeks() pulumi.IntArrayOutput {
 // If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the scheduled export's schedule fields.
 func (o ScheduledExportOutput) ScheduleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *ScheduledExport) pulumi.IntOutput { return v.ScheduleId }).(pulumi.IntOutput)
+}
+
+// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+func (o ScheduledExportOutput) ScheduleIntervalMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v *ScheduledExport) pulumi.IntOutput { return v.ScheduleIntervalMinutes }).(pulumi.IntOutput)
 }
 
 // Time zone used by the scheduled export schedule.

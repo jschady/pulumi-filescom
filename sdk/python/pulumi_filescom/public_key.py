@@ -160,6 +160,8 @@ class _PublicKeyState:
                  generate_private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
                  generated_private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  generated_public_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  last_login_at: pulumi.Input[Optional[_builtins.str]] = None,
                  public_key: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -183,8 +185,10 @@ class _PublicKeyState:
                Length of key to generate. If algorithm is ecdsa, this is the signature size. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.str] generate_private_key_password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for the private key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
-        :param pulumi.Input[_builtins.str] generated_private_key: Only returned when generating keys. Private key generated for the user.
+        :param pulumi.Input[_builtins.str] generated_private_key: Available for 60 minutes after key creation, only to the API key or login session that requested generation.
         :param pulumi.Input[_builtins.str] generated_public_key: Only returned when generating keys. Public key generated for the user.
+        :param pulumi.Input[_builtins.int] key_size: SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+        :param pulumi.Input[_builtins.str] key_type: SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
         :param pulumi.Input[_builtins.str] last_login_at: Key's most recent login time via SFTP
         :param pulumi.Input[_builtins.str] public_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Actual contents of SSH key.
@@ -216,6 +220,10 @@ class _PublicKeyState:
             pulumi.set(__self__, "generated_private_key", generated_private_key)
         if generated_public_key is not None:
             pulumi.set(__self__, "generated_public_key", generated_public_key)
+        if key_size is not None:
+            pulumi.set(__self__, "key_size", key_size)
+        if key_type is not None:
+            pulumi.set(__self__, "key_type", key_type)
         if last_login_at is not None:
             pulumi.set(__self__, "last_login_at", last_login_at)
         if public_key is not None:
@@ -347,7 +355,7 @@ class _PublicKeyState:
     @pulumi.getter(name="generatedPrivateKey")
     def generated_private_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Only returned when generating keys. Private key generated for the user.
+        Available for 60 minutes after key creation, only to the API key or login session that requested generation.
         """
         return pulumi.get(self, "generated_private_key")
 
@@ -366,6 +374,30 @@ class _PublicKeyState:
     @generated_public_key.setter
     def generated_public_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "generated_public_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keySize")
+    def key_size(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+        """
+        return pulumi.get(self, "key_size")
+
+    @key_size.setter
+    def key_size(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "key_size", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyType")
+    def key_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+        """
+        return pulumi.get(self, "key_type")
+
+    @key_type.setter
+    def key_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_type", value)
 
     @_builtins.property
     @pulumi.getter(name="lastLoginAt")
@@ -472,6 +504,8 @@ class PublicKey(pulumi.CustomResource):
 
         When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
 
+        Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
+
         Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 
         When generating new SSH keys, here are the available options: Files.com supports multiple SSH key algorithms: RSA (default 4096 bits, range 1024-4096 in 8-bit increments), DSA (1024 bits only), Ed25519 (256 bits), and ECDSA (256, 384, or 521 bits). When generating keys, the system uses these default lengths unless a specific length is specified.
@@ -531,6 +565,8 @@ class PublicKey(pulumi.CustomResource):
         A PublicKey is used to authenticate to Files.com via SFTP (SSH File Transfer Protocol). This method of authentication allows users to use their private key (which is never shared with Files.com) to authenticate themselves against the PublicKey stored on Files.com.
 
         When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
+
+        Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
 
         Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 
@@ -613,6 +649,8 @@ class PublicKey(pulumi.CustomResource):
             __props__.__dict__["fingerprint_sha256"] = None
             __props__.__dict__["generated_private_key"] = None
             __props__.__dict__["generated_public_key"] = None
+            __props__.__dict__["key_size"] = None
+            __props__.__dict__["key_type"] = None
             __props__.__dict__["last_login_at"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["username"] = None
@@ -640,6 +678,8 @@ class PublicKey(pulumi.CustomResource):
             generate_private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
             generated_private_key: pulumi.Input[Optional[_builtins.str]] = None,
             generated_public_key: pulumi.Input[Optional[_builtins.str]] = None,
+            key_size: pulumi.Input[Optional[_builtins.int]] = None,
+            key_type: pulumi.Input[Optional[_builtins.str]] = None,
             last_login_at: pulumi.Input[Optional[_builtins.str]] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -667,8 +707,10 @@ class PublicKey(pulumi.CustomResource):
                Length of key to generate. If algorithm is ecdsa, this is the signature size. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.str] generate_private_key_password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for the private key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
-        :param pulumi.Input[_builtins.str] generated_private_key: Only returned when generating keys. Private key generated for the user.
+        :param pulumi.Input[_builtins.str] generated_private_key: Available for 60 minutes after key creation, only to the API key or login session that requested generation.
         :param pulumi.Input[_builtins.str] generated_public_key: Only returned when generating keys. Public key generated for the user.
+        :param pulumi.Input[_builtins.int] key_size: SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+        :param pulumi.Input[_builtins.str] key_type: SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
         :param pulumi.Input[_builtins.str] last_login_at: Key's most recent login time via SFTP
         :param pulumi.Input[_builtins.str] public_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Actual contents of SSH key.
@@ -693,6 +735,8 @@ class PublicKey(pulumi.CustomResource):
         __props__.__dict__["generate_private_key_password"] = generate_private_key_password
         __props__.__dict__["generated_private_key"] = generated_private_key
         __props__.__dict__["generated_public_key"] = generated_public_key
+        __props__.__dict__["key_size"] = key_size
+        __props__.__dict__["key_type"] = key_type
         __props__.__dict__["last_login_at"] = last_login_at
         __props__.__dict__["public_key"] = public_key
         __props__.__dict__["status"] = status
@@ -716,6 +760,8 @@ class PublicKey(pulumi.CustomResource):
             generate_private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
             generated_private_key: pulumi.Input[Optional[_builtins.str]] = None,
             generated_public_key: pulumi.Input[Optional[_builtins.str]] = None,
+            key_size: pulumi.Input[Optional[_builtins.int]] = None,
+            key_type: pulumi.Input[Optional[_builtins.str]] = None,
             last_login_at: pulumi.Input[Optional[_builtins.str]] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -735,6 +781,8 @@ class PublicKey(pulumi.CustomResource):
         __props__["generatePrivateKeyPassword"] = generate_private_key_password
         __props__["generatedPrivateKey"] = generated_private_key
         __props__["generatedPublicKey"] = generated_public_key
+        __props__["keySize"] = key_size
+        __props__["keyType"] = key_type
         __props__["lastLoginAt"] = last_login_at
         __props__["publicKey"] = public_key
         __props__["status"] = status
@@ -824,7 +872,7 @@ class PublicKey(pulumi.CustomResource):
     @pulumi.getter(name="generatedPrivateKey")
     def generated_private_key(self) -> pulumi.Output[_builtins.str]:
         """
-        Only returned when generating keys. Private key generated for the user.
+        Available for 60 minutes after key creation, only to the API key or login session that requested generation.
         """
         return pulumi.get(self, "generated_private_key")
 
@@ -835,6 +883,22 @@ class PublicKey(pulumi.CustomResource):
         Only returned when generating keys. Public key generated for the user.
         """
         return pulumi.get(self, "generated_public_key")
+
+    @_builtins.property
+    @pulumi.getter(name="keySize")
+    def key_size(self) -> pulumi.Output[_builtins.int]:
+        """
+        SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+        """
+        return pulumi.get(self, "key_size")
+
+    @_builtins.property
+    @pulumi.getter(name="keyType")
+    def key_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+        """
+        return pulumi.get(self, "key_type")
 
     @_builtins.property
     @pulumi.getter(name="lastLoginAt")
