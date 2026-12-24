@@ -25,6 +25,10 @@ PULUMI_MISSING_DOCS_ERROR := false
 # tfgen shells out to `pulumi convert`, and PULUMI_DISABLE_AUTOMATIC_PLUGIN_ACQUISITION
 # forbids fetching on demand, so the converter has to be installed before the schema run.
 CONVERTER_TERRAFORM_VERSION := 1.3.0
+# From 3.280.0 the Pulumi CLI archive ships no YAML language plugin, and the same setting
+# forbids fetching it on demand, so it has to be installed before a YAML example program runs.
+# The version is the pulumi-yaml release that provider/go.mod names.
+YAML_LANGUAGE_VERSION := 1.40.0
 
 # Every module the repository may carry. The wildcard drops a path this checkout lacks.
 GO_MODULES := $(dir $(wildcard provider/go.mod provider/shim/go.mod examples/go.mod examples/basic-go/go.mod sdk/go/$(PACK)/go.mod))
@@ -116,7 +120,7 @@ help:
 	@echo "  install_[language]_sdk Install the SDK for testing."
 	@echo ""
 	@echo "More targets"
-	@echo "  codegen generate_schema schema schema_embed converter_plugin upstream docs release_snapshot debug_tfgen"
+	@echo "  codegen generate_schema schema schema_embed converter_plugin yaml_plugin upstream docs release_snapshot debug_tfgen"
 	@echo ""
 .PHONY: help
 
@@ -272,7 +276,7 @@ example_test_env = PULUMITEST_RETAIN_FILES_ON_FAILURE=false
 example_test_flags = -count=1 -v -tags=$(1) -parallel $(TESTPARALLELISM) -timeout 2h
 # FILESCOM_TEST_MODE decides how a run reaches the vendor. The variable is unset here, and an
 # unset variable means replay, so this target reads the cassettes and needs no key.
-test_examples:
+test_examples: .make/yaml_plugin
 	cd examples && $(example_test_env) $(GOTEST) $(call example_test_flags,$(EXAMPLE_TAGS)) ./... $(value GOTESTARGS)
 
 # A record run and a live run both reach the account, so each one refuses to start without the
@@ -280,12 +284,12 @@ test_examples:
 key_guard = test -n "$$FILES_API_KEY" || { echo "FILES_API_KEY is empty. Set the key, then run make $(1) again."; exit 1; }
 
 # Writes one cassette and one seed per test. A person runs this by hand, with a key.
-record_examples:
+record_examples: .make/yaml_plugin
 	$(call key_guard,record_examples)
 	cd examples && FILESCOM_TEST_MODE=record $(example_test_env) $(GOTEST) $(call example_test_flags,$(EXAMPLE_TAGS)) ./... $(value GOTESTARGS)
 
 # Runs the same tests against the account and reads no cassette.
-test_examples_live:
+test_examples_live: .make/yaml_plugin
 	$(call key_guard,test_examples_live)
 	cd examples && FILESCOM_TEST_MODE=live $(example_test_env) $(GOTEST) $(call example_test_flags,$(EXAMPLE_TAGS)) ./... $(value GOTESTARGS)
 .PHONY: test_examples record_examples test_examples_live
@@ -294,7 +298,7 @@ test_examples_live:
 # The `all` tag rides along because the shared helpers behind it are what they call. The live
 # mode keeps each failure the one the account gives, which is the limitation the test records.
 KNOWNISSUE_TAGS := knownissue,all
-test_knownissue:
+test_knownissue: .make/yaml_plugin
 	cd examples && FILESCOM_TEST_MODE=live $(example_test_env) $(GOTEST) $(call example_test_flags,$(KNOWNISSUE_TAGS)) -run '^TestKnownIssue' ./... $(value GOTESTARGS)
 .PHONY: test_knownissue
 
@@ -364,6 +368,13 @@ converter_plugin: .make/converter_plugin
 	pulumi plugin install converter terraform $(CONVERTER_TERRAFORM_VERSION)
 	@touch $@
 .PHONY: converter_plugin
+
+# The lifecycle example programs are YAML, so every example test target requires this plugin.
+yaml_plugin: .make/yaml_plugin
+.make/yaml_plugin:
+	pulumi plugin install language yaml $(YAML_LANGUAGE_VERSION)
+	@touch $@
+.PHONY: yaml_plugin
 
 # Check out the pinned upstream submodule, if it exists
 upstream: .make/upstream
