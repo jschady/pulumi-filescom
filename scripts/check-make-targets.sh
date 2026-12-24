@@ -42,7 +42,7 @@ targets=(
   record_examples test_examples_live
   release_snapshot clean
   tfgen schema_embed upstream
-  test_generated converter_plugin prepare_local_workspace
+  test_generated converter_plugin yaml_plugin prepare_local_workspace
 )
 
 exports=(
