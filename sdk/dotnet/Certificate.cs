@@ -34,7 +34,7 @@ namespace Jschady.Filescom
     ///             "www.domain.com",
     ///         },
     ///         KeyType = "RSA-4096",
-    ///         Certificate = "[certificate]",
+    ///         CertificateContents = "[certificate]",
     ///         Intermediates = "[certificates]",
     ///     });
     /// 
@@ -65,7 +65,7 @@ namespace Jschady.Filescom
         /// Full text of SSL certificate
         /// </summary>
         [Output("certificate")]
-        public Output<string> Certificate { get; private set; } = null!;
+        public Output<string> CertificateContents { get; private set; } = null!;
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -295,7 +295,7 @@ namespace Jschady.Filescom
         /// Full text of SSL certificate
         /// </summary>
         [Input("certificate")]
-        public Input<string>? Certificate { get; set; }
+        public Input<string>? CertificateContents { get; set; }
 
         [Input("certificateCityOrLocale")]
         private Input<string>? _certificateCityOrLocale;
@@ -537,7 +537,7 @@ namespace Jschady.Filescom
         /// Full text of SSL certificate
         /// </summary>
         [Input("certificate")]
-        public Input<string>? Certificate { get; set; }
+        public Input<string>? CertificateContents { get; set; }
 
         [Input("certificateCityOrLocale")]
         private Input<string>? _certificateCityOrLocale;
