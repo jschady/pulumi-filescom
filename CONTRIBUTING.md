@@ -12,7 +12,7 @@ in the workflows together.
 
 | Tool | Version |
 | --- | --- |
-| Go | 1.27.3 |
+| Go | 1.27.5 |
 | Pulumi | 3.274.0 |
 | golangci-lint | 2.14.0 |
 | Node.js | 24 |
