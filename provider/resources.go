@@ -106,13 +106,16 @@ func Provider() tfbridge.ProviderInfo {
 		},
 
 		// Each rename answers a CS0542 the .NET build reported: the compiler rejects a member
-		// named after its enclosing type, and each of these four repeats its resource name.
+		// named after its enclosing type, and each of these five repeats its resource name.
 		Resources: map[string]*tfbridge.ResourceInfo{
 			"files_automation": {Fields: map[string]*tfbridge.SchemaInfo{
 				"automation": {CSharpName: "AutomationType"},
 			}},
 			"files_behavior": {Fields: map[string]*tfbridge.SchemaInfo{
 				"behavior": {CSharpName: "BehaviorType"},
+			}},
+			"files_certificate": {Fields: map[string]*tfbridge.SchemaInfo{
+				"certificate": {CSharpName: "CertificateContents"},
 			}},
 			"files_permission": {Fields: map[string]*tfbridge.SchemaInfo{
 				"permission": {CSharpName: "PermissionType"},
