@@ -229,7 +229,7 @@ def get_child_site_management_policy(id: Optional[_builtins.int] = None,
         value=pulumi.get(__ret__, 'value'),
         value_format=pulumi.get(__ret__, 'value_format'))
 def get_child_site_management_policy_output(id: pulumi.Input[Optional[_builtins.int]] = None,
-                                            value_format: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            value_format: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetChildSiteManagementPolicyResult]:
     """
     A Child Site Management Policy is a centralized policy defined by a parent site to enforce consistent configurations across child sites. These policies allow parent sites to maintain control over specific aspects of their child sites' functionality and appearance.

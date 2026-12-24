@@ -261,7 +261,7 @@ def get_behavior(id: Optional[_builtins.int] = None,
         value=pulumi.get(__ret__, 'value'),
         value_format=pulumi.get(__ret__, 'value_format'))
 def get_behavior_output(id: pulumi.Input[Optional[_builtins.int]] = None,
-                        value_format: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        value_format: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBehaviorResult]:
     """
     A Behavior is an API resource for what are also known as Folder Settings.  Every behavior is associated with a folder.

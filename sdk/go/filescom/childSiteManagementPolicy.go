@@ -40,8 +40,8 @@ import (
 //					"color2Left": "#000000",
 //					"folderBehaviors": []map[string]map[string]map[string]int{
 //						{
-//							"fileExpiration": {
-//								"value": {
+//							"fileExpiration": map[string]map[string]int{
+//								"value": map[string]int{
 //									"daysToRetain": 30,
 //								},
 //							},
