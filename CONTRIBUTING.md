@@ -14,7 +14,7 @@ in the workflows together.
 | --- | --- |
 | Go | 1.27.5 |
 | Pulumi | 3.283.0 |
-| golangci-lint | 2.14.0 |
+| golangci-lint | 2.16.0 |
 | Node.js | 24 |
 | Python | 3.11 |
 | .NET | 8.0 |

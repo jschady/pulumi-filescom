@@ -35,16 +35,16 @@ REQUIRED_WORKFLOWS=(pull-request.yml main.yml release.yml upstream-drift.yml)
 # Every action these workflows can call, at the version this repository pins.
 ALLOWED_USES=(
   "actions/checkout@v7.0.1"
-  "actions/setup-go@v7.0.0"
-  "actions/setup-node@v7.0.0"
-  "actions/setup-python@v7.0.0"
-  "actions/setup-dotnet@v6.0.0"
-  "actions/upload-artifact@v7.0.1"
-  "actions/download-artifact@v8.0.1"
+  "actions/setup-go@v7.1.0"
+  "actions/setup-node@v7.2.0"
+  "actions/setup-python@v7.1.0"
+  "actions/setup-dotnet@v6.1.0"
+  "actions/upload-artifact@v7.0.2"
+  "actions/download-artifact@v8.0.2"
   "NuGet/login@v1.2.0"
-  "goreleaser/goreleaser-action@v7.2.3"
-  "pypa/gh-action-pypi-publish@v1.14.2"
-  "pulumi/provider-version-action@v2.0.0"
+  "goreleaser/goreleaser-action@v7.3.0"
+  "pypa/gh-action-pypi-publish@v1.14.3"
+  "pulumi/provider-version-action@v2.1.0"
   "pulumi/publish-go-sdk-action@v1.2.0"
 )
 
