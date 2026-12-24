@@ -25,6 +25,10 @@ import * as utilities from "./utilities";
  *     useChannelRoot: false,
  *     fromPartnerFolderName: "incoming",
  *     fromPartnerManagedFolderPaths: ["claims/received"],
+ *     fromPartnerUploadForms: [{
+ *         path: "reports/monthly",
+ *         formFieldSetId: 1,
+ *     }],
  *     fromPartnerRoutePathPattern: "processing/{{partner_name}}/from-partner",
  *     toPartnerFolderName: "outgoing",
  *     toPartnerManagedFolderPaths: ["reports/monthly"],
@@ -110,6 +114,10 @@ export class PartnerChannelTemplate extends pulumi.CustomResource {
      */
     declare public readonly fromPartnerRoutePathPattern: pulumi.Output<string>;
     /**
+     * Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+     */
+    declare public readonly fromPartnerUploadForms: pulumi.Output<any>;
+    /**
      * The name of the Partner Channel Template.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -157,6 +165,7 @@ export class PartnerChannelTemplate extends pulumi.CustomResource {
             resourceInputs["fromPartnerFolderName"] = state?.fromPartnerFolderName;
             resourceInputs["fromPartnerManagedFolderPaths"] = state?.fromPartnerManagedFolderPaths;
             resourceInputs["fromPartnerRoutePathPattern"] = state?.fromPartnerRoutePathPattern;
+            resourceInputs["fromPartnerUploadForms"] = state?.fromPartnerUploadForms;
             resourceInputs["name"] = state?.name;
             resourceInputs["path"] = state?.path;
             resourceInputs["toPartnerFolderName"] = state?.toPartnerFolderName;
@@ -173,6 +182,7 @@ export class PartnerChannelTemplate extends pulumi.CustomResource {
             resourceInputs["fromPartnerFolderName"] = args?.fromPartnerFolderName;
             resourceInputs["fromPartnerManagedFolderPaths"] = args?.fromPartnerManagedFolderPaths;
             resourceInputs["fromPartnerRoutePathPattern"] = args?.fromPartnerRoutePathPattern;
+            resourceInputs["fromPartnerUploadForms"] = args?.fromPartnerUploadForms;
             resourceInputs["name"] = args?.name;
             resourceInputs["path"] = args?.path;
             resourceInputs["toPartnerFolderName"] = args?.toPartnerFolderName;
@@ -216,6 +226,10 @@ export interface PartnerChannelTemplateState {
      * Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
      */
     fromPartnerRoutePathPattern?: pulumi.Input<string | undefined>;
+    /**
+     * Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+     */
+    fromPartnerUploadForms?: any | undefined;
     /**
      * The name of the Partner Channel Template.
      */
@@ -266,6 +280,10 @@ export interface PartnerChannelTemplateArgs {
      * Optional route path pattern for files uploaded by the Partner. Supports {{partner_name}}.
      */
     fromPartnerRoutePathPattern?: pulumi.Input<string | undefined>;
+    /**
+     * Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+     */
+    fromPartnerUploadForms?: any | undefined;
     /**
      * The name of the Partner Channel Template.
      */

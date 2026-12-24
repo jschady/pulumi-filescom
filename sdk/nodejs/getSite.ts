@@ -67,6 +67,10 @@ export interface GetSiteResult {
      */
     readonly allowUserLevelAllowedIpOverride: boolean;
     /**
+     * Allow per-user overrides of the FTP TLS session reuse requirement?
+     */
+    readonly allowUserLevelFtpTlsSessionReuseOverride: boolean;
+    /**
      * Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
      */
     readonly allowUserLevelSslOverride: boolean;
@@ -126,6 +130,10 @@ export interface GetSiteResult {
      * Site-wide Bundle expiration in days
      */
     readonly bundleExpiration: number;
+    /**
+     * Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+     */
+    readonly bundleMaxUses: number;
     /**
      * Custom error message to show when bundle is not found.
      */
@@ -239,6 +247,10 @@ export interface GetSiteResult {
      */
     readonly customNamespace: boolean;
     /**
+     * Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+     */
+    readonly dangerouslyUseCustomDomainForTransferUrls: boolean;
+    /**
      * Is WebDAV enabled?
      */
     readonly davEnabled: boolean;
@@ -315,6 +327,10 @@ export interface GetSiteResult {
      */
     readonly enforceParentSiteUserIpRestrictions: boolean;
     /**
+     * Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+     */
+    readonly exavaultApiAvailable: boolean;
+    /**
      * Are FedRAMP security restrictions enabled for this site?
      */
     readonly fedramp: boolean;
@@ -334,6 +350,10 @@ export interface GetSiteResult {
      * Is FTP enabled?
      */
     readonly ftpEnabled: boolean;
+    /**
+     * Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+     */
+    readonly ftpTlsSessionReuseRequired: boolean;
     /**
      * Allow group admins to create users in their groups
      */
@@ -603,7 +623,7 @@ export interface GetSiteResult {
      */
     readonly session: string;
     /**
-     * Session expiry in minutes
+     * Session expiry in minutes, from 15 to 10080. Set to null to use the default.
      */
     readonly sessionExpiryMinutes: number;
     /**
@@ -659,7 +679,7 @@ export interface GetSiteResult {
      */
     readonly sitePublicHeader: string;
     /**
-     * SMTP server hostname or IP
+     * SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
      */
     readonly smtpAddress: string;
     /**
@@ -763,7 +783,7 @@ export interface GetSiteResult {
      */
     readonly welcomeCustomText: string;
     /**
-     * Include this email in welcome emails if enabled
+     * Copy welcome emails to this address when the email contains neither a create-password link nor a password.
      */
     readonly welcomeEmailCc: string;
     /**

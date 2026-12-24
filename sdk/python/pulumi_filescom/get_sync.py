@@ -26,7 +26,7 @@ class GetSyncResult:
     """
     A collection of values returned by getSync.
     """
-    def __init__(__self__, always_write_trigger_file=None, created_at=None, delete_empty_folders=None, description=None, dest_path=None, dest_remote_server_id=None, dest_site_id=None, disabled=None, exclude_patterns=None, holiday_region=None, id=None, include_patterns=None, interval=None, keep_after_copy=None, latest_sync_run=None, name=None, recurring_day=None, recurring_days=None, schedule_days_of_weeks=None, schedule_id=None, schedule_time_zone=None, schedule_times_of_days=None, site_id=None, src_path=None, src_remote_server_id=None, src_site_id=None, sync_interval_minutes=None, trigger=None, trigger_file=None, two_way=None, updated_at=None, user_id=None, workspace_id=None):
+    def __init__(__self__, always_write_trigger_file=None, created_at=None, delete_empty_folders=None, description=None, dest_path=None, dest_remote_server_id=None, dest_site_id=None, disabled=None, exclude_patterns=None, holiday_region=None, id=None, include_patterns=None, interval=None, keep_after_copy=None, latest_sync_run=None, name=None, recurring_day=None, recurring_days=None, schedule_days_of_weeks=None, schedule_id=None, schedule_interval_minutes=None, schedule_time_zone=None, schedule_times_of_days=None, site_id=None, src_path=None, src_remote_server_id=None, src_site_id=None, sync_interval_minutes=None, trigger=None, trigger_file=None, two_way=None, updated_at=None, user_id=None, workspace_id=None):
         if always_write_trigger_file and not isinstance(always_write_trigger_file, bool):
             raise TypeError("Expected argument 'always_write_trigger_file' to be a bool")
         pulumi.set(__self__, "always_write_trigger_file", always_write_trigger_file)
@@ -87,6 +87,9 @@ class GetSyncResult:
         if schedule_id and not isinstance(schedule_id, int):
             raise TypeError("Expected argument 'schedule_id' to be a int")
         pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes and not isinstance(schedule_interval_minutes, int):
+            raise TypeError("Expected argument 'schedule_interval_minutes' to be a int")
+        pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone and not isinstance(schedule_time_zone, str):
             raise TypeError("Expected argument 'schedule_time_zone' to be a str")
         pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
@@ -288,6 +291,14 @@ class GetSyncResult:
         return pulumi.get(self, "schedule_id")
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> _builtins.int:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> _builtins.str:
         """
@@ -418,6 +429,7 @@ class AwaitableGetSyncResult(GetSyncResult):
             recurring_days=self.recurring_days,
             schedule_days_of_weeks=self.schedule_days_of_weeks,
             schedule_id=self.schedule_id,
+            schedule_interval_minutes=self.schedule_interval_minutes,
             schedule_time_zone=self.schedule_time_zone,
             schedule_times_of_days=self.schedule_times_of_days,
             site_id=self.site_id,
@@ -480,6 +492,7 @@ def get_sync(id: Optional[_builtins.int] = None,
         recurring_days=pulumi.get(__ret__, 'recurring_days'),
         schedule_days_of_weeks=pulumi.get(__ret__, 'schedule_days_of_weeks'),
         schedule_id=pulumi.get(__ret__, 'schedule_id'),
+        schedule_interval_minutes=pulumi.get(__ret__, 'schedule_interval_minutes'),
         schedule_time_zone=pulumi.get(__ret__, 'schedule_time_zone'),
         schedule_times_of_days=pulumi.get(__ret__, 'schedule_times_of_days'),
         site_id=pulumi.get(__ret__, 'site_id'),
@@ -539,6 +552,7 @@ def get_sync_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         recurring_days=pulumi.get(__response__, 'recurring_days'),
         schedule_days_of_weeks=pulumi.get(__response__, 'schedule_days_of_weeks'),
         schedule_id=pulumi.get(__response__, 'schedule_id'),
+        schedule_interval_minutes=pulumi.get(__response__, 'schedule_interval_minutes'),
         schedule_time_zone=pulumi.get(__response__, 'schedule_time_zone'),
         schedule_times_of_days=pulumi.get(__response__, 'schedule_times_of_days'),
         site_id=pulumi.get(__response__, 'site_id'),

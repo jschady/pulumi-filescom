@@ -17,6 +17,8 @@ import (
 //
 // Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
 //
+// Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
+//
 // ## Example Usage
 //
 // <!--Start PulumiCodeChooser -->
@@ -70,7 +72,7 @@ import (
 type Group struct {
 	pulumi.CustomResourceState
 
-	// Comma-delimited list of user IDs who are group administrators (separated by commas)
+	// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
 	AdminIds pulumi.StringOutput `pulumi:"adminIds"`
 	// AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
 	AiAssistantPersonalityId pulumi.IntOutput `pulumi:"aiAssistantPersonalityId"`
@@ -88,6 +90,8 @@ type Group struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Notes about this group
 	Notes pulumi.StringOutput `pulumi:"notes"`
+	// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+	PreferredWorkspaceId pulumi.IntOutput `pulumi:"preferredWorkspaceId"`
 	// If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
 	RestapiPermission pulumi.BoolOutput `pulumi:"restapiPermission"`
 	// If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
@@ -96,7 +100,7 @@ type Group struct {
 	SftpPermission pulumi.BoolOutput `pulumi:"sftpPermission"`
 	// Site ID
 	SiteId pulumi.IntOutput `pulumi:"siteId"`
-	// Comma-delimited list of user IDs who belong to this group (separated by commas)
+	// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
 	UserIds pulumi.StringOutput `pulumi:"userIds"`
 	// Comma-delimited list of usernames who belong to this group (separated by commas)
 	Usernames pulumi.StringOutput `pulumi:"usernames"`
@@ -134,7 +138,7 @@ func GetGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Group resources.
 type groupState struct {
-	// Comma-delimited list of user IDs who are group administrators (separated by commas)
+	// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
 	AdminIds *string `pulumi:"adminIds"`
 	// AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
 	AiAssistantPersonalityId *int `pulumi:"aiAssistantPersonalityId"`
@@ -152,6 +156,8 @@ type groupState struct {
 	Name *string `pulumi:"name"`
 	// Notes about this group
 	Notes *string `pulumi:"notes"`
+	// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+	PreferredWorkspaceId *int `pulumi:"preferredWorkspaceId"`
 	// If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
 	RestapiPermission *bool `pulumi:"restapiPermission"`
 	// If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
@@ -160,7 +166,7 @@ type groupState struct {
 	SftpPermission *bool `pulumi:"sftpPermission"`
 	// Site ID
 	SiteId *int `pulumi:"siteId"`
-	// Comma-delimited list of user IDs who belong to this group (separated by commas)
+	// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
 	UserIds *string `pulumi:"userIds"`
 	// Comma-delimited list of usernames who belong to this group (separated by commas)
 	Usernames *string `pulumi:"usernames"`
@@ -169,7 +175,7 @@ type groupState struct {
 }
 
 type GroupState struct {
-	// Comma-delimited list of user IDs who are group administrators (separated by commas)
+	// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
 	AdminIds pulumi.StringPtrInput
 	// AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
 	AiAssistantPersonalityId pulumi.IntPtrInput
@@ -187,6 +193,8 @@ type GroupState struct {
 	Name pulumi.StringPtrInput
 	// Notes about this group
 	Notes pulumi.StringPtrInput
+	// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+	PreferredWorkspaceId pulumi.IntPtrInput
 	// If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
 	RestapiPermission pulumi.BoolPtrInput
 	// If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
@@ -195,7 +203,7 @@ type GroupState struct {
 	SftpPermission pulumi.BoolPtrInput
 	// Site ID
 	SiteId pulumi.IntPtrInput
-	// Comma-delimited list of user IDs who belong to this group (separated by commas)
+	// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
 	UserIds pulumi.StringPtrInput
 	// Comma-delimited list of usernames who belong to this group (separated by commas)
 	Usernames pulumi.StringPtrInput
@@ -214,7 +222,7 @@ func GroupExists(ctx *pulumi.Context,
 }
 
 type groupArgs struct {
-	// Comma-delimited list of user IDs who are group administrators (separated by commas)
+	// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
 	AdminIds *string `pulumi:"adminIds"`
 	// AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
 	AiAssistantPersonalityId *int `pulumi:"aiAssistantPersonalityId"`
@@ -232,13 +240,15 @@ type groupArgs struct {
 	Name *string `pulumi:"name"`
 	// Notes about this group
 	Notes *string `pulumi:"notes"`
+	// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+	PreferredWorkspaceId *int `pulumi:"preferredWorkspaceId"`
 	// If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
 	RestapiPermission *bool `pulumi:"restapiPermission"`
 	// If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
 	S3CompatibleEndpointPermission *bool `pulumi:"s3CompatibleEndpointPermission"`
 	// If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
 	SftpPermission *bool `pulumi:"sftpPermission"`
-	// Comma-delimited list of user IDs who belong to this group (separated by commas)
+	// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
 	UserIds *string `pulumi:"userIds"`
 	// Workspace ID
 	WorkspaceId *int `pulumi:"workspaceId"`
@@ -246,7 +256,7 @@ type groupArgs struct {
 
 // The set of arguments for constructing a Group resource.
 type GroupArgs struct {
-	// Comma-delimited list of user IDs who are group administrators (separated by commas)
+	// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
 	AdminIds pulumi.StringPtrInput
 	// AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
 	AiAssistantPersonalityId pulumi.IntPtrInput
@@ -264,13 +274,15 @@ type GroupArgs struct {
 	Name pulumi.StringPtrInput
 	// Notes about this group
 	Notes pulumi.StringPtrInput
+	// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+	PreferredWorkspaceId pulumi.IntPtrInput
 	// If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
 	RestapiPermission pulumi.BoolPtrInput
 	// If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
 	S3CompatibleEndpointPermission pulumi.BoolPtrInput
 	// If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
 	SftpPermission pulumi.BoolPtrInput
-	// Comma-delimited list of user IDs who belong to this group (separated by commas)
+	// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
 	UserIds pulumi.StringPtrInput
 	// Workspace ID
 	WorkspaceId pulumi.IntPtrInput
@@ -363,7 +375,7 @@ func (o GroupOutput) ToGroupOutputWithContext(ctx context.Context) GroupOutput {
 	return o
 }
 
-// Comma-delimited list of user IDs who are group administrators (separated by commas)
+// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
 func (o GroupOutput) AdminIds() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.AdminIds }).(pulumi.StringOutput)
 }
@@ -408,6 +420,11 @@ func (o GroupOutput) Notes() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.Notes }).(pulumi.StringOutput)
 }
 
+// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+func (o GroupOutput) PreferredWorkspaceId() pulumi.IntOutput {
+	return o.ApplyT(func(v *Group) pulumi.IntOutput { return v.PreferredWorkspaceId }).(pulumi.IntOutput)
+}
+
 // If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
 func (o GroupOutput) RestapiPermission() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Group) pulumi.BoolOutput { return v.RestapiPermission }).(pulumi.BoolOutput)
@@ -428,7 +445,7 @@ func (o GroupOutput) SiteId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Group) pulumi.IntOutput { return v.SiteId }).(pulumi.IntOutput)
 }
 
-// Comma-delimited list of user IDs who belong to this group (separated by commas)
+// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
 func (o GroupOutput) UserIds() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.UserIds }).(pulumi.StringOutput)
 }

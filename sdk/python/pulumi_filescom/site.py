@@ -27,6 +27,7 @@ class SiteArgs:
                  allow_bundle_names: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level2fa_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_allowed_ip_override: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_level_ftp_tls_session_reuse_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_ssl_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_bypass_for_ftp_sftp_dav: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_email: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -42,6 +43,7 @@ class SiteArgs:
                  ask_about_overwrites: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_activity_notifications: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_expiration: pulumi.Input[Optional[_builtins.int]] = None,
+                 bundle_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
                  bundle_not_found_message: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_password_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_recipient_blacklist_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -66,6 +68,7 @@ class SiteArgs:
                  color2_top: pulumi.Input[Optional[_builtins.str]] = None,
                  color2_top_text: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_namespace: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dangerously_use_custom_domain_for_transfer_urls: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_user_root_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  days_to_retain_backups: pulumi.Input[Optional[_builtins.int]] = None,
@@ -84,11 +87,13 @@ class SiteArgs:
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  email_footer_custom_text: pulumi.Input[Optional[_builtins.str]] = None,
                  enforce_parent_site_user_ip_restrictions: pulumi.Input[Optional[_builtins.bool]] = None,
+                 exavault_api_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  fedramp: pulumi.Input[Optional[_builtins.bool]] = None,
                  file_activity_events_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  files_com_remote_server_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  folder_permissions_groups_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  ftp_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_add_users: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_bypass_user_lifecycle_rules: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_delete_users: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -191,6 +196,7 @@ class SiteArgs:
         :param pulumi.Input[_builtins.bool] allow_bundle_names: Are manual Bundle names allowed?
         :param pulumi.Input[_builtins.bool] allow_user_level2fa_override: Allow the site-wide two-factor authentication requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allow_user_level_allowed_ip_override: Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
+        :param pulumi.Input[_builtins.bool] allow_user_level_ftp_tls_session_reuse_override: Allow per-user overrides of the FTP TLS session reuse requirement?
         :param pulumi.Input[_builtins.bool] allow_user_level_ssl_override: Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_bypass_for_ftp_sftp_dav: Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_email: Is OTP via email two factor authentication allowed?
@@ -206,6 +212,7 @@ class SiteArgs:
         :param pulumi.Input[_builtins.bool] ask_about_overwrites: If false, rename conflicting files instead of asking for overwrite confirmation.  Only applies to web interface.
         :param pulumi.Input[_builtins.str] bundle_activity_notifications: Do Bundle owners receive activity notifications?
         :param pulumi.Input[_builtins.int] bundle_expiration: Site-wide Bundle expiration in days
+        :param pulumi.Input[_builtins.int] bundle_max_uses: Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
         :param pulumi.Input[_builtins.str] bundle_not_found_message: Custom error message to show when bundle is not found.
         :param pulumi.Input[_builtins.bool] bundle_password_required: Do Bundles require password protection?
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bundle_recipient_blacklist_domains: List of email domains to disallow when entering a Bundle/Inbox recipients
@@ -230,6 +237,7 @@ class SiteArgs:
         :param pulumi.Input[_builtins.str] color2_top: Top bar background color
         :param pulumi.Input[_builtins.str] color2_top_text: Top bar text color
         :param pulumi.Input[_builtins.bool] custom_namespace: Is this site using a custom namespace for users?
+        :param pulumi.Input[_builtins.bool] dangerously_use_custom_domain_for_transfer_urls: Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
         :param pulumi.Input[_builtins.bool] dav_enabled: Is WebDAV enabled?
         :param pulumi.Input[_builtins.bool] dav_user_root_enabled: Use user FTP roots also for WebDAV?
         :param pulumi.Input[_builtins.int] days_to_retain_backups: Number of days to keep deleted files
@@ -248,11 +256,13 @@ class SiteArgs:
         :param pulumi.Input[_builtins.str] email: Main email for this site
         :param pulumi.Input[_builtins.str] email_footer_custom_text: Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
         :param pulumi.Input[_builtins.bool] enforce_parent_site_user_ip_restrictions: Require Parent Site users entering this Child Site to match its allowed IP addresses in addition to their existing IP restrictions. Applies to all Workspaces. Defaults to false.
+        :param pulumi.Input[_builtins.bool] exavault_api_available: Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
         :param pulumi.Input[_builtins.bool] fedramp: Are FedRAMP security restrictions enabled for this site?
         :param pulumi.Input[_builtins.bool] file_activity_events_enabled: If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
         :param pulumi.Input[_builtins.bool] files_com_remote_server_enabled: Allow other Files.com sites to use this site's API keys for native Files.com Remote Server connections? Defaults to true and applies to all keys and workspaces on this site. When false, new pairings and access through existing connections are rejected without revoking keys or deleting connections. Re-enabling permits access again with usable keys. Does not disable this site's connections to other sites, ordinary API access, or Connected Sites.
         :param pulumi.Input[_builtins.bool] folder_permissions_groups_only: If true, permissions for this site must be bound to a group (not a user).
         :param pulumi.Input[_builtins.bool] ftp_enabled: Is FTP enabled?
+        :param pulumi.Input[_builtins.bool] ftp_tls_session_reuse_required: Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
         :param pulumi.Input[_builtins.bool] group_admins_can_add_users: Allow group admins to create users in their groups
         :param pulumi.Input[_builtins.bool] group_admins_can_bypass_user_lifecycle_rules: Allow group admins to exempt users in their groups from lifecycle rules
         :param pulumi.Input[_builtins.bool] group_admins_can_delete_users: Allow group admins to delete users in their groups
@@ -302,7 +312,7 @@ class SiteArgs:
         :param pulumi.Input[_builtins.bool] revoke_bundle_access_on_disable_or_delete: Auto-removes bundles for disabled/deleted users and enforces bundle expiry within user access period.
         :param pulumi.Input[_builtins.bool] root_folder_behaviors_apply_to_workspaces: If true, supported protective behaviors at the site root also apply within named workspaces. Requires restrict*root*folder*behaviors*to*site*admins to be enabled.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_enabled: Is the S3-compatible endpoint enabled for all users and workspaces on this site? Defaults to true. When false, user and group S3 permissions do not allow access.
-        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes
+        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         :param pulumi.Input[_builtins.bool] sftp_enabled: Is SFTP enabled?
         :param pulumi.Input[_builtins.bool] sftp_finalize_partial_uploads: Finalize partial SFTP uploads from interrupted connections? Default: true.
         :param pulumi.Input[_builtins.str] sftp_host_key_type: Sftp Host Key Type
@@ -316,7 +326,7 @@ class SiteArgs:
         :param pulumi.Input[_builtins.str] site_header: Custom site header text for authenticated pages
         :param pulumi.Input[_builtins.str] site_public_footer: Custom site footer text for public pages
         :param pulumi.Input[_builtins.str] site_public_header: Custom site header text for public pages
-        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP
+        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
         :param pulumi.Input[_builtins.str] smtp_authentication: SMTP server authentication type
         :param pulumi.Input[_builtins.str] smtp_from: From address to use when mailing through custom SMTP
         :param pulumi.Input[_builtins.int] smtp_port: SMTP server port
@@ -338,7 +348,7 @@ class SiteArgs:
         :param pulumi.Input[_builtins.bool] users_can_create_api_keys: Allow users to create their own API keys?
         :param pulumi.Input[_builtins.bool] users_can_create_ssh_keys: Allow users to create their own SSH keys?
         :param pulumi.Input[_builtins.str] welcome_custom_text: Custom text send in user welcome email
-        :param pulumi.Input[_builtins.str] welcome_email_cc: Include this email in welcome emails if enabled
+        :param pulumi.Input[_builtins.str] welcome_email_cc: Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         :param pulumi.Input[_builtins.bool] welcome_email_enabled: Will the welcome email be sent to new users?
         :param pulumi.Input[_builtins.str] welcome_email_subject: Include this email subject in welcome emails if enabled
         :param pulumi.Input[_builtins.str] welcome_screen: Does the welcome screen appear?
@@ -361,6 +371,8 @@ class SiteArgs:
             pulumi.set(__self__, "allow_user_level2fa_override", allow_user_level2fa_override)
         if allow_user_level_allowed_ip_override is not None:
             pulumi.set(__self__, "allow_user_level_allowed_ip_override", allow_user_level_allowed_ip_override)
+        if allow_user_level_ftp_tls_session_reuse_override is not None:
+            pulumi.set(__self__, "allow_user_level_ftp_tls_session_reuse_override", allow_user_level_ftp_tls_session_reuse_override)
         if allow_user_level_ssl_override is not None:
             pulumi.set(__self__, "allow_user_level_ssl_override", allow_user_level_ssl_override)
         if allowed2fa_method_bypass_for_ftp_sftp_dav is not None:
@@ -391,6 +403,8 @@ class SiteArgs:
             pulumi.set(__self__, "bundle_activity_notifications", bundle_activity_notifications)
         if bundle_expiration is not None:
             pulumi.set(__self__, "bundle_expiration", bundle_expiration)
+        if bundle_max_uses is not None:
+            pulumi.set(__self__, "bundle_max_uses", bundle_max_uses)
         if bundle_not_found_message is not None:
             pulumi.set(__self__, "bundle_not_found_message", bundle_not_found_message)
         if bundle_password_required is not None:
@@ -439,6 +453,8 @@ class SiteArgs:
             pulumi.set(__self__, "color2_top_text", color2_top_text)
         if custom_namespace is not None:
             pulumi.set(__self__, "custom_namespace", custom_namespace)
+        if dangerously_use_custom_domain_for_transfer_urls is not None:
+            pulumi.set(__self__, "dangerously_use_custom_domain_for_transfer_urls", dangerously_use_custom_domain_for_transfer_urls)
         if dav_enabled is not None:
             pulumi.set(__self__, "dav_enabled", dav_enabled)
         if dav_user_root_enabled is not None:
@@ -475,6 +491,8 @@ class SiteArgs:
             pulumi.set(__self__, "email_footer_custom_text", email_footer_custom_text)
         if enforce_parent_site_user_ip_restrictions is not None:
             pulumi.set(__self__, "enforce_parent_site_user_ip_restrictions", enforce_parent_site_user_ip_restrictions)
+        if exavault_api_available is not None:
+            pulumi.set(__self__, "exavault_api_available", exavault_api_available)
         if fedramp is not None:
             pulumi.set(__self__, "fedramp", fedramp)
         if file_activity_events_enabled is not None:
@@ -485,6 +503,8 @@ class SiteArgs:
             pulumi.set(__self__, "folder_permissions_groups_only", folder_permissions_groups_only)
         if ftp_enabled is not None:
             pulumi.set(__self__, "ftp_enabled", ftp_enabled)
+        if ftp_tls_session_reuse_required is not None:
+            pulumi.set(__self__, "ftp_tls_session_reuse_required", ftp_tls_session_reuse_required)
         if group_admins_can_add_users is not None:
             pulumi.set(__self__, "group_admins_can_add_users", group_admins_can_add_users)
         if group_admins_can_bypass_user_lifecycle_rules is not None:
@@ -765,6 +785,18 @@ class SiteArgs:
         pulumi.set(self, "allow_user_level_allowed_ip_override", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowUserLevelFtpTlsSessionReuseOverride")
+    def allow_user_level_ftp_tls_session_reuse_override(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow per-user overrides of the FTP TLS session reuse requirement?
+        """
+        return pulumi.get(self, "allow_user_level_ftp_tls_session_reuse_override")
+
+    @allow_user_level_ftp_tls_session_reuse_override.setter
+    def allow_user_level_ftp_tls_session_reuse_override(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_user_level_ftp_tls_session_reuse_override", value)
+
+    @_builtins.property
     @pulumi.getter(name="allowUserLevelSslOverride")
     def allow_user_level_ssl_override(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -943,6 +975,18 @@ class SiteArgs:
     @bundle_expiration.setter
     def bundle_expiration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "bundle_expiration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bundleMaxUses")
+    def bundle_max_uses(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+        """
+        return pulumi.get(self, "bundle_max_uses")
+
+    @bundle_max_uses.setter
+    def bundle_max_uses(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "bundle_max_uses", value)
 
     @_builtins.property
     @pulumi.getter(name="bundleNotFoundMessage")
@@ -1233,6 +1277,18 @@ class SiteArgs:
         pulumi.set(self, "custom_namespace", value)
 
     @_builtins.property
+    @pulumi.getter(name="dangerouslyUseCustomDomainForTransferUrls")
+    def dangerously_use_custom_domain_for_transfer_urls(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+        """
+        return pulumi.get(self, "dangerously_use_custom_domain_for_transfer_urls")
+
+    @dangerously_use_custom_domain_for_transfer_urls.setter
+    def dangerously_use_custom_domain_for_transfer_urls(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "dangerously_use_custom_domain_for_transfer_urls", value)
+
+    @_builtins.property
     @pulumi.getter(name="davEnabled")
     def dav_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1449,6 +1505,18 @@ class SiteArgs:
         pulumi.set(self, "enforce_parent_site_user_ip_restrictions", value)
 
     @_builtins.property
+    @pulumi.getter(name="exavaultApiAvailable")
+    def exavault_api_available(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+        """
+        return pulumi.get(self, "exavault_api_available")
+
+    @exavault_api_available.setter
+    def exavault_api_available(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "exavault_api_available", value)
+
+    @_builtins.property
     @pulumi.getter
     def fedramp(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1507,6 +1575,18 @@ class SiteArgs:
     @ftp_enabled.setter
     def ftp_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ftp_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ftpTlsSessionReuseRequired")
+    def ftp_tls_session_reuse_required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+        """
+        return pulumi.get(self, "ftp_tls_session_reuse_required")
+
+    @ftp_tls_session_reuse_required.setter
+    def ftp_tls_session_reuse_required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ftp_tls_session_reuse_required", value)
 
     @_builtins.property
     @pulumi.getter(name="groupAdminsCanAddUsers")
@@ -2100,7 +2180,7 @@ class SiteArgs:
     @pulumi.getter(name="sessionExpiryMinutes")
     def session_expiry_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Session expiry in minutes
+        Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         """
         return pulumi.get(self, "session_expiry_minutes")
 
@@ -2268,7 +2348,7 @@ class SiteArgs:
     @pulumi.getter(name="smtpAddress")
     def smtp_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SMTP server hostname or IP
+        SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
         """
         return pulumi.get(self, "smtp_address")
 
@@ -2532,7 +2612,7 @@ class SiteArgs:
     @pulumi.getter(name="welcomeEmailCc")
     def welcome_email_cc(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Include this email in welcome emails if enabled
+        Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         """
         return pulumi.get(self, "welcome_email_cc")
 
@@ -2613,6 +2693,7 @@ class _SiteState:
                  allow_bundle_names: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level2fa_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_allowed_ip_override: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_level_ftp_tls_session_reuse_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_ssl_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_bypass_for_ftp_sftp_dav: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_email: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2628,6 +2709,7 @@ class _SiteState:
                  ask_about_overwrites: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_activity_notifications: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_expiration: pulumi.Input[Optional[_builtins.int]] = None,
+                 bundle_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
                  bundle_not_found_message: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_password_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_recipient_blacklist_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -2656,6 +2738,7 @@ class _SiteState:
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  currency: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_namespace: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dangerously_use_custom_domain_for_transfer_urls: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_user_root_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  days_to_retain_backups: pulumi.Input[Optional[_builtins.int]] = None,
@@ -2675,11 +2758,13 @@ class _SiteState:
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  email_footer_custom_text: pulumi.Input[Optional[_builtins.str]] = None,
                  enforce_parent_site_user_ip_restrictions: pulumi.Input[Optional[_builtins.bool]] = None,
+                 exavault_api_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  fedramp: pulumi.Input[Optional[_builtins.bool]] = None,
                  file_activity_events_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  files_com_remote_server_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  folder_permissions_groups_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  ftp_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_add_users: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_bypass_user_lifecycle_rules: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_delete_users: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2804,6 +2889,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.bool] allow_bundle_names: Are manual Bundle names allowed?
         :param pulumi.Input[_builtins.bool] allow_user_level2fa_override: Allow the site-wide two-factor authentication requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allow_user_level_allowed_ip_override: Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
+        :param pulumi.Input[_builtins.bool] allow_user_level_ftp_tls_session_reuse_override: Allow per-user overrides of the FTP TLS session reuse requirement?
         :param pulumi.Input[_builtins.bool] allow_user_level_ssl_override: Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_bypass_for_ftp_sftp_dav: Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_email: Is OTP via email two factor authentication allowed?
@@ -2819,6 +2905,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.bool] ask_about_overwrites: If false, rename conflicting files instead of asking for overwrite confirmation.  Only applies to web interface.
         :param pulumi.Input[_builtins.str] bundle_activity_notifications: Do Bundle owners receive activity notifications?
         :param pulumi.Input[_builtins.int] bundle_expiration: Site-wide Bundle expiration in days
+        :param pulumi.Input[_builtins.int] bundle_max_uses: Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
         :param pulumi.Input[_builtins.str] bundle_not_found_message: Custom error message to show when bundle is not found.
         :param pulumi.Input[_builtins.bool] bundle_password_required: Do Bundles require password protection?
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bundle_recipient_blacklist_domains: List of email domains to disallow when entering a Bundle/Inbox recipients
@@ -2847,6 +2934,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.str] created_at: Time this site was created
         :param pulumi.Input[_builtins.str] currency: Preferred currency
         :param pulumi.Input[_builtins.bool] custom_namespace: Is this site using a custom namespace for users?
+        :param pulumi.Input[_builtins.bool] dangerously_use_custom_domain_for_transfer_urls: Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
         :param pulumi.Input[_builtins.bool] dav_enabled: Is WebDAV enabled?
         :param pulumi.Input[_builtins.bool] dav_user_root_enabled: Use user FTP roots also for WebDAV?
         :param pulumi.Input[_builtins.int] days_to_retain_backups: Number of days to keep deleted files
@@ -2866,11 +2954,13 @@ class _SiteState:
         :param pulumi.Input[_builtins.str] email: Main email for this site
         :param pulumi.Input[_builtins.str] email_footer_custom_text: Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
         :param pulumi.Input[_builtins.bool] enforce_parent_site_user_ip_restrictions: Require Parent Site users entering this Child Site to match its allowed IP addresses in addition to their existing IP restrictions. Applies to all Workspaces. Defaults to false.
+        :param pulumi.Input[_builtins.bool] exavault_api_available: Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
         :param pulumi.Input[_builtins.bool] fedramp: Are FedRAMP security restrictions enabled for this site?
         :param pulumi.Input[_builtins.bool] file_activity_events_enabled: If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
         :param pulumi.Input[_builtins.bool] files_com_remote_server_enabled: Allow other Files.com sites to use this site's API keys for native Files.com Remote Server connections? Defaults to true and applies to all keys and workspaces on this site. When false, new pairings and access through existing connections are rejected without revoking keys or deleting connections. Re-enabling permits access again with usable keys. Does not disable this site's connections to other sites, ordinary API access, or Connected Sites.
         :param pulumi.Input[_builtins.bool] folder_permissions_groups_only: If true, permissions for this site must be bound to a group (not a user).
         :param pulumi.Input[_builtins.bool] ftp_enabled: Is FTP enabled?
+        :param pulumi.Input[_builtins.bool] ftp_tls_session_reuse_required: Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
         :param pulumi.Input[_builtins.bool] group_admins_can_add_users: Allow group admins to create users in their groups
         :param pulumi.Input[_builtins.bool] group_admins_can_bypass_user_lifecycle_rules: Allow group admins to exempt users in their groups from lifecycle rules
         :param pulumi.Input[_builtins.bool] group_admins_can_delete_users: Allow group admins to delete users in their groups
@@ -2937,7 +3027,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.bool] root_folder_behaviors_apply_to_workspaces: If true, supported protective behaviors at the site root also apply within named workspaces. Requires restrict*root*folder*behaviors*to*site*admins to be enabled.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_enabled: Is the S3-compatible endpoint enabled for all users and workspaces on this site? Defaults to true. When false, user and group S3 permissions do not allow access.
         :param pulumi.Input[_builtins.str] session: Current session
-        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes
+        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         :param pulumi.Input[_builtins.bool] sftp_enabled: Is SFTP enabled?
         :param pulumi.Input[_builtins.bool] sftp_finalize_partial_uploads: Finalize partial SFTP uploads from interrupted connections? Default: true.
         :param pulumi.Input[_builtins.str] sftp_host_key_type: Sftp Host Key Type
@@ -2951,7 +3041,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.str] site_header: Custom site header text for authenticated pages
         :param pulumi.Input[_builtins.str] site_public_footer: Custom site footer text for public pages
         :param pulumi.Input[_builtins.str] site_public_header: Custom site header text for public pages
-        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP
+        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
         :param pulumi.Input[_builtins.str] smtp_authentication: SMTP server authentication type
         :param pulumi.Input[_builtins.str] smtp_from: From address to use when mailing through custom SMTP
         :param pulumi.Input[_builtins.int] smtp_port: SMTP server port
@@ -2977,7 +3067,7 @@ class _SiteState:
         :param pulumi.Input[_builtins.bool] users_can_create_api_keys: Allow users to create their own API keys?
         :param pulumi.Input[_builtins.bool] users_can_create_ssh_keys: Allow users to create their own SSH keys?
         :param pulumi.Input[_builtins.str] welcome_custom_text: Custom text send in user welcome email
-        :param pulumi.Input[_builtins.str] welcome_email_cc: Include this email in welcome emails if enabled
+        :param pulumi.Input[_builtins.str] welcome_email_cc: Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         :param pulumi.Input[_builtins.bool] welcome_email_enabled: Will the welcome email be sent to new users?
         :param pulumi.Input[_builtins.str] welcome_email_subject: Include this email subject in welcome emails if enabled
         :param pulumi.Input[_builtins.str] welcome_screen: Does the welcome screen appear?
@@ -3002,6 +3092,8 @@ class _SiteState:
             pulumi.set(__self__, "allow_user_level2fa_override", allow_user_level2fa_override)
         if allow_user_level_allowed_ip_override is not None:
             pulumi.set(__self__, "allow_user_level_allowed_ip_override", allow_user_level_allowed_ip_override)
+        if allow_user_level_ftp_tls_session_reuse_override is not None:
+            pulumi.set(__self__, "allow_user_level_ftp_tls_session_reuse_override", allow_user_level_ftp_tls_session_reuse_override)
         if allow_user_level_ssl_override is not None:
             pulumi.set(__self__, "allow_user_level_ssl_override", allow_user_level_ssl_override)
         if allowed2fa_method_bypass_for_ftp_sftp_dav is not None:
@@ -3032,6 +3124,8 @@ class _SiteState:
             pulumi.set(__self__, "bundle_activity_notifications", bundle_activity_notifications)
         if bundle_expiration is not None:
             pulumi.set(__self__, "bundle_expiration", bundle_expiration)
+        if bundle_max_uses is not None:
+            pulumi.set(__self__, "bundle_max_uses", bundle_max_uses)
         if bundle_not_found_message is not None:
             pulumi.set(__self__, "bundle_not_found_message", bundle_not_found_message)
         if bundle_password_required is not None:
@@ -3088,6 +3182,8 @@ class _SiteState:
             pulumi.set(__self__, "currency", currency)
         if custom_namespace is not None:
             pulumi.set(__self__, "custom_namespace", custom_namespace)
+        if dangerously_use_custom_domain_for_transfer_urls is not None:
+            pulumi.set(__self__, "dangerously_use_custom_domain_for_transfer_urls", dangerously_use_custom_domain_for_transfer_urls)
         if dav_enabled is not None:
             pulumi.set(__self__, "dav_enabled", dav_enabled)
         if dav_user_root_enabled is not None:
@@ -3126,6 +3222,8 @@ class _SiteState:
             pulumi.set(__self__, "email_footer_custom_text", email_footer_custom_text)
         if enforce_parent_site_user_ip_restrictions is not None:
             pulumi.set(__self__, "enforce_parent_site_user_ip_restrictions", enforce_parent_site_user_ip_restrictions)
+        if exavault_api_available is not None:
+            pulumi.set(__self__, "exavault_api_available", exavault_api_available)
         if fedramp is not None:
             pulumi.set(__self__, "fedramp", fedramp)
         if file_activity_events_enabled is not None:
@@ -3136,6 +3234,8 @@ class _SiteState:
             pulumi.set(__self__, "folder_permissions_groups_only", folder_permissions_groups_only)
         if ftp_enabled is not None:
             pulumi.set(__self__, "ftp_enabled", ftp_enabled)
+        if ftp_tls_session_reuse_required is not None:
+            pulumi.set(__self__, "ftp_tls_session_reuse_required", ftp_tls_session_reuse_required)
         if group_admins_can_add_users is not None:
             pulumi.set(__self__, "group_admins_can_add_users", group_admins_can_add_users)
         if group_admins_can_bypass_user_lifecycle_rules is not None:
@@ -3470,6 +3570,18 @@ class _SiteState:
         pulumi.set(self, "allow_user_level_allowed_ip_override", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowUserLevelFtpTlsSessionReuseOverride")
+    def allow_user_level_ftp_tls_session_reuse_override(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow per-user overrides of the FTP TLS session reuse requirement?
+        """
+        return pulumi.get(self, "allow_user_level_ftp_tls_session_reuse_override")
+
+    @allow_user_level_ftp_tls_session_reuse_override.setter
+    def allow_user_level_ftp_tls_session_reuse_override(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_user_level_ftp_tls_session_reuse_override", value)
+
+    @_builtins.property
     @pulumi.getter(name="allowUserLevelSslOverride")
     def allow_user_level_ssl_override(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -3648,6 +3760,18 @@ class _SiteState:
     @bundle_expiration.setter
     def bundle_expiration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "bundle_expiration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bundleMaxUses")
+    def bundle_max_uses(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+        """
+        return pulumi.get(self, "bundle_max_uses")
+
+    @bundle_max_uses.setter
+    def bundle_max_uses(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "bundle_max_uses", value)
 
     @_builtins.property
     @pulumi.getter(name="bundleNotFoundMessage")
@@ -3986,6 +4110,18 @@ class _SiteState:
         pulumi.set(self, "custom_namespace", value)
 
     @_builtins.property
+    @pulumi.getter(name="dangerouslyUseCustomDomainForTransferUrls")
+    def dangerously_use_custom_domain_for_transfer_urls(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+        """
+        return pulumi.get(self, "dangerously_use_custom_domain_for_transfer_urls")
+
+    @dangerously_use_custom_domain_for_transfer_urls.setter
+    def dangerously_use_custom_domain_for_transfer_urls(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "dangerously_use_custom_domain_for_transfer_urls", value)
+
+    @_builtins.property
     @pulumi.getter(name="davEnabled")
     def dav_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -4214,6 +4350,18 @@ class _SiteState:
         pulumi.set(self, "enforce_parent_site_user_ip_restrictions", value)
 
     @_builtins.property
+    @pulumi.getter(name="exavaultApiAvailable")
+    def exavault_api_available(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+        """
+        return pulumi.get(self, "exavault_api_available")
+
+    @exavault_api_available.setter
+    def exavault_api_available(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "exavault_api_available", value)
+
+    @_builtins.property
     @pulumi.getter
     def fedramp(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -4272,6 +4420,18 @@ class _SiteState:
     @ftp_enabled.setter
     def ftp_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ftp_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ftpTlsSessionReuseRequired")
+    def ftp_tls_session_reuse_required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+        """
+        return pulumi.get(self, "ftp_tls_session_reuse_required")
+
+    @ftp_tls_session_reuse_required.setter
+    def ftp_tls_session_reuse_required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ftp_tls_session_reuse_required", value)
 
     @_builtins.property
     @pulumi.getter(name="groupAdminsCanAddUsers")
@@ -5069,7 +5229,7 @@ class _SiteState:
     @pulumi.getter(name="sessionExpiryMinutes")
     def session_expiry_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Session expiry in minutes
+        Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         """
         return pulumi.get(self, "session_expiry_minutes")
 
@@ -5237,7 +5397,7 @@ class _SiteState:
     @pulumi.getter(name="smtpAddress")
     def smtp_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SMTP server hostname or IP
+        SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
         """
         return pulumi.get(self, "smtp_address")
 
@@ -5549,7 +5709,7 @@ class _SiteState:
     @pulumi.getter(name="welcomeEmailCc")
     def welcome_email_cc(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Include this email in welcome emails if enabled
+        Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         """
         return pulumi.get(self, "welcome_email_cc")
 
@@ -5632,6 +5792,7 @@ class Site(pulumi.CustomResource):
                  allow_bundle_names: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level2fa_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_allowed_ip_override: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_level_ftp_tls_session_reuse_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_ssl_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_bypass_for_ftp_sftp_dav: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_email: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -5647,6 +5808,7 @@ class Site(pulumi.CustomResource):
                  ask_about_overwrites: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_activity_notifications: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_expiration: pulumi.Input[Optional[_builtins.int]] = None,
+                 bundle_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
                  bundle_not_found_message: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_password_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_recipient_blacklist_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -5671,6 +5833,7 @@ class Site(pulumi.CustomResource):
                  color2_top: pulumi.Input[Optional[_builtins.str]] = None,
                  color2_top_text: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_namespace: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dangerously_use_custom_domain_for_transfer_urls: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_user_root_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  days_to_retain_backups: pulumi.Input[Optional[_builtins.int]] = None,
@@ -5689,11 +5852,13 @@ class Site(pulumi.CustomResource):
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  email_footer_custom_text: pulumi.Input[Optional[_builtins.str]] = None,
                  enforce_parent_site_user_ip_restrictions: pulumi.Input[Optional[_builtins.bool]] = None,
+                 exavault_api_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  fedramp: pulumi.Input[Optional[_builtins.bool]] = None,
                  file_activity_events_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  files_com_remote_server_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  folder_permissions_groups_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  ftp_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_add_users: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_bypass_user_lifecycle_rules: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_delete_users: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -5808,6 +5973,8 @@ class Site(pulumi.CustomResource):
             reply_to_email="jane.doe@files.com",
             allow_bundle_names=False,
             bundle_expiration=1,
+            bundle_max_uses=1,
+            dangerously_use_custom_domain_for_transfer_urls=False,
             welcome_email_enabled=False,
             ask_about_overwrites=False,
             show_request_access_link=False,
@@ -5860,6 +6027,7 @@ class Site(pulumi.CustomResource):
             session_expiry_minutes=1,
             legacy_pairing_enabled=False,
             ssl_required=False,
+            ftp_tls_session_reuse_required=False,
             sftp_insecure_ciphers=False,
             sftp_insecure_diffie_hellman=False,
             disable_files_certificate_generation=False,
@@ -5874,6 +6042,7 @@ class Site(pulumi.CustomResource):
             allow_user_level2fa_override=False,
             allow_user_level_allowed_ip_override=False,
             allow_user_level_ssl_override=False,
+            allow_user_level_ftp_tls_session_reuse_override=False,
             enforce_parent_site_user_ip_restrictions=False,
             disallowed_countries="US,DE",
             days_to_retain_backups=1,
@@ -5920,6 +6089,7 @@ class Site(pulumi.CustomResource):
             users_can_create_api_keys=False,
             users_can_create_ssh_keys=False,
             show_user_notifications_log_in_link=False,
+            exavault_api_available=False,
             sftp_host_key_type="default",
             active_sftp_host_key_id=1,
             active_sftp_host_key_ids=[1],
@@ -5996,6 +6166,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_bundle_names: Are manual Bundle names allowed?
         :param pulumi.Input[_builtins.bool] allow_user_level2fa_override: Allow the site-wide two-factor authentication requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allow_user_level_allowed_ip_override: Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
+        :param pulumi.Input[_builtins.bool] allow_user_level_ftp_tls_session_reuse_override: Allow per-user overrides of the FTP TLS session reuse requirement?
         :param pulumi.Input[_builtins.bool] allow_user_level_ssl_override: Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_bypass_for_ftp_sftp_dav: Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_email: Is OTP via email two factor authentication allowed?
@@ -6011,6 +6182,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ask_about_overwrites: If false, rename conflicting files instead of asking for overwrite confirmation.  Only applies to web interface.
         :param pulumi.Input[_builtins.str] bundle_activity_notifications: Do Bundle owners receive activity notifications?
         :param pulumi.Input[_builtins.int] bundle_expiration: Site-wide Bundle expiration in days
+        :param pulumi.Input[_builtins.int] bundle_max_uses: Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
         :param pulumi.Input[_builtins.str] bundle_not_found_message: Custom error message to show when bundle is not found.
         :param pulumi.Input[_builtins.bool] bundle_password_required: Do Bundles require password protection?
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bundle_recipient_blacklist_domains: List of email domains to disallow when entering a Bundle/Inbox recipients
@@ -6035,6 +6207,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] color2_top: Top bar background color
         :param pulumi.Input[_builtins.str] color2_top_text: Top bar text color
         :param pulumi.Input[_builtins.bool] custom_namespace: Is this site using a custom namespace for users?
+        :param pulumi.Input[_builtins.bool] dangerously_use_custom_domain_for_transfer_urls: Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
         :param pulumi.Input[_builtins.bool] dav_enabled: Is WebDAV enabled?
         :param pulumi.Input[_builtins.bool] dav_user_root_enabled: Use user FTP roots also for WebDAV?
         :param pulumi.Input[_builtins.int] days_to_retain_backups: Number of days to keep deleted files
@@ -6053,11 +6226,13 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] email: Main email for this site
         :param pulumi.Input[_builtins.str] email_footer_custom_text: Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
         :param pulumi.Input[_builtins.bool] enforce_parent_site_user_ip_restrictions: Require Parent Site users entering this Child Site to match its allowed IP addresses in addition to their existing IP restrictions. Applies to all Workspaces. Defaults to false.
+        :param pulumi.Input[_builtins.bool] exavault_api_available: Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
         :param pulumi.Input[_builtins.bool] fedramp: Are FedRAMP security restrictions enabled for this site?
         :param pulumi.Input[_builtins.bool] file_activity_events_enabled: If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
         :param pulumi.Input[_builtins.bool] files_com_remote_server_enabled: Allow other Files.com sites to use this site's API keys for native Files.com Remote Server connections? Defaults to true and applies to all keys and workspaces on this site. When false, new pairings and access through existing connections are rejected without revoking keys or deleting connections. Re-enabling permits access again with usable keys. Does not disable this site's connections to other sites, ordinary API access, or Connected Sites.
         :param pulumi.Input[_builtins.bool] folder_permissions_groups_only: If true, permissions for this site must be bound to a group (not a user).
         :param pulumi.Input[_builtins.bool] ftp_enabled: Is FTP enabled?
+        :param pulumi.Input[_builtins.bool] ftp_tls_session_reuse_required: Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
         :param pulumi.Input[_builtins.bool] group_admins_can_add_users: Allow group admins to create users in their groups
         :param pulumi.Input[_builtins.bool] group_admins_can_bypass_user_lifecycle_rules: Allow group admins to exempt users in their groups from lifecycle rules
         :param pulumi.Input[_builtins.bool] group_admins_can_delete_users: Allow group admins to delete users in their groups
@@ -6107,7 +6282,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] revoke_bundle_access_on_disable_or_delete: Auto-removes bundles for disabled/deleted users and enforces bundle expiry within user access period.
         :param pulumi.Input[_builtins.bool] root_folder_behaviors_apply_to_workspaces: If true, supported protective behaviors at the site root also apply within named workspaces. Requires restrict*root*folder*behaviors*to*site*admins to be enabled.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_enabled: Is the S3-compatible endpoint enabled for all users and workspaces on this site? Defaults to true. When false, user and group S3 permissions do not allow access.
-        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes
+        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         :param pulumi.Input[_builtins.bool] sftp_enabled: Is SFTP enabled?
         :param pulumi.Input[_builtins.bool] sftp_finalize_partial_uploads: Finalize partial SFTP uploads from interrupted connections? Default: true.
         :param pulumi.Input[_builtins.str] sftp_host_key_type: Sftp Host Key Type
@@ -6121,7 +6296,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] site_header: Custom site header text for authenticated pages
         :param pulumi.Input[_builtins.str] site_public_footer: Custom site footer text for public pages
         :param pulumi.Input[_builtins.str] site_public_header: Custom site header text for public pages
-        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP
+        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
         :param pulumi.Input[_builtins.str] smtp_authentication: SMTP server authentication type
         :param pulumi.Input[_builtins.str] smtp_from: From address to use when mailing through custom SMTP
         :param pulumi.Input[_builtins.int] smtp_port: SMTP server port
@@ -6143,7 +6318,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] users_can_create_api_keys: Allow users to create their own API keys?
         :param pulumi.Input[_builtins.bool] users_can_create_ssh_keys: Allow users to create their own SSH keys?
         :param pulumi.Input[_builtins.str] welcome_custom_text: Custom text send in user welcome email
-        :param pulumi.Input[_builtins.str] welcome_email_cc: Include this email in welcome emails if enabled
+        :param pulumi.Input[_builtins.str] welcome_email_cc: Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         :param pulumi.Input[_builtins.bool] welcome_email_enabled: Will the welcome email be sent to new users?
         :param pulumi.Input[_builtins.str] welcome_email_subject: Include this email subject in welcome emails if enabled
         :param pulumi.Input[_builtins.str] welcome_screen: Does the welcome screen appear?
@@ -6178,6 +6353,8 @@ class Site(pulumi.CustomResource):
             reply_to_email="jane.doe@files.com",
             allow_bundle_names=False,
             bundle_expiration=1,
+            bundle_max_uses=1,
+            dangerously_use_custom_domain_for_transfer_urls=False,
             welcome_email_enabled=False,
             ask_about_overwrites=False,
             show_request_access_link=False,
@@ -6230,6 +6407,7 @@ class Site(pulumi.CustomResource):
             session_expiry_minutes=1,
             legacy_pairing_enabled=False,
             ssl_required=False,
+            ftp_tls_session_reuse_required=False,
             sftp_insecure_ciphers=False,
             sftp_insecure_diffie_hellman=False,
             disable_files_certificate_generation=False,
@@ -6244,6 +6422,7 @@ class Site(pulumi.CustomResource):
             allow_user_level2fa_override=False,
             allow_user_level_allowed_ip_override=False,
             allow_user_level_ssl_override=False,
+            allow_user_level_ftp_tls_session_reuse_override=False,
             enforce_parent_site_user_ip_restrictions=False,
             disallowed_countries="US,DE",
             days_to_retain_backups=1,
@@ -6290,6 +6469,7 @@ class Site(pulumi.CustomResource):
             users_can_create_api_keys=False,
             users_can_create_ssh_keys=False,
             show_user_notifications_log_in_link=False,
+            exavault_api_available=False,
             sftp_host_key_type="default",
             active_sftp_host_key_id=1,
             active_sftp_host_key_ids=[1],
@@ -6379,6 +6559,7 @@ class Site(pulumi.CustomResource):
                  allow_bundle_names: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level2fa_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_allowed_ip_override: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_user_level_ftp_tls_session_reuse_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_user_level_ssl_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_bypass_for_ftp_sftp_dav: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed2fa_method_email: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -6394,6 +6575,7 @@ class Site(pulumi.CustomResource):
                  ask_about_overwrites: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_activity_notifications: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_expiration: pulumi.Input[Optional[_builtins.int]] = None,
+                 bundle_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
                  bundle_not_found_message: pulumi.Input[Optional[_builtins.str]] = None,
                  bundle_password_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  bundle_recipient_blacklist_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -6418,6 +6600,7 @@ class Site(pulumi.CustomResource):
                  color2_top: pulumi.Input[Optional[_builtins.str]] = None,
                  color2_top_text: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_namespace: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dangerously_use_custom_domain_for_transfer_urls: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dav_user_root_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  days_to_retain_backups: pulumi.Input[Optional[_builtins.int]] = None,
@@ -6436,11 +6619,13 @@ class Site(pulumi.CustomResource):
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  email_footer_custom_text: pulumi.Input[Optional[_builtins.str]] = None,
                  enforce_parent_site_user_ip_restrictions: pulumi.Input[Optional[_builtins.bool]] = None,
+                 exavault_api_available: pulumi.Input[Optional[_builtins.bool]] = None,
                  fedramp: pulumi.Input[Optional[_builtins.bool]] = None,
                  file_activity_events_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  files_com_remote_server_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  folder_permissions_groups_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  ftp_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_add_users: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_bypass_user_lifecycle_rules: pulumi.Input[Optional[_builtins.bool]] = None,
                  group_admins_can_delete_users: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -6549,6 +6734,7 @@ class Site(pulumi.CustomResource):
             __props__.__dict__["allow_bundle_names"] = allow_bundle_names
             __props__.__dict__["allow_user_level2fa_override"] = allow_user_level2fa_override
             __props__.__dict__["allow_user_level_allowed_ip_override"] = allow_user_level_allowed_ip_override
+            __props__.__dict__["allow_user_level_ftp_tls_session_reuse_override"] = allow_user_level_ftp_tls_session_reuse_override
             __props__.__dict__["allow_user_level_ssl_override"] = allow_user_level_ssl_override
             __props__.__dict__["allowed2fa_method_bypass_for_ftp_sftp_dav"] = allowed2fa_method_bypass_for_ftp_sftp_dav
             __props__.__dict__["allowed2fa_method_email"] = allowed2fa_method_email
@@ -6564,6 +6750,7 @@ class Site(pulumi.CustomResource):
             __props__.__dict__["ask_about_overwrites"] = ask_about_overwrites
             __props__.__dict__["bundle_activity_notifications"] = bundle_activity_notifications
             __props__.__dict__["bundle_expiration"] = bundle_expiration
+            __props__.__dict__["bundle_max_uses"] = bundle_max_uses
             __props__.__dict__["bundle_not_found_message"] = bundle_not_found_message
             __props__.__dict__["bundle_password_required"] = bundle_password_required
             __props__.__dict__["bundle_recipient_blacklist_domains"] = bundle_recipient_blacklist_domains
@@ -6588,6 +6775,7 @@ class Site(pulumi.CustomResource):
             __props__.__dict__["color2_top"] = color2_top
             __props__.__dict__["color2_top_text"] = color2_top_text
             __props__.__dict__["custom_namespace"] = custom_namespace
+            __props__.__dict__["dangerously_use_custom_domain_for_transfer_urls"] = dangerously_use_custom_domain_for_transfer_urls
             __props__.__dict__["dav_enabled"] = dav_enabled
             __props__.__dict__["dav_user_root_enabled"] = dav_user_root_enabled
             __props__.__dict__["days_to_retain_backups"] = days_to_retain_backups
@@ -6606,11 +6794,13 @@ class Site(pulumi.CustomResource):
             __props__.__dict__["email"] = email
             __props__.__dict__["email_footer_custom_text"] = email_footer_custom_text
             __props__.__dict__["enforce_parent_site_user_ip_restrictions"] = enforce_parent_site_user_ip_restrictions
+            __props__.__dict__["exavault_api_available"] = exavault_api_available
             __props__.__dict__["fedramp"] = fedramp
             __props__.__dict__["file_activity_events_enabled"] = file_activity_events_enabled
             __props__.__dict__["files_com_remote_server_enabled"] = files_com_remote_server_enabled
             __props__.__dict__["folder_permissions_groups_only"] = folder_permissions_groups_only
             __props__.__dict__["ftp_enabled"] = ftp_enabled
+            __props__.__dict__["ftp_tls_session_reuse_required"] = ftp_tls_session_reuse_required
             __props__.__dict__["group_admins_can_add_users"] = group_admins_can_add_users
             __props__.__dict__["group_admins_can_bypass_user_lifecycle_rules"] = group_admins_can_bypass_user_lifecycle_rules
             __props__.__dict__["group_admins_can_delete_users"] = group_admins_can_delete_users
@@ -6748,6 +6938,7 @@ class Site(pulumi.CustomResource):
             allow_bundle_names: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_level2fa_override: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_level_allowed_ip_override: pulumi.Input[Optional[_builtins.bool]] = None,
+            allow_user_level_ftp_tls_session_reuse_override: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_level_ssl_override: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed2fa_method_bypass_for_ftp_sftp_dav: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed2fa_method_email: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -6763,6 +6954,7 @@ class Site(pulumi.CustomResource):
             ask_about_overwrites: pulumi.Input[Optional[_builtins.bool]] = None,
             bundle_activity_notifications: pulumi.Input[Optional[_builtins.str]] = None,
             bundle_expiration: pulumi.Input[Optional[_builtins.int]] = None,
+            bundle_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
             bundle_not_found_message: pulumi.Input[Optional[_builtins.str]] = None,
             bundle_password_required: pulumi.Input[Optional[_builtins.bool]] = None,
             bundle_recipient_blacklist_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -6791,6 +6983,7 @@ class Site(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             currency: pulumi.Input[Optional[_builtins.str]] = None,
             custom_namespace: pulumi.Input[Optional[_builtins.bool]] = None,
+            dangerously_use_custom_domain_for_transfer_urls: pulumi.Input[Optional[_builtins.bool]] = None,
             dav_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             dav_user_root_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             days_to_retain_backups: pulumi.Input[Optional[_builtins.int]] = None,
@@ -6810,11 +7003,13 @@ class Site(pulumi.CustomResource):
             email: pulumi.Input[Optional[_builtins.str]] = None,
             email_footer_custom_text: pulumi.Input[Optional[_builtins.str]] = None,
             enforce_parent_site_user_ip_restrictions: pulumi.Input[Optional[_builtins.bool]] = None,
+            exavault_api_available: pulumi.Input[Optional[_builtins.bool]] = None,
             fedramp: pulumi.Input[Optional[_builtins.bool]] = None,
             file_activity_events_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             files_com_remote_server_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             folder_permissions_groups_only: pulumi.Input[Optional[_builtins.bool]] = None,
             ftp_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.bool]] = None,
             group_admins_can_add_users: pulumi.Input[Optional[_builtins.bool]] = None,
             group_admins_can_bypass_user_lifecycle_rules: pulumi.Input[Optional[_builtins.bool]] = None,
             group_admins_can_delete_users: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -6943,6 +7138,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_bundle_names: Are manual Bundle names allowed?
         :param pulumi.Input[_builtins.bool] allow_user_level2fa_override: Allow the site-wide two-factor authentication requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allow_user_level_allowed_ip_override: Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
+        :param pulumi.Input[_builtins.bool] allow_user_level_ftp_tls_session_reuse_override: Allow per-user overrides of the FTP TLS session reuse requirement?
         :param pulumi.Input[_builtins.bool] allow_user_level_ssl_override: Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_bypass_for_ftp_sftp_dav: Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
         :param pulumi.Input[_builtins.bool] allowed2fa_method_email: Is OTP via email two factor authentication allowed?
@@ -6958,6 +7154,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ask_about_overwrites: If false, rename conflicting files instead of asking for overwrite confirmation.  Only applies to web interface.
         :param pulumi.Input[_builtins.str] bundle_activity_notifications: Do Bundle owners receive activity notifications?
         :param pulumi.Input[_builtins.int] bundle_expiration: Site-wide Bundle expiration in days
+        :param pulumi.Input[_builtins.int] bundle_max_uses: Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
         :param pulumi.Input[_builtins.str] bundle_not_found_message: Custom error message to show when bundle is not found.
         :param pulumi.Input[_builtins.bool] bundle_password_required: Do Bundles require password protection?
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bundle_recipient_blacklist_domains: List of email domains to disallow when entering a Bundle/Inbox recipients
@@ -6986,6 +7183,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: Time this site was created
         :param pulumi.Input[_builtins.str] currency: Preferred currency
         :param pulumi.Input[_builtins.bool] custom_namespace: Is this site using a custom namespace for users?
+        :param pulumi.Input[_builtins.bool] dangerously_use_custom_domain_for_transfer_urls: Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
         :param pulumi.Input[_builtins.bool] dav_enabled: Is WebDAV enabled?
         :param pulumi.Input[_builtins.bool] dav_user_root_enabled: Use user FTP roots also for WebDAV?
         :param pulumi.Input[_builtins.int] days_to_retain_backups: Number of days to keep deleted files
@@ -7005,11 +7203,13 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] email: Main email for this site
         :param pulumi.Input[_builtins.str] email_footer_custom_text: Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
         :param pulumi.Input[_builtins.bool] enforce_parent_site_user_ip_restrictions: Require Parent Site users entering this Child Site to match its allowed IP addresses in addition to their existing IP restrictions. Applies to all Workspaces. Defaults to false.
+        :param pulumi.Input[_builtins.bool] exavault_api_available: Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
         :param pulumi.Input[_builtins.bool] fedramp: Are FedRAMP security restrictions enabled for this site?
         :param pulumi.Input[_builtins.bool] file_activity_events_enabled: If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
         :param pulumi.Input[_builtins.bool] files_com_remote_server_enabled: Allow other Files.com sites to use this site's API keys for native Files.com Remote Server connections? Defaults to true and applies to all keys and workspaces on this site. When false, new pairings and access through existing connections are rejected without revoking keys or deleting connections. Re-enabling permits access again with usable keys. Does not disable this site's connections to other sites, ordinary API access, or Connected Sites.
         :param pulumi.Input[_builtins.bool] folder_permissions_groups_only: If true, permissions for this site must be bound to a group (not a user).
         :param pulumi.Input[_builtins.bool] ftp_enabled: Is FTP enabled?
+        :param pulumi.Input[_builtins.bool] ftp_tls_session_reuse_required: Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
         :param pulumi.Input[_builtins.bool] group_admins_can_add_users: Allow group admins to create users in their groups
         :param pulumi.Input[_builtins.bool] group_admins_can_bypass_user_lifecycle_rules: Allow group admins to exempt users in their groups from lifecycle rules
         :param pulumi.Input[_builtins.bool] group_admins_can_delete_users: Allow group admins to delete users in their groups
@@ -7076,7 +7276,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] root_folder_behaviors_apply_to_workspaces: If true, supported protective behaviors at the site root also apply within named workspaces. Requires restrict*root*folder*behaviors*to*site*admins to be enabled.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_enabled: Is the S3-compatible endpoint enabled for all users and workspaces on this site? Defaults to true. When false, user and group S3 permissions do not allow access.
         :param pulumi.Input[_builtins.str] session: Current session
-        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes
+        :param pulumi.Input[_builtins.int] session_expiry_minutes: Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         :param pulumi.Input[_builtins.bool] sftp_enabled: Is SFTP enabled?
         :param pulumi.Input[_builtins.bool] sftp_finalize_partial_uploads: Finalize partial SFTP uploads from interrupted connections? Default: true.
         :param pulumi.Input[_builtins.str] sftp_host_key_type: Sftp Host Key Type
@@ -7090,7 +7290,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] site_header: Custom site header text for authenticated pages
         :param pulumi.Input[_builtins.str] site_public_footer: Custom site footer text for public pages
         :param pulumi.Input[_builtins.str] site_public_header: Custom site header text for public pages
-        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP
+        :param pulumi.Input[_builtins.str] smtp_address: SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
         :param pulumi.Input[_builtins.str] smtp_authentication: SMTP server authentication type
         :param pulumi.Input[_builtins.str] smtp_from: From address to use when mailing through custom SMTP
         :param pulumi.Input[_builtins.int] smtp_port: SMTP server port
@@ -7116,7 +7316,7 @@ class Site(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] users_can_create_api_keys: Allow users to create their own API keys?
         :param pulumi.Input[_builtins.bool] users_can_create_ssh_keys: Allow users to create their own SSH keys?
         :param pulumi.Input[_builtins.str] welcome_custom_text: Custom text send in user welcome email
-        :param pulumi.Input[_builtins.str] welcome_email_cc: Include this email in welcome emails if enabled
+        :param pulumi.Input[_builtins.str] welcome_email_cc: Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         :param pulumi.Input[_builtins.bool] welcome_email_enabled: Will the welcome email be sent to new users?
         :param pulumi.Input[_builtins.str] welcome_email_subject: Include this email subject in welcome emails if enabled
         :param pulumi.Input[_builtins.str] welcome_screen: Does the welcome screen appear?
@@ -7136,6 +7336,7 @@ class Site(pulumi.CustomResource):
         __props__.__dict__["allow_bundle_names"] = allow_bundle_names
         __props__.__dict__["allow_user_level2fa_override"] = allow_user_level2fa_override
         __props__.__dict__["allow_user_level_allowed_ip_override"] = allow_user_level_allowed_ip_override
+        __props__.__dict__["allow_user_level_ftp_tls_session_reuse_override"] = allow_user_level_ftp_tls_session_reuse_override
         __props__.__dict__["allow_user_level_ssl_override"] = allow_user_level_ssl_override
         __props__.__dict__["allowed2fa_method_bypass_for_ftp_sftp_dav"] = allowed2fa_method_bypass_for_ftp_sftp_dav
         __props__.__dict__["allowed2fa_method_email"] = allowed2fa_method_email
@@ -7151,6 +7352,7 @@ class Site(pulumi.CustomResource):
         __props__.__dict__["ask_about_overwrites"] = ask_about_overwrites
         __props__.__dict__["bundle_activity_notifications"] = bundle_activity_notifications
         __props__.__dict__["bundle_expiration"] = bundle_expiration
+        __props__.__dict__["bundle_max_uses"] = bundle_max_uses
         __props__.__dict__["bundle_not_found_message"] = bundle_not_found_message
         __props__.__dict__["bundle_password_required"] = bundle_password_required
         __props__.__dict__["bundle_recipient_blacklist_domains"] = bundle_recipient_blacklist_domains
@@ -7179,6 +7381,7 @@ class Site(pulumi.CustomResource):
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["currency"] = currency
         __props__.__dict__["custom_namespace"] = custom_namespace
+        __props__.__dict__["dangerously_use_custom_domain_for_transfer_urls"] = dangerously_use_custom_domain_for_transfer_urls
         __props__.__dict__["dav_enabled"] = dav_enabled
         __props__.__dict__["dav_user_root_enabled"] = dav_user_root_enabled
         __props__.__dict__["days_to_retain_backups"] = days_to_retain_backups
@@ -7198,11 +7401,13 @@ class Site(pulumi.CustomResource):
         __props__.__dict__["email"] = email
         __props__.__dict__["email_footer_custom_text"] = email_footer_custom_text
         __props__.__dict__["enforce_parent_site_user_ip_restrictions"] = enforce_parent_site_user_ip_restrictions
+        __props__.__dict__["exavault_api_available"] = exavault_api_available
         __props__.__dict__["fedramp"] = fedramp
         __props__.__dict__["file_activity_events_enabled"] = file_activity_events_enabled
         __props__.__dict__["files_com_remote_server_enabled"] = files_com_remote_server_enabled
         __props__.__dict__["folder_permissions_groups_only"] = folder_permissions_groups_only
         __props__.__dict__["ftp_enabled"] = ftp_enabled
+        __props__.__dict__["ftp_tls_session_reuse_required"] = ftp_tls_session_reuse_required
         __props__.__dict__["group_admins_can_add_users"] = group_admins_can_add_users
         __props__.__dict__["group_admins_can_bypass_user_lifecycle_rules"] = group_admins_can_bypass_user_lifecycle_rules
         __props__.__dict__["group_admins_can_delete_users"] = group_admins_can_delete_users
@@ -7329,6 +7534,7 @@ class Site(pulumi.CustomResource):
             allow_bundle_names: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_level2fa_override: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_level_allowed_ip_override: pulumi.Input[Optional[_builtins.bool]] = None,
+            allow_user_level_ftp_tls_session_reuse_override: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_user_level_ssl_override: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed2fa_method_bypass_for_ftp_sftp_dav: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed2fa_method_email: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -7344,6 +7550,7 @@ class Site(pulumi.CustomResource):
             ask_about_overwrites: pulumi.Input[Optional[_builtins.bool]] = None,
             bundle_activity_notifications: pulumi.Input[Optional[_builtins.str]] = None,
             bundle_expiration: pulumi.Input[Optional[_builtins.int]] = None,
+            bundle_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
             bundle_not_found_message: pulumi.Input[Optional[_builtins.str]] = None,
             bundle_password_required: pulumi.Input[Optional[_builtins.bool]] = None,
             bundle_recipient_blacklist_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -7372,6 +7579,7 @@ class Site(pulumi.CustomResource):
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             currency: pulumi.Input[Optional[_builtins.str]] = None,
             custom_namespace: pulumi.Input[Optional[_builtins.bool]] = None,
+            dangerously_use_custom_domain_for_transfer_urls: pulumi.Input[Optional[_builtins.bool]] = None,
             dav_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             dav_user_root_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             days_to_retain_backups: pulumi.Input[Optional[_builtins.int]] = None,
@@ -7391,11 +7599,13 @@ class Site(pulumi.CustomResource):
             email: pulumi.Input[Optional[_builtins.str]] = None,
             email_footer_custom_text: pulumi.Input[Optional[_builtins.str]] = None,
             enforce_parent_site_user_ip_restrictions: pulumi.Input[Optional[_builtins.bool]] = None,
+            exavault_api_available: pulumi.Input[Optional[_builtins.bool]] = None,
             fedramp: pulumi.Input[Optional[_builtins.bool]] = None,
             file_activity_events_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             files_com_remote_server_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             folder_permissions_groups_only: pulumi.Input[Optional[_builtins.bool]] = None,
             ftp_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            ftp_tls_session_reuse_required: pulumi.Input[Optional[_builtins.bool]] = None,
             group_admins_can_add_users: pulumi.Input[Optional[_builtins.bool]] = None,
             group_admins_can_bypass_user_lifecycle_rules: pulumi.Input[Optional[_builtins.bool]] = None,
             group_admins_can_delete_users: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -7518,6 +7728,7 @@ class Site(pulumi.CustomResource):
         __props__["allowBundleNames"] = allow_bundle_names
         __props__["allowUserLevel2faOverride"] = allow_user_level2fa_override
         __props__["allowUserLevelAllowedIpOverride"] = allow_user_level_allowed_ip_override
+        __props__["allowUserLevelFtpTlsSessionReuseOverride"] = allow_user_level_ftp_tls_session_reuse_override
         __props__["allowUserLevelSslOverride"] = allow_user_level_ssl_override
         __props__["allowed2faMethodBypassForFtpSftpDav"] = allowed2fa_method_bypass_for_ftp_sftp_dav
         __props__["allowed2faMethodEmail"] = allowed2fa_method_email
@@ -7533,6 +7744,7 @@ class Site(pulumi.CustomResource):
         __props__["askAboutOverwrites"] = ask_about_overwrites
         __props__["bundleActivityNotifications"] = bundle_activity_notifications
         __props__["bundleExpiration"] = bundle_expiration
+        __props__["bundleMaxUses"] = bundle_max_uses
         __props__["bundleNotFoundMessage"] = bundle_not_found_message
         __props__["bundlePasswordRequired"] = bundle_password_required
         __props__["bundleRecipientBlacklistDomains"] = bundle_recipient_blacklist_domains
@@ -7561,6 +7773,7 @@ class Site(pulumi.CustomResource):
         __props__["createdAt"] = created_at
         __props__["currency"] = currency
         __props__["customNamespace"] = custom_namespace
+        __props__["dangerouslyUseCustomDomainForTransferUrls"] = dangerously_use_custom_domain_for_transfer_urls
         __props__["davEnabled"] = dav_enabled
         __props__["davUserRootEnabled"] = dav_user_root_enabled
         __props__["daysToRetainBackups"] = days_to_retain_backups
@@ -7580,11 +7793,13 @@ class Site(pulumi.CustomResource):
         __props__["email"] = email
         __props__["emailFooterCustomText"] = email_footer_custom_text
         __props__["enforceParentSiteUserIpRestrictions"] = enforce_parent_site_user_ip_restrictions
+        __props__["exavaultApiAvailable"] = exavault_api_available
         __props__["fedramp"] = fedramp
         __props__["fileActivityEventsEnabled"] = file_activity_events_enabled
         __props__["filesComRemoteServerEnabled"] = files_com_remote_server_enabled
         __props__["folderPermissionsGroupsOnly"] = folder_permissions_groups_only
         __props__["ftpEnabled"] = ftp_enabled
+        __props__["ftpTlsSessionReuseRequired"] = ftp_tls_session_reuse_required
         __props__["groupAdminsCanAddUsers"] = group_admins_can_add_users
         __props__["groupAdminsCanBypassUserLifecycleRules"] = group_admins_can_bypass_user_lifecycle_rules
         __props__["groupAdminsCanDeleteUsers"] = group_admins_can_delete_users
@@ -7772,6 +7987,14 @@ class Site(pulumi.CustomResource):
         return pulumi.get(self, "allow_user_level_allowed_ip_override")
 
     @_builtins.property
+    @pulumi.getter(name="allowUserLevelFtpTlsSessionReuseOverride")
+    def allow_user_level_ftp_tls_session_reuse_override(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Allow per-user overrides of the FTP TLS session reuse requirement?
+        """
+        return pulumi.get(self, "allow_user_level_ftp_tls_session_reuse_override")
+
+    @_builtins.property
     @pulumi.getter(name="allowUserLevelSslOverride")
     def allow_user_level_ssl_override(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -7890,6 +8113,14 @@ class Site(pulumi.CustomResource):
         Site-wide Bundle expiration in days
         """
         return pulumi.get(self, "bundle_expiration")
+
+    @_builtins.property
+    @pulumi.getter(name="bundleMaxUses")
+    def bundle_max_uses(self) -> pulumi.Output[_builtins.int]:
+        """
+        Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+        """
+        return pulumi.get(self, "bundle_max_uses")
 
     @_builtins.property
     @pulumi.getter(name="bundleNotFoundMessage")
@@ -8116,6 +8347,14 @@ class Site(pulumi.CustomResource):
         return pulumi.get(self, "custom_namespace")
 
     @_builtins.property
+    @pulumi.getter(name="dangerouslyUseCustomDomainForTransferUrls")
+    def dangerously_use_custom_domain_for_transfer_urls(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+        """
+        return pulumi.get(self, "dangerously_use_custom_domain_for_transfer_urls")
+
+    @_builtins.property
     @pulumi.getter(name="davEnabled")
     def dav_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -8268,6 +8507,14 @@ class Site(pulumi.CustomResource):
         return pulumi.get(self, "enforce_parent_site_user_ip_restrictions")
 
     @_builtins.property
+    @pulumi.getter(name="exavaultApiAvailable")
+    def exavault_api_available(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+        """
+        return pulumi.get(self, "exavault_api_available")
+
+    @_builtins.property
     @pulumi.getter
     def fedramp(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -8306,6 +8553,14 @@ class Site(pulumi.CustomResource):
         Is FTP enabled?
         """
         return pulumi.get(self, "ftp_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="ftpTlsSessionReuseRequired")
+    def ftp_tls_session_reuse_required(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+        """
+        return pulumi.get(self, "ftp_tls_session_reuse_required")
 
     @_builtins.property
     @pulumi.getter(name="groupAdminsCanAddUsers")
@@ -8839,7 +9094,7 @@ class Site(pulumi.CustomResource):
     @pulumi.getter(name="sessionExpiryMinutes")
     def session_expiry_minutes(self) -> pulumi.Output[_builtins.int]:
         """
-        Session expiry in minutes
+        Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         """
         return pulumi.get(self, "session_expiry_minutes")
 
@@ -8951,7 +9206,7 @@ class Site(pulumi.CustomResource):
     @pulumi.getter(name="smtpAddress")
     def smtp_address(self) -> pulumi.Output[_builtins.str]:
         """
-        SMTP server hostname or IP
+        SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
         """
         return pulumi.get(self, "smtp_address")
 
@@ -9159,7 +9414,7 @@ class Site(pulumi.CustomResource):
     @pulumi.getter(name="welcomeEmailCc")
     def welcome_email_cc(self) -> pulumi.Output[_builtins.str]:
         """
-        Include this email in welcome emails if enabled
+        Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         """
         return pulumi.get(self, "welcome_email_cc")
 

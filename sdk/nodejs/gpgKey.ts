@@ -27,6 +27,7 @@ import * as utilities from "./utilities";
  *     generateKeypair: false,
  *     generateFullName: "John Doe",
  *     generateEmail: "jdoe@example.com",
+ *     generateKeyType: "rsa",
  * });
  * ```
  * <!--End PulumiCodeChooser -->
@@ -101,6 +102,11 @@ export class GpgKey extends pulumi.CustomResource {
     declare public readonly generateFullName: pulumi.Output<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+     */
+    declare public readonly generateKeyType: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * If true, generate a new GPG key pair. Can not be used with <span pulumi-lang-nodejs="`publicKey`" pulumi-lang-dotnet="`PublicKey`" pulumi-lang-go="`publicKey`" pulumi-lang-python="`public_key`" pulumi-lang-yaml="`publicKey`" pulumi-lang-java="`publicKey`" pulumi-lang-hcl="`public_key`">`publicKey`</span>/<span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`">`privateKey`</span>
      */
     declare public readonly generateKeypair: pulumi.Output<boolean | undefined>;
@@ -152,6 +158,14 @@ export class GpgKey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly publicKeyMd5: pulumi.Output<string>;
     /**
+     * Key generation status. Only returned for generated keys.
+     */
+    declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
+     * Key generation error message. Only returned for generated keys.
+     */
+    declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
+    /**
      * User ID who owns this GPG Key, if applicable.
      */
     declare public readonly userId: pulumi.Output<number>;
@@ -177,6 +191,7 @@ export class GpgKey extends pulumi.CustomResource {
             resourceInputs["generateEmail"] = state?.generateEmail;
             resourceInputs["generateExpiresAt"] = state?.generateExpiresAt;
             resourceInputs["generateFullName"] = state?.generateFullName;
+            resourceInputs["generateKeyType"] = state?.generateKeyType;
             resourceInputs["generateKeypair"] = state?.generateKeypair;
             resourceInputs["generatedPrivateKey"] = state?.generatedPrivateKey;
             resourceInputs["generatedPublicKey"] = state?.generatedPublicKey;
@@ -189,6 +204,8 @@ export class GpgKey extends pulumi.CustomResource {
             resourceInputs["privateKeyPasswordMd5"] = state?.privateKeyPasswordMd5;
             resourceInputs["publicKey"] = state?.publicKey;
             resourceInputs["publicKeyMd5"] = state?.publicKeyMd5;
+            resourceInputs["status"] = state?.status;
+            resourceInputs["statusMessage"] = state?.statusMessage;
             resourceInputs["userId"] = state?.userId;
             resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
@@ -196,6 +213,7 @@ export class GpgKey extends pulumi.CustomResource {
             resourceInputs["generateEmail"] = args?.generateEmail ? pulumi.secret(args.generateEmail) : undefined;
             resourceInputs["generateExpiresAt"] = args?.generateExpiresAt ? pulumi.secret(args.generateExpiresAt) : undefined;
             resourceInputs["generateFullName"] = args?.generateFullName ? pulumi.secret(args.generateFullName) : undefined;
+            resourceInputs["generateKeyType"] = args?.generateKeyType ? pulumi.secret(args.generateKeyType) : undefined;
             resourceInputs["generateKeypair"] = args?.generateKeypair ? pulumi.secret(args.generateKeypair) : undefined;
             resourceInputs["name"] = args?.name;
             resourceInputs["partnerId"] = args?.partnerId;
@@ -211,9 +229,11 @@ export class GpgKey extends pulumi.CustomResource {
             resourceInputs["privateKeyMd5"] = undefined /*out*/;
             resourceInputs["privateKeyPasswordMd5"] = undefined /*out*/;
             resourceInputs["publicKeyMd5"] = undefined /*out*/;
+            resourceInputs["status"] = undefined /*out*/;
+            resourceInputs["statusMessage"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["generateEmail", "generateExpiresAt", "generateFullName", "generateKeypair", "generatedPrivateKey", "privateKey", "privateKeyPassword", "publicKey"] };
+        const secretOpts = { additionalSecretOutputs: ["generateEmail", "generateExpiresAt", "generateFullName", "generateKeyType", "generateKeypair", "generatedPrivateKey", "privateKey", "privateKeyPassword", "publicKey"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(GpgKey.__pulumiType, name, resourceInputs, opts);
     }
@@ -242,6 +262,11 @@ export interface GpgKeyState {
      * Full name of the key owner. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
      */
     generateFullName?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+     */
+    generateKeyType?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * If true, generate a new GPG key pair. Can not be used with <span pulumi-lang-nodejs="`publicKey`" pulumi-lang-dotnet="`PublicKey`" pulumi-lang-go="`publicKey`" pulumi-lang-python="`public_key`" pulumi-lang-yaml="`publicKey`" pulumi-lang-java="`publicKey`" pulumi-lang-hcl="`public_key`">`publicKey`</span>/<span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`">`privateKey`</span>
@@ -295,6 +320,14 @@ export interface GpgKeyState {
      */
     publicKeyMd5?: pulumi.Input<string | undefined>;
     /**
+     * Key generation status. Only returned for generated keys.
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
+     * Key generation error message. Only returned for generated keys.
+     */
+    statusMessage?: pulumi.Input<string | undefined>;
+    /**
      * User ID who owns this GPG Key, if applicable.
      */
     userId?: pulumi.Input<number | undefined>;
@@ -323,6 +356,11 @@ export interface GpgKeyArgs {
      * Full name of the key owner. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
      */
     generateFullName?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+     */
+    generateKeyType?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * If true, generate a new GPG key pair. Can not be used with <span pulumi-lang-nodejs="`publicKey`" pulumi-lang-dotnet="`PublicKey`" pulumi-lang-go="`publicKey`" pulumi-lang-python="`public_key`" pulumi-lang-yaml="`publicKey`" pulumi-lang-java="`publicKey`" pulumi-lang-hcl="`public_key`">`publicKey`</span>/<span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`">`privateKey`</span>

@@ -86,6 +86,14 @@ export interface GetGpgKeyResult {
      */
     readonly publicKeyMd5: string;
     /**
+     * Key generation status. Only returned for generated keys.
+     */
+    readonly status: string;
+    /**
+     * Key generation error message. Only returned for generated keys.
+     */
+    readonly statusMessage: string;
+    /**
      * User ID who owns this GPG Key, if applicable.
      */
     readonly userId: number;

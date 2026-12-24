@@ -208,7 +208,7 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public readonly azureBlobStorageAccessKey: pulumi.Output<string | undefined>;
     /**
-     * Azure Blob Storage: Account name
+     * Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     declare public readonly azureBlobStorageAccount: pulumi.Output<string>;
     /**
@@ -216,7 +216,7 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public readonly azureBlobStorageContainer: pulumi.Output<string>;
     /**
-     * Azure Blob Storage: Custom DNS suffix
+     * Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     declare public readonly azureBlobStorageDnsSuffix: pulumi.Output<string>;
     /**
@@ -234,11 +234,11 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public readonly azureFilesStorageAccessKey: pulumi.Output<string | undefined>;
     /**
-     * Azure Files: Storage Account name
+     * Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     declare public readonly azureFilesStorageAccount: pulumi.Output<string>;
     /**
-     * Azure Files: Custom DNS suffix
+     * Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     declare public readonly azureFilesStorageDnsSuffix: pulumi.Output<string>;
     /**
@@ -281,7 +281,7 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public readonly cloudflareBucket: pulumi.Output<string>;
     /**
-     * Cloudflare: endpoint
+     * Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     declare public readonly cloudflareEndpoint: pulumi.Output<string>;
     /**
@@ -394,7 +394,7 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public readonly googleCloudStorageS3CompatibleSecretKey: pulumi.Output<string | undefined>;
     /**
-     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
      */
     declare public readonly hostname: pulumi.Output<string>;
     /**
@@ -427,7 +427,7 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public readonly oneDriveAccountType: pulumi.Output<string>;
     /**
-     * Route traffic to outbound on a files-agent
+     * Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
      */
     declare public readonly outboundAgentId: pulumi.Output<number>;
     /**
@@ -499,7 +499,7 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public readonly s3CompatibleBucket: pulumi.Output<string>;
     /**
-     * S3-compatible: endpoint
+     * S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     declare public readonly s3CompatibleEndpoint: pulumi.Output<string>;
     /**
@@ -882,7 +882,7 @@ export interface RemoteServerState {
      */
     azureBlobStorageAccessKey?: pulumi.Input<string | undefined>;
     /**
-     * Azure Blob Storage: Account name
+     * Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     azureBlobStorageAccount?: pulumi.Input<string | undefined>;
     /**
@@ -890,7 +890,7 @@ export interface RemoteServerState {
      */
     azureBlobStorageContainer?: pulumi.Input<string | undefined>;
     /**
-     * Azure Blob Storage: Custom DNS suffix
+     * Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     azureBlobStorageDnsSuffix?: pulumi.Input<string | undefined>;
     /**
@@ -908,11 +908,11 @@ export interface RemoteServerState {
      */
     azureFilesStorageAccessKey?: pulumi.Input<string | undefined>;
     /**
-     * Azure Files: Storage Account name
+     * Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     azureFilesStorageAccount?: pulumi.Input<string | undefined>;
     /**
-     * Azure Files: Custom DNS suffix
+     * Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     azureFilesStorageDnsSuffix?: pulumi.Input<string | undefined>;
     /**
@@ -955,7 +955,7 @@ export interface RemoteServerState {
      */
     cloudflareBucket?: pulumi.Input<string | undefined>;
     /**
-     * Cloudflare: endpoint
+     * Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     cloudflareEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -1068,7 +1068,7 @@ export interface RemoteServerState {
      */
     googleCloudStorageS3CompatibleSecretKey?: pulumi.Input<string | undefined>;
     /**
-     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
      */
     hostname?: pulumi.Input<string | undefined>;
     /**
@@ -1101,7 +1101,7 @@ export interface RemoteServerState {
      */
     oneDriveAccountType?: pulumi.Input<string | undefined>;
     /**
-     * Route traffic to outbound on a files-agent
+     * Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
      */
     outboundAgentId?: pulumi.Input<number | undefined>;
     /**
@@ -1173,7 +1173,7 @@ export interface RemoteServerState {
      */
     s3CompatibleBucket?: pulumi.Input<string | undefined>;
     /**
-     * S3-compatible: endpoint
+     * S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     s3CompatibleEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -1314,7 +1314,7 @@ export interface RemoteServerArgs {
      */
     azureBlobStorageAccessKey?: pulumi.Input<string | undefined>;
     /**
-     * Azure Blob Storage: Account name
+     * Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     azureBlobStorageAccount?: pulumi.Input<string | undefined>;
     /**
@@ -1322,7 +1322,7 @@ export interface RemoteServerArgs {
      */
     azureBlobStorageContainer?: pulumi.Input<string | undefined>;
     /**
-     * Azure Blob Storage: Custom DNS suffix
+     * Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     azureBlobStorageDnsSuffix?: pulumi.Input<string | undefined>;
     /**
@@ -1340,11 +1340,11 @@ export interface RemoteServerArgs {
      */
     azureFilesStorageAccessKey?: pulumi.Input<string | undefined>;
     /**
-     * Azure Files: Storage Account name
+     * Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     azureFilesStorageAccount?: pulumi.Input<string | undefined>;
     /**
-     * Azure Files: Custom DNS suffix
+     * Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     azureFilesStorageDnsSuffix?: pulumi.Input<string | undefined>;
     /**
@@ -1387,7 +1387,7 @@ export interface RemoteServerArgs {
      */
     cloudflareBucket?: pulumi.Input<string | undefined>;
     /**
-     * Cloudflare: endpoint
+     * Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     cloudflareEndpoint?: pulumi.Input<string | undefined>;
     /**
@@ -1472,7 +1472,7 @@ export interface RemoteServerArgs {
      */
     googleCloudStorageS3CompatibleSecretKey?: pulumi.Input<string | undefined>;
     /**
-     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
      */
     hostname?: pulumi.Input<string | undefined>;
     /**
@@ -1505,7 +1505,7 @@ export interface RemoteServerArgs {
      */
     oneDriveAccountType?: pulumi.Input<string | undefined>;
     /**
-     * Route traffic to outbound on a files-agent
+     * Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
      */
     outboundAgentId?: pulumi.Input<number | undefined>;
     /**
@@ -1561,7 +1561,7 @@ export interface RemoteServerArgs {
      */
     s3CompatibleBucket?: pulumi.Input<string | undefined>;
     /**
-     * S3-compatible: endpoint
+     * S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     s3CompatibleEndpoint?: pulumi.Input<string | undefined>;
     /**

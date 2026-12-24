@@ -165,7 +165,7 @@ export class As2Partner extends pulumi.CustomResource {
      */
     declare public readonly signatureValidationLevel: pulumi.Output<string>;
     /**
-     * Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+     * Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
      */
     declare public readonly uri: pulumi.Output<string>;
     /**
@@ -334,7 +334,7 @@ export interface As2PartnerState {
      */
     signatureValidationLevel?: pulumi.Input<string | undefined>;
     /**
-     * Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+     * Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
      */
     uri?: pulumi.Input<string | undefined>;
     /**
@@ -403,7 +403,7 @@ export interface As2PartnerArgs {
      */
     signatureValidationLevel?: pulumi.Input<string | undefined>;
     /**
-     * Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+     * Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
      */
     uri: pulumi.Input<string>;
 }

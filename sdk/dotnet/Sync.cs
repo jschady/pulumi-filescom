@@ -58,6 +58,7 @@ namespace Jschady.Filescom
     ///             2,
     ///             4,
     ///         },
+    ///         ScheduleIntervalMinutes = 15,
     ///         ScheduleTimeZone = "Eastern Time (US &amp; Canada)",
     ///         ScheduleTimesOfDays = new[]
     ///         {
@@ -203,6 +204,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("scheduleId")]
         public Output<int> ScheduleId { get; private set; } = null!;
+
+        /// <summary>
+        /// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;.
+        /// </summary>
+        [Output("scheduleIntervalMinutes")]
+        public Output<int> ScheduleIntervalMinutes { get; private set; } = null!;
 
         /// <summary>
         /// Time zone for the schedule. If not set, times are interpreted as UTC.
@@ -450,6 +457,12 @@ namespace Jschady.Filescom
         public Input<int>? ScheduleId { get; set; }
 
         /// <summary>
+        /// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;.
+        /// </summary>
+        [Input("scheduleIntervalMinutes")]
+        public Input<int>? ScheduleIntervalMinutes { get; set; }
+
+        /// <summary>
         /// Time zone for the schedule. If not set, times are interpreted as UTC.
         /// </summary>
         [Input("scheduleTimeZone")]
@@ -648,6 +661,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("scheduleId")]
         public Input<int>? ScheduleId { get; set; }
+
+        /// <summary>
+        /// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with &lt;span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`"&gt;`customSchedule`&lt;/span&gt;.
+        /// </summary>
+        [Input("scheduleIntervalMinutes")]
+        public Input<int>? ScheduleIntervalMinutes { get; set; }
 
         /// <summary>
         /// Time zone for the schedule. If not set, times are interpreted as UTC.

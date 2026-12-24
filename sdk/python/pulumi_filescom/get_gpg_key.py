@@ -26,7 +26,7 @@ class GetGpgKeyResult:
     """
     A collection of values returned by getGpgKey.
     """
-    def __init__(__self__, expires_at=None, generated_private_key=None, generated_public_key=None, id=None, name=None, partner_id=None, partner_name=None, private_key_md5=None, private_key_password_md5=None, public_key_md5=None, user_id=None, workspace_id=None):
+    def __init__(__self__, expires_at=None, generated_private_key=None, generated_public_key=None, id=None, name=None, partner_id=None, partner_name=None, private_key_md5=None, private_key_password_md5=None, public_key_md5=None, status=None, status_message=None, user_id=None, workspace_id=None):
         if expires_at and not isinstance(expires_at, str):
             raise TypeError("Expected argument 'expires_at' to be a str")
         pulumi.set(__self__, "expires_at", expires_at)
@@ -57,6 +57,12 @@ class GetGpgKeyResult:
         if public_key_md5 and not isinstance(public_key_md5, str):
             raise TypeError("Expected argument 'public_key_md5' to be a str")
         pulumi.set(__self__, "public_key_md5", public_key_md5)
+        if status and not isinstance(status, str):
+            raise TypeError("Expected argument 'status' to be a str")
+        pulumi.set(__self__, "status", status)
+        if status_message and not isinstance(status_message, str):
+            raise TypeError("Expected argument 'status_message' to be a str")
+        pulumi.set(__self__, "status_message", status_message)
         if user_id and not isinstance(user_id, int):
             raise TypeError("Expected argument 'user_id' to be a int")
         pulumi.set(__self__, "user_id", user_id)
@@ -145,6 +151,22 @@ class GetGpgKeyResult:
         return pulumi.get(self, "public_key_md5")
 
     @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Key generation status. Only returned for generated keys.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> _builtins.str:
+        """
+        Key generation error message. Only returned for generated keys.
+        """
+        return pulumi.get(self, "status_message")
+
+    @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.int:
         """
@@ -177,6 +199,8 @@ class AwaitableGetGpgKeyResult(GetGpgKeyResult):
             private_key_md5=self.private_key_md5,
             private_key_password_md5=self.private_key_password_md5,
             public_key_md5=self.public_key_md5,
+            status=self.status,
+            status_message=self.status_message,
             user_id=self.user_id,
             workspace_id=self.workspace_id)
 
@@ -220,6 +244,8 @@ def get_gpg_key(id: Optional[_builtins.int] = None,
         private_key_md5=pulumi.get(__ret__, 'private_key_md5'),
         private_key_password_md5=pulumi.get(__ret__, 'private_key_password_md5'),
         public_key_md5=pulumi.get(__ret__, 'public_key_md5'),
+        status=pulumi.get(__ret__, 'status'),
+        status_message=pulumi.get(__ret__, 'status_message'),
         user_id=pulumi.get(__ret__, 'user_id'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
 def get_gpg_key_output(id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -260,5 +286,7 @@ def get_gpg_key_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         private_key_md5=pulumi.get(__response__, 'private_key_md5'),
         private_key_password_md5=pulumi.get(__response__, 'private_key_password_md5'),
         public_key_md5=pulumi.get(__response__, 'public_key_md5'),
+        status=pulumi.get(__response__, 'status'),
+        status_message=pulumi.get(__response__, 'status_message'),
         user_id=pulumi.get(__response__, 'user_id'),
         workspace_id=pulumi.get(__response__, 'workspace_id')))

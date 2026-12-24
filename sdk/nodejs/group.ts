@@ -11,6 +11,8 @@ import * as utilities from "./utilities";
  *
  * Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
  *
+ * Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
+ *
  * ## Example Usage
  *
  * <!--Start PulumiCodeChooser -->
@@ -88,7 +90,7 @@ export class Group extends pulumi.CustomResource {
     }
 
     /**
-     * Comma-delimited list of user IDs who are group administrators (separated by commas)
+     * Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
      */
     declare public readonly adminIds: pulumi.Output<string>;
     /**
@@ -124,6 +126,10 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly notes: pulumi.Output<string>;
     /**
+     * Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+     */
+    declare public readonly preferredWorkspaceId: pulumi.Output<number>;
+    /**
      * If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
      */
     declare public readonly restapiPermission: pulumi.Output<boolean>;
@@ -140,7 +146,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly siteId: pulumi.Output<number>;
     /**
-     * Comma-delimited list of user IDs who belong to this group (separated by commas)
+     * Comma-delimited list of user IDs who belong to this group, including all Group Admins.
      */
     declare public readonly userIds: pulumi.Output<string>;
     /**
@@ -174,6 +180,7 @@ export class Group extends pulumi.CustomResource {
             resourceInputs["integrationCentricProfileId"] = state?.integrationCentricProfileId;
             resourceInputs["name"] = state?.name;
             resourceInputs["notes"] = state?.notes;
+            resourceInputs["preferredWorkspaceId"] = state?.preferredWorkspaceId;
             resourceInputs["restapiPermission"] = state?.restapiPermission;
             resourceInputs["s3CompatibleEndpointPermission"] = state?.s3CompatibleEndpointPermission;
             resourceInputs["sftpPermission"] = state?.sftpPermission;
@@ -192,6 +199,7 @@ export class Group extends pulumi.CustomResource {
             resourceInputs["integrationCentricProfileId"] = args?.integrationCentricProfileId;
             resourceInputs["name"] = args?.name;
             resourceInputs["notes"] = args?.notes;
+            resourceInputs["preferredWorkspaceId"] = args?.preferredWorkspaceId;
             resourceInputs["restapiPermission"] = args?.restapiPermission;
             resourceInputs["s3CompatibleEndpointPermission"] = args?.s3CompatibleEndpointPermission;
             resourceInputs["sftpPermission"] = args?.sftpPermission;
@@ -210,7 +218,7 @@ export class Group extends pulumi.CustomResource {
  */
 export interface GroupState {
     /**
-     * Comma-delimited list of user IDs who are group administrators (separated by commas)
+     * Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
      */
     adminIds?: pulumi.Input<string | undefined>;
     /**
@@ -245,6 +253,10 @@ export interface GroupState {
      * Notes about this group
      */
     notes?: pulumi.Input<string | undefined>;
+    /**
+     * Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+     */
+    preferredWorkspaceId?: pulumi.Input<number | undefined>;
     /**
      * If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
      */
@@ -262,7 +274,7 @@ export interface GroupState {
      */
     siteId?: pulumi.Input<number | undefined>;
     /**
-     * Comma-delimited list of user IDs who belong to this group (separated by commas)
+     * Comma-delimited list of user IDs who belong to this group, including all Group Admins.
      */
     userIds?: pulumi.Input<string | undefined>;
     /**
@@ -280,7 +292,7 @@ export interface GroupState {
  */
 export interface GroupArgs {
     /**
-     * Comma-delimited list of user IDs who are group administrators (separated by commas)
+     * Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
      */
     adminIds?: pulumi.Input<string | undefined>;
     /**
@@ -316,6 +328,10 @@ export interface GroupArgs {
      */
     notes?: pulumi.Input<string | undefined>;
     /**
+     * Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+     */
+    preferredWorkspaceId?: pulumi.Input<number | undefined>;
+    /**
      * If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
      */
     restapiPermission?: pulumi.Input<boolean | undefined>;
@@ -328,7 +344,7 @@ export interface GroupArgs {
      */
     sftpPermission?: pulumi.Input<boolean | undefined>;
     /**
-     * Comma-delimited list of user IDs who belong to this group (separated by commas)
+     * Comma-delimited list of user IDs who belong to this group, including all Group Admins.
      */
     userIds?: pulumi.Input<string | undefined>;
     /**

@@ -178,6 +178,10 @@ type LookupExpectationResult struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the Expectation's schedule fields.
 	ScheduleId int `pulumi:"scheduleId"`
+	// Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes int `pulumi:"scheduleIntervalMinutes"`
+	// Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+	ScheduleTimeExceptions []GetExpectationScheduleTimeException `pulumi:"scheduleTimeExceptions"`
 	// Time zone used by the Expectation schedule.
 	ScheduleTimeZone string `pulumi:"scheduleTimeZone"`
 	// Times of day in HH:MM format for the Expectation schedule.
@@ -335,6 +339,16 @@ func (o LookupExpectationResultOutput) ScheduleDaysOfWeeks() pulumi.IntArrayOutp
 // If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the Expectation's schedule fields.
 func (o LookupExpectationResultOutput) ScheduleId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupExpectationResult) int { return v.ScheduleId }).(pulumi.IntOutput)
+}
+
+// Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+func (o LookupExpectationResultOutput) ScheduleIntervalMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupExpectationResult) int { return v.ScheduleIntervalMinutes }).(pulumi.IntOutput)
+}
+
+// Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+func (o LookupExpectationResultOutput) ScheduleTimeExceptions() GetExpectationScheduleTimeExceptionArrayOutput {
+	return o.ApplyT(func(v LookupExpectationResult) []GetExpectationScheduleTimeException { return v.ScheduleTimeExceptions }).(GetExpectationScheduleTimeExceptionArrayOutput)
 }
 
 // Time zone used by the Expectation schedule.

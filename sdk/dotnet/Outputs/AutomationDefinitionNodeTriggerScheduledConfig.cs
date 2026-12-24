@@ -24,6 +24,7 @@ namespace Jschady.Filescom.Outputs
         public readonly ImmutableArray<int> RecurringDays;
         public readonly ImmutableArray<int> ScheduleDaysOfWeeks;
         public readonly int? ScheduleId;
+        public readonly int? ScheduleIntervalMinutes;
         public readonly string? ScheduleTimeZone;
         public readonly ImmutableArray<string> ScheduleTimesOfDays;
         /// <summary>
@@ -53,6 +54,8 @@ namespace Jschady.Filescom.Outputs
 
             int? scheduleId,
 
+            int? scheduleIntervalMinutes,
+
             string? scheduleTimeZone,
 
             ImmutableArray<string> scheduleTimesOfDays,
@@ -69,6 +72,7 @@ namespace Jschady.Filescom.Outputs
             RecurringDays = recurringDays;
             ScheduleDaysOfWeeks = scheduleDaysOfWeeks;
             ScheduleId = scheduleId;
+            ScheduleIntervalMinutes = scheduleIntervalMinutes;
             ScheduleTimeZone = scheduleTimeZone;
             ScheduleTimesOfDays = scheduleTimesOfDays;
             Source = source;

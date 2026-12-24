@@ -30,6 +30,7 @@ class PartnerArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
                  partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 partner_channel_template_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  partnership_role: pulumi.Input[Optional[_builtins.str]] = None,
                  responsible_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  responsible_user_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -42,14 +43,15 @@ class PartnerArgs:
         :param pulumi.Input[_builtins.str] root_folder: The root folder path for this Partner.
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.bool] allow_bypassing2fa_policies: Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
-        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
-        :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template assigned to this Partner.
+        :param pulumi.Input[_builtins.int] partner_channel_template_id: First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] partner_channel_template_ids: IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         :param pulumi.Input[_builtins.str] partnership_role: This site's role for this Partner in Connected Sites relationships. <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`">`host`</span> is a Partner this site configured. <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> is a configured Partner that is also the guest side of a connection. Promote a <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> Partner by setting this to <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> together with a <span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`">`rootFolder`</span>.
         :param pulumi.Input[_builtins.int] responsible_group_id: ID of the Group responsible for this Partner.
         :param pulumi.Input[_builtins.int] responsible_user_id: ID of the User responsible for this Partner.
@@ -78,6 +80,8 @@ class PartnerArgs:
             pulumi.set(__self__, "notes", notes)
         if partner_channel_template_id is not None:
             pulumi.set(__self__, "partner_channel_template_id", partner_channel_template_id)
+        if partner_channel_template_ids is not None:
+            pulumi.set(__self__, "partner_channel_template_ids", partner_channel_template_ids)
         if partnership_role is not None:
             pulumi.set(__self__, "partnership_role", partnership_role)
         if responsible_group_id is not None:
@@ -131,7 +135,7 @@ class PartnerArgs:
     @pulumi.getter(name="allowCredentialChanges")
     def allow_credential_changes(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         """
         return pulumi.get(self, "allow_credential_changes")
 
@@ -179,7 +183,7 @@ class PartnerArgs:
     @pulumi.getter(name="ccEmailsToResponsibleParty")
     def cc_emails_to_responsible_party(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         """
         return pulumi.get(self, "cc_emails_to_responsible_party")
 
@@ -215,13 +219,25 @@ class PartnerArgs:
     @pulumi.getter(name="partnerChannelTemplateId")
     def partner_channel_template_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Partner Channel Template assigned to this Partner.
+        First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         """
         return pulumi.get(self, "partner_channel_template_id")
 
     @partner_channel_template_id.setter
     def partner_channel_template_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "partner_channel_template_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="partnerChannelTemplateIds")
+    def partner_channel_template_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        """
+        return pulumi.get(self, "partner_channel_template_ids")
+
+    @partner_channel_template_ids.setter
+    def partner_channel_template_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "partner_channel_template_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="partnershipRole")
@@ -311,6 +327,7 @@ class _PartnerState:
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
                  partner_admin_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 partner_channel_template_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  partnership_role: pulumi.Input[Optional[_builtins.str]] = None,
                  responsible_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  responsible_user_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -324,16 +341,17 @@ class _PartnerState:
 
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.bool] allow_bypassing2fa_policies: Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
-        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param Any connections: Approved Connected Sites relationships for this Partner, in both directions. Empty when this Partner has no connections. Read-only.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] partner_admin_ids: Array of User IDs that are Partner Admins for this Partner.
-        :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template assigned to this Partner.
+        :param pulumi.Input[_builtins.int] partner_channel_template_id: First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] partner_channel_template_ids: IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         :param pulumi.Input[_builtins.str] partnership_role: This site's role for this Partner in Connected Sites relationships. <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`">`host`</span> is a Partner this site configured. <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> is a configured Partner that is also the guest side of a connection. Promote a <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> Partner by setting this to <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> together with a <span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`">`rootFolder`</span>.
         :param pulumi.Input[_builtins.int] responsible_group_id: ID of the Group responsible for this Partner.
         :param pulumi.Input[_builtins.int] responsible_user_id: ID of the User responsible for this Partner.
@@ -367,6 +385,8 @@ class _PartnerState:
             pulumi.set(__self__, "partner_admin_ids", partner_admin_ids)
         if partner_channel_template_id is not None:
             pulumi.set(__self__, "partner_channel_template_id", partner_channel_template_id)
+        if partner_channel_template_ids is not None:
+            pulumi.set(__self__, "partner_channel_template_ids", partner_channel_template_ids)
         if partnership_role is not None:
             pulumi.set(__self__, "partnership_role", partnership_role)
         if responsible_group_id is not None:
@@ -412,7 +432,7 @@ class _PartnerState:
     @pulumi.getter(name="allowCredentialChanges")
     def allow_credential_changes(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         """
         return pulumi.get(self, "allow_credential_changes")
 
@@ -460,7 +480,7 @@ class _PartnerState:
     @pulumi.getter(name="ccEmailsToResponsibleParty")
     def cc_emails_to_responsible_party(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         """
         return pulumi.get(self, "cc_emails_to_responsible_party")
 
@@ -520,13 +540,25 @@ class _PartnerState:
     @pulumi.getter(name="partnerChannelTemplateId")
     def partner_channel_template_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Partner Channel Template assigned to this Partner.
+        First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         """
         return pulumi.get(self, "partner_channel_template_id")
 
     @partner_channel_template_id.setter
     def partner_channel_template_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "partner_channel_template_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="partnerChannelTemplateIds")
+    def partner_channel_template_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        """
+        return pulumi.get(self, "partner_channel_template_ids")
+
+    @partner_channel_template_ids.setter
+    def partner_channel_template_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "partner_channel_template_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="partnershipRole")
@@ -641,6 +673,7 @@ class Partner(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
                  partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 partner_channel_template_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  partnership_role: pulumi.Input[Optional[_builtins.str]] = None,
                  responsible_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  responsible_user_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -670,6 +703,10 @@ class Partner(pulumi.CustomResource):
             cc_emails_to_responsible_party=False,
             notes="This is a note about the partner.",
             partner_channel_template_id=1,
+            partner_channel_template_ids=[
+                1,
+                2,
+            ],
             responsible_group_id=1,
             responsible_user_id=1,
             show_partner_channel_home_page=False,
@@ -695,14 +732,15 @@ class Partner(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.bool] allow_bypassing2fa_policies: Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
-        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
-        :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template assigned to this Partner.
+        :param pulumi.Input[_builtins.int] partner_channel_template_id: First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] partner_channel_template_ids: IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         :param pulumi.Input[_builtins.str] partnership_role: This site's role for this Partner in Connected Sites relationships. <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`">`host`</span> is a Partner this site configured. <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> is a configured Partner that is also the guest side of a connection. Promote a <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> Partner by setting this to <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> together with a <span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`">`rootFolder`</span>.
         :param pulumi.Input[_builtins.int] responsible_group_id: ID of the Group responsible for this Partner.
         :param pulumi.Input[_builtins.int] responsible_user_id: ID of the User responsible for this Partner.
@@ -738,6 +776,10 @@ class Partner(pulumi.CustomResource):
             cc_emails_to_responsible_party=False,
             notes="This is a note about the partner.",
             partner_channel_template_id=1,
+            partner_channel_template_ids=[
+                1,
+                2,
+            ],
             responsible_group_id=1,
             responsible_user_id=1,
             show_partner_channel_home_page=False,
@@ -784,6 +826,7 @@ class Partner(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
                  partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 partner_channel_template_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  partnership_role: pulumi.Input[Optional[_builtins.str]] = None,
                  responsible_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  responsible_user_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -810,6 +853,7 @@ class Partner(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["notes"] = notes
             __props__.__dict__["partner_channel_template_id"] = partner_channel_template_id
+            __props__.__dict__["partner_channel_template_ids"] = partner_channel_template_ids
             __props__.__dict__["partnership_role"] = partnership_role
             __props__.__dict__["responsible_group_id"] = responsible_group_id
             __props__.__dict__["responsible_user_id"] = responsible_user_id
@@ -844,6 +888,7 @@ class Partner(pulumi.CustomResource):
             notes: pulumi.Input[Optional[_builtins.str]] = None,
             partner_admin_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
+            partner_channel_template_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             partnership_role: pulumi.Input[Optional[_builtins.str]] = None,
             responsible_group_id: pulumi.Input[Optional[_builtins.int]] = None,
             responsible_user_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -861,16 +906,17 @@ class Partner(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.bool] allow_bypassing2fa_policies: Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
-        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        :param pulumi.Input[_builtins.bool] allow_credential_changes: Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         :param pulumi.Input[_builtins.bool] allow_providing_gpg_keys: Allow Partner Admins to provide GPG keys.
         :param pulumi.Input[_builtins.bool] allow_user_creation: Allow Partner Admins to create users.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
-        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        :param pulumi.Input[_builtins.bool] cc_emails_to_responsible_party: When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         :param Any connections: Approved Connected Sites relationships for this Partner, in both directions. Empty when this Partner has no connections. Read-only.
         :param pulumi.Input[_builtins.str] name: The name of the Partner.
         :param pulumi.Input[_builtins.str] notes: Notes about this Partner.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] partner_admin_ids: Array of User IDs that are Partner Admins for this Partner.
-        :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template assigned to this Partner.
+        :param pulumi.Input[_builtins.int] partner_channel_template_id: First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] partner_channel_template_ids: IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
         :param pulumi.Input[_builtins.str] partnership_role: This site's role for this Partner in Connected Sites relationships. <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`">`host`</span> is a Partner this site configured. <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> is a configured Partner that is also the guest side of a connection. Promote a <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> Partner by setting this to <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> together with a <span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`">`rootFolder`</span>.
         :param pulumi.Input[_builtins.int] responsible_group_id: ID of the Group responsible for this Partner.
         :param pulumi.Input[_builtins.int] responsible_user_id: ID of the User responsible for this Partner.
@@ -896,6 +942,7 @@ class Partner(pulumi.CustomResource):
         __props__.__dict__["notes"] = notes
         __props__.__dict__["partner_admin_ids"] = partner_admin_ids
         __props__.__dict__["partner_channel_template_id"] = partner_channel_template_id
+        __props__.__dict__["partner_channel_template_ids"] = partner_channel_template_ids
         __props__.__dict__["partnership_role"] = partnership_role
         __props__.__dict__["responsible_group_id"] = responsible_group_id
         __props__.__dict__["responsible_user_id"] = responsible_user_id
@@ -921,6 +968,7 @@ class Partner(pulumi.CustomResource):
             notes: pulumi.Input[Optional[_builtins.str]] = None,
             partner_admin_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
+            partner_channel_template_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             partnership_role: pulumi.Input[Optional[_builtins.str]] = None,
             responsible_group_id: pulumi.Input[Optional[_builtins.int]] = None,
             responsible_user_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -942,6 +990,7 @@ class Partner(pulumi.CustomResource):
         __props__["notes"] = notes
         __props__["partnerAdminIds"] = partner_admin_ids
         __props__["partnerChannelTemplateId"] = partner_channel_template_id
+        __props__["partnerChannelTemplateIds"] = partner_channel_template_ids
         __props__["partnershipRole"] = partnership_role
         __props__["responsibleGroupId"] = responsible_group_id
         __props__["responsibleUserId"] = responsible_user_id
@@ -972,7 +1021,7 @@ class Partner(pulumi.CustomResource):
     @pulumi.getter(name="allowCredentialChanges")
     def allow_credential_changes(self) -> pulumi.Output[_builtins.bool]:
         """
-        Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         """
         return pulumi.get(self, "allow_credential_changes")
 
@@ -1004,7 +1053,7 @@ class Partner(pulumi.CustomResource):
     @pulumi.getter(name="ccEmailsToResponsibleParty")
     def cc_emails_to_responsible_party(self) -> pulumi.Output[_builtins.bool]:
         """
-        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         """
         return pulumi.get(self, "cc_emails_to_responsible_party")
 
@@ -1044,9 +1093,17 @@ class Partner(pulumi.CustomResource):
     @pulumi.getter(name="partnerChannelTemplateId")
     def partner_channel_template_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Partner Channel Template assigned to this Partner.
+        First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         """
         return pulumi.get(self, "partner_channel_template_id")
+
+    @_builtins.property
+    @pulumi.getter(name="partnerChannelTemplateIds")
+    def partner_channel_template_ids(self) -> pulumi.Output[Sequence[_builtins.int]]:
+        """
+        IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        """
+        return pulumi.get(self, "partner_channel_template_ids")
 
     @_builtins.property
     @pulumi.getter(name="partnershipRole")

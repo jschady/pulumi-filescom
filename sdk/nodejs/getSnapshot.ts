@@ -64,6 +64,10 @@ export interface GetSnapshotResult {
      */
     readonly name: string;
     /**
+     * Shared Workflow for which the Snapshot was created.
+     */
+    readonly sharedWorkflowId: number;
+    /**
      * The user that created this snapshot, if applicable.
      */
     readonly userId: number;

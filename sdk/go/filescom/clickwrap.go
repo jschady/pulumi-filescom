@@ -64,8 +64,10 @@ import (
 type Clickwrap struct {
 	pulumi.CustomResourceState
 
-	// Body text of Clickwrap (supports Markdown formatting).
+	// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 	Body pulumi.StringOutput `pulumi:"body"`
+	// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+	InUse pulumi.BoolOutput `pulumi:"inUse"`
 	// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Use this Clickwrap for Bundles?
@@ -106,8 +108,10 @@ func GetClickwrap(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Clickwrap resources.
 type clickwrapState struct {
-	// Body text of Clickwrap (supports Markdown formatting).
+	// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 	Body *string `pulumi:"body"`
+	// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+	InUse *bool `pulumi:"inUse"`
 	// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
 	Name *string `pulumi:"name"`
 	// Use this Clickwrap for Bundles?
@@ -119,8 +123,10 @@ type clickwrapState struct {
 }
 
 type ClickwrapState struct {
-	// Body text of Clickwrap (supports Markdown formatting).
+	// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 	Body pulumi.StringPtrInput
+	// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+	InUse pulumi.BoolPtrInput
 	// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
 	Name pulumi.StringPtrInput
 	// Use this Clickwrap for Bundles?
@@ -142,7 +148,7 @@ func ClickwrapExists(ctx *pulumi.Context,
 }
 
 type clickwrapArgs struct {
-	// Body text of Clickwrap (supports Markdown formatting).
+	// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 	Body *string `pulumi:"body"`
 	// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
 	Name *string `pulumi:"name"`
@@ -156,7 +162,7 @@ type clickwrapArgs struct {
 
 // The set of arguments for constructing a Clickwrap resource.
 type ClickwrapArgs struct {
-	// Body text of Clickwrap (supports Markdown formatting).
+	// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 	Body pulumi.StringPtrInput
 	// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
 	Name pulumi.StringPtrInput
@@ -255,9 +261,14 @@ func (o ClickwrapOutput) ToClickwrapOutputWithContext(ctx context.Context) Click
 	return o
 }
 
-// Body text of Clickwrap (supports Markdown formatting).
+// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 func (o ClickwrapOutput) Body() pulumi.StringOutput {
 	return o.ApplyT(func(v *Clickwrap) pulumi.StringOutput { return v.Body }).(pulumi.StringOutput)
+}
+
+// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+func (o ClickwrapOutput) InUse() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Clickwrap) pulumi.BoolOutput { return v.InUse }).(pulumi.BoolOutput)
 }
 
 // Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)

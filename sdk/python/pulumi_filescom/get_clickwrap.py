@@ -26,13 +26,16 @@ class GetClickwrapResult:
     """
     A collection of values returned by getClickwrap.
     """
-    def __init__(__self__, body=None, id=None, name=None, use_with_bundles=None, use_with_inboxes=None, use_with_users=None):
+    def __init__(__self__, body=None, id=None, in_use=None, name=None, use_with_bundles=None, use_with_inboxes=None, use_with_users=None):
         if body and not isinstance(body, str):
             raise TypeError("Expected argument 'body' to be a str")
         pulumi.set(__self__, "body", body)
         if id and not isinstance(id, int):
             raise TypeError("Expected argument 'id' to be a int")
         pulumi.set(__self__, "id", id)
+        if in_use and not isinstance(in_use, bool):
+            raise TypeError("Expected argument 'in_use' to be a bool")
+        pulumi.set(__self__, "in_use", in_use)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
@@ -50,7 +53,7 @@ class GetClickwrapResult:
     @pulumi.getter
     def body(self) -> _builtins.str:
         """
-        Body text of Clickwrap (supports Markdown formatting).
+        Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         """
         return pulumi.get(self, "body")
 
@@ -61,6 +64,14 @@ class GetClickwrapResult:
         Clickwrap ID
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="inUse")
+    def in_use(self) -> _builtins.bool:
+        """
+        Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+        """
+        return pulumi.get(self, "in_use")
 
     @_builtins.property
     @pulumi.getter
@@ -103,6 +114,7 @@ class AwaitableGetClickwrapResult(GetClickwrapResult):
         return GetClickwrapResult(
             body=self.body,
             id=self.id,
+            in_use=self.in_use,
             name=self.name,
             use_with_bundles=self.use_with_bundles,
             use_with_inboxes=self.use_with_inboxes,
@@ -143,6 +155,7 @@ def get_clickwrap(id: Optional[_builtins.int] = None,
     return AwaitableGetClickwrapResult(
         body=pulumi.get(__ret__, 'body'),
         id=pulumi.get(__ret__, 'id'),
+        in_use=pulumi.get(__ret__, 'in_use'),
         name=pulumi.get(__ret__, 'name'),
         use_with_bundles=pulumi.get(__ret__, 'use_with_bundles'),
         use_with_inboxes=pulumi.get(__ret__, 'use_with_inboxes'),
@@ -180,6 +193,7 @@ def get_clickwrap_output(id: pulumi.Input[Optional[_builtins.int]] = None,
     return __ret__.apply(lambda __response__: GetClickwrapResult(
         body=pulumi.get(__response__, 'body'),
         id=pulumi.get(__response__, 'id'),
+        in_use=pulumi.get(__response__, 'in_use'),
         name=pulumi.get(__response__, 'name'),
         use_with_bundles=pulumi.get(__response__, 'use_with_bundles'),
         use_with_inboxes=pulumi.get(__response__, 'use_with_inboxes'),

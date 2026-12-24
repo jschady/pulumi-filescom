@@ -386,6 +386,10 @@ namespace Jschady.Filescom
     public sealed class GetAutomationRunResult
     {
         /// <summary>
+        /// Normalized application action metadata keyed by pinned action fingerprint.
+        /// </summary>
+        public readonly object ApplicationActions;
+        /// <summary>
         /// ID of the associated Automation.
         /// </summary>
         public readonly int AutomationId;
@@ -421,6 +425,14 @@ namespace Jschady.Filescom
         /// ID.
         /// </summary>
         public readonly int Id;
+        /// <summary>
+        /// Interface from which the Shared Workflow was started.
+        /// </summary>
+        public readonly string InitiatingInterface;
+        /// <summary>
+        /// User who initiated a Shared Workflow run.
+        /// </summary>
+        public readonly int InitiatingUserId;
         /// <summary>
         /// Link to the run journal artifact.
         /// </summary>
@@ -480,6 +492,8 @@ namespace Jschady.Filescom
 
         [OutputConstructor]
         private GetAutomationRunResult(
+            object applicationActions,
+
             int automationId,
 
             int automationVersionId,
@@ -497,6 +511,10 @@ namespace Jschady.Filescom
             int failedOperations,
 
             int id,
+
+            string initiatingInterface,
+
+            int initiatingUserId,
 
             string journalUrl,
 
@@ -526,6 +544,7 @@ namespace Jschady.Filescom
 
             int workspaceId)
         {
+            ApplicationActions = applicationActions;
             AutomationId = automationId;
             AutomationVersionId = automationVersionId;
             CancelRequestedAt = cancelRequestedAt;
@@ -535,6 +554,8 @@ namespace Jschady.Filescom
             ExecutionNodes = executionNodes;
             FailedOperations = failedOperations;
             Id = id;
+            InitiatingInterface = initiatingInterface;
+            InitiatingUserId = initiatingUserId;
             JournalUrl = journalUrl;
             NodeStates = nodeStates;
             RerunFromNodeId = rerunFromNodeId;

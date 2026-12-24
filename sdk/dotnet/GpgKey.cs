@@ -38,6 +38,7 @@ namespace Jschady.Filescom
     ///         GenerateKeypair = false,
     ///         GenerateFullName = "John Doe",
     ///         GenerateEmail = "jdoe@example.com",
+    ///         GenerateKeyType = "rsa",
     ///     });
     /// 
     /// });
@@ -83,6 +84,13 @@ namespace Jschady.Filescom
         /// </summary>
         [Output("generateFullName")]
         public Output<string?> GenerateFullName { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Type of key pair to generate. &lt;span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`"&gt;`rsa`&lt;/span&gt; is an RSA-4096 key pair and is the default. &lt;span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`"&gt;`gnupgHybrid`&lt;/span&gt; is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. &lt;span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`"&gt;`rfc9980`&lt;/span&gt; is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if &lt;span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`"&gt;`generateKeypair`&lt;/span&gt; is false.
+        /// </summary>
+        [Output("generateKeyType")]
+        public Output<string?> GenerateKeyType { get; private set; } = null!;
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -161,6 +169,18 @@ namespace Jschady.Filescom
         public Output<string> PublicKeyMd5 { get; private set; } = null!;
 
         /// <summary>
+        /// Key generation status. Only returned for generated keys.
+        /// </summary>
+        [Output("status")]
+        public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// Key generation error message. Only returned for generated keys.
+        /// </summary>
+        [Output("statusMessage")]
+        public Output<string> StatusMessage { get; private set; } = null!;
+
+        /// <summary>
         /// User ID who owns this GPG Key, if applicable.
         /// </summary>
         [Output("userId")]
@@ -201,6 +221,7 @@ namespace Jschady.Filescom
                     "generateEmail",
                     "generateExpiresAt",
                     "generateFullName",
+                    "generateKeyType",
                     "generateKeypair",
                     "generatedPrivateKey",
                     "privateKey",
@@ -278,6 +299,23 @@ namespace Jschady.Filescom
             {
                 var emptySecret = Output.CreateSecret(0);
                 _generateFullName = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("generateKeyType")]
+        private Input<string>? _generateKeyType;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Type of key pair to generate. &lt;span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`"&gt;`rsa`&lt;/span&gt; is an RSA-4096 key pair and is the default. &lt;span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`"&gt;`gnupgHybrid`&lt;/span&gt; is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. &lt;span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`"&gt;`rfc9980`&lt;/span&gt; is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if &lt;span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`"&gt;`generateKeypair`&lt;/span&gt; is false.
+        /// </summary>
+        public Input<string>? GenerateKeyType
+        {
+            get => _generateKeyType;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _generateKeyType = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
 
@@ -438,6 +476,23 @@ namespace Jschady.Filescom
             }
         }
 
+        [Input("generateKeyType")]
+        private Input<string>? _generateKeyType;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Type of key pair to generate. &lt;span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`"&gt;`rsa`&lt;/span&gt; is an RSA-4096 key pair and is the default. &lt;span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`"&gt;`gnupgHybrid`&lt;/span&gt; is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. &lt;span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`"&gt;`rfc9980`&lt;/span&gt; is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if &lt;span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`"&gt;`generateKeypair`&lt;/span&gt; is false.
+        /// </summary>
+        public Input<string>? GenerateKeyType
+        {
+            get => _generateKeyType;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _generateKeyType = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         [Input("generateKeypair")]
         private Input<bool>? _generateKeypair;
 
@@ -563,6 +618,18 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("publicKeyMd5")]
         public Input<string>? PublicKeyMd5 { get; set; }
+
+        /// <summary>
+        /// Key generation status. Only returned for generated keys.
+        /// </summary>
+        [Input("status")]
+        public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// Key generation error message. Only returned for generated keys.
+        /// </summary>
+        [Input("statusMessage")]
+        public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
         /// User ID who owns this GPG Key, if applicable.

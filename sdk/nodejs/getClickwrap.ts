@@ -49,13 +49,17 @@ export interface GetClickwrapArgs {
  */
 export interface GetClickwrapResult {
     /**
-     * Body text of Clickwrap (supports Markdown formatting).
+     * Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
      */
     readonly body: string;
     /**
      * Clickwrap ID
      */
     readonly id: number;
+    /**
+     * Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+     */
+    readonly inUse: boolean;
     /**
      * Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
      */

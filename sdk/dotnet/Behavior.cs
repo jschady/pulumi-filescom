@@ -299,7 +299,12 @@ namespace Jschady.Filescom
     ///                     1,
     ///                 },
     ///                 ["algorithm"] = "PGP/GPG",
-    ///                 ["suffix"] = ".gpg",
+    ///                 ["suffixes"] = new[]
+    ///                 {
+    ///                     ".gpg",
+    ///                     ".pgp",
+    ///                     ".asc",
+    ///                 },
     ///                 ["ignore_mdc_error"] = false,
     ///             },
     ///         },

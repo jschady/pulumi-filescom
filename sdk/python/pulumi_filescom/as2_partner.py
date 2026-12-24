@@ -37,7 +37,7 @@ class As2PartnerArgs:
         The set of arguments for constructing a As2Partner resource.
 
         :param pulumi.Input[_builtins.int] as2_station_id: ID of the AS2 Station associated with this partner.
-        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         :param Any additional_http_headers: Additional HTTP Headers for outgoing message sent to this partner.
         :param pulumi.Input[_builtins.str] default_mime_type: Default mime type of the file attached to the encrypted message
         :param pulumi.Input[_builtins.bool] enable_dedicated_ips: If <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, we will use your site's dedicated IPs for all outbound connections to this AS2 Partner.
@@ -97,7 +97,7 @@ class As2PartnerArgs:
     @pulumi.getter
     def uri(self) -> pulumi.Input[_builtins.str]:
         """
-        Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         """
         return pulumi.get(self, "uri")
 
@@ -304,7 +304,7 @@ class _As2PartnerState:
         :param pulumi.Input[_builtins.str] public_certificate_subject: Subject of public certificate used for message security.
         :param pulumi.Input[_builtins.str] server_certificate: Should we require that the remote HTTP server have a valid SSL Certificate for HTTPS? (This only applies to Outgoing AS2 message from Files.com to a Partner.)
         :param pulumi.Input[_builtins.str] signature_validation_level: Should Files.com require signatures on incoming AS2 messages?  <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span>: require that incoming messages are signed with a valid matching signature. <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span>: Unsigned incoming messages are allowed. <span pulumi-lang-nodejs="`auto`" pulumi-lang-dotnet="`Auto`" pulumi-lang-go="`auto`" pulumi-lang-python="`auto`" pulumi-lang-yaml="`auto`" pulumi-lang-java="`auto`" pulumi-lang-hcl="`auto`">`auto`</span>: A one-time starting state. The next message received is always accepted and switches this to <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span> if it carries a valid signature, or <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span> if it does not.
-        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         :param pulumi.Input[_builtins.int] workspace_id: ID of the Workspace associated with this AS2 Partner.
         """
         if additional_http_headers is not None:
@@ -599,7 +599,7 @@ class _As2PartnerState:
     @pulumi.getter
     def uri(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         """
         return pulumi.get(self, "uri")
 
@@ -697,7 +697,7 @@ class As2Partner(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] public_certificate: Public certificate used for message security.
         :param pulumi.Input[_builtins.str] server_certificate: Should we require that the remote HTTP server have a valid SSL Certificate for HTTPS? (This only applies to Outgoing AS2 message from Files.com to a Partner.)
         :param pulumi.Input[_builtins.str] signature_validation_level: Should Files.com require signatures on incoming AS2 messages?  <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span>: require that incoming messages are signed with a valid matching signature. <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span>: Unsigned incoming messages are allowed. <span pulumi-lang-nodejs="`auto`" pulumi-lang-dotnet="`Auto`" pulumi-lang-go="`auto`" pulumi-lang-python="`auto`" pulumi-lang-yaml="`auto`" pulumi-lang-java="`auto`" pulumi-lang-hcl="`auto`">`auto`</span>: A one-time starting state. The next message received is always accepted and switches this to <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span> if it carries a valid signature, or <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span> if it does not.
-        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         """
         ...
     @overload
@@ -871,7 +871,7 @@ class As2Partner(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] public_certificate_subject: Subject of public certificate used for message security.
         :param pulumi.Input[_builtins.str] server_certificate: Should we require that the remote HTTP server have a valid SSL Certificate for HTTPS? (This only applies to Outgoing AS2 message from Files.com to a Partner.)
         :param pulumi.Input[_builtins.str] signature_validation_level: Should Files.com require signatures on incoming AS2 messages?  <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span>: require that incoming messages are signed with a valid matching signature. <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span>: Unsigned incoming messages are allowed. <span pulumi-lang-nodejs="`auto`" pulumi-lang-dotnet="`Auto`" pulumi-lang-go="`auto`" pulumi-lang-python="`auto`" pulumi-lang-yaml="`auto`" pulumi-lang-java="`auto`" pulumi-lang-hcl="`auto`">`auto`</span>: A one-time starting state. The next message received is always accepted and switches this to <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span> if it carries a valid signature, or <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span> if it does not.
-        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        :param pulumi.Input[_builtins.str] uri: Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         :param pulumi.Input[_builtins.int] workspace_id: ID of the Workspace associated with this AS2 Partner.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1119,7 +1119,7 @@ class As2Partner(pulumi.CustomResource):
     @pulumi.getter
     def uri(self) -> pulumi.Output[_builtins.str]:
         """
-        Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         """
         return pulumi.get(self, "uri")
 

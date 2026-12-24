@@ -351,6 +351,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly bool AllowUserLevelAllowedIpOverride;
         /// <summary>
+        /// Allow per-user overrides of the FTP TLS session reuse requirement?
+        /// </summary>
+        public readonly bool AllowUserLevelFtpTlsSessionReuseOverride;
+        /// <summary>
         /// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
         /// </summary>
         public readonly bool AllowUserLevelSslOverride;
@@ -410,6 +414,10 @@ namespace Jschady.Filescom
         /// Site-wide Bundle expiration in days
         /// </summary>
         public readonly int BundleExpiration;
+        /// <summary>
+        /// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+        /// </summary>
+        public readonly int BundleMaxUses;
         /// <summary>
         /// Custom error message to show when bundle is not found.
         /// </summary>
@@ -523,6 +531,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly bool CustomNamespace;
         /// <summary>
+        /// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+        /// </summary>
+        public readonly bool DangerouslyUseCustomDomainForTransferUrls;
+        /// <summary>
         /// Is WebDAV enabled?
         /// </summary>
         public readonly bool DavEnabled;
@@ -599,6 +611,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly bool EnforceParentSiteUserIpRestrictions;
         /// <summary>
+        /// Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+        /// </summary>
+        public readonly bool ExavaultApiAvailable;
+        /// <summary>
         /// Are FedRAMP security restrictions enabled for this site?
         /// </summary>
         public readonly bool Fedramp;
@@ -618,6 +634,10 @@ namespace Jschady.Filescom
         /// Is FTP enabled?
         /// </summary>
         public readonly bool FtpEnabled;
+        /// <summary>
+        /// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+        /// </summary>
+        public readonly bool FtpTlsSessionReuseRequired;
         /// <summary>
         /// Allow group admins to create users in their groups
         /// </summary>
@@ -887,7 +907,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string Session;
         /// <summary>
-        /// Session expiry in minutes
+        /// Session expiry in minutes, from 15 to 10080. Set to null to use the default.
         /// </summary>
         public readonly int SessionExpiryMinutes;
         /// <summary>
@@ -943,7 +963,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string SitePublicHeader;
         /// <summary>
-        /// SMTP server hostname or IP
+        /// SMTP server hostname or IP. Changing this clears the saved password unless&lt;span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "&gt; smtpPassword &lt;/span&gt;is provided with the change.
         /// </summary>
         public readonly string SmtpAddress;
         /// <summary>
@@ -1047,7 +1067,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string WelcomeCustomText;
         /// <summary>
-        /// Include this email in welcome emails if enabled
+        /// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
         /// </summary>
         public readonly string WelcomeEmailCc;
         /// <summary>
@@ -1091,6 +1111,8 @@ namespace Jschady.Filescom
 
             bool allowUserLevelAllowedIpOverride,
 
+            bool allowUserLevelFtpTlsSessionReuseOverride,
+
             bool allowUserLevelSslOverride,
 
             bool allowed2faMethodBypassForFtpSftpDav,
@@ -1120,6 +1142,8 @@ namespace Jschady.Filescom
             string bundleActivityNotifications,
 
             int bundleExpiration,
+
+            int bundleMaxUses,
 
             string bundleNotFoundMessage,
 
@@ -1177,6 +1201,8 @@ namespace Jschady.Filescom
 
             bool customNamespace,
 
+            bool dangerouslyUseCustomDomainForTransferUrls,
+
             bool davEnabled,
 
             bool davUserRootEnabled,
@@ -1215,6 +1241,8 @@ namespace Jschady.Filescom
 
             bool enforceParentSiteUserIpRestrictions,
 
+            bool exavaultApiAvailable,
+
             bool fedramp,
 
             bool fileActivityEventsEnabled,
@@ -1224,6 +1252,8 @@ namespace Jschady.Filescom
             bool folderPermissionsGroupsOnly,
 
             bool ftpEnabled,
+
+            bool ftpTlsSessionReuseRequired,
 
             bool groupAdminsCanAddUsers,
 
@@ -1460,6 +1490,7 @@ namespace Jschady.Filescom
             AllowBundleNames = allowBundleNames;
             AllowUserLevel2faOverride = allowUserLevel2faOverride;
             AllowUserLevelAllowedIpOverride = allowUserLevelAllowedIpOverride;
+            AllowUserLevelFtpTlsSessionReuseOverride = allowUserLevelFtpTlsSessionReuseOverride;
             AllowUserLevelSslOverride = allowUserLevelSslOverride;
             Allowed2faMethodBypassForFtpSftpDav = allowed2faMethodBypassForFtpSftpDav;
             Allowed2faMethodEmail = allowed2faMethodEmail;
@@ -1475,6 +1506,7 @@ namespace Jschady.Filescom
             AskAboutOverwrites = askAboutOverwrites;
             BundleActivityNotifications = bundleActivityNotifications;
             BundleExpiration = bundleExpiration;
+            BundleMaxUses = bundleMaxUses;
             BundleNotFoundMessage = bundleNotFoundMessage;
             BundlePasswordRequired = bundlePasswordRequired;
             BundleRecipientBlacklistDomains = bundleRecipientBlacklistDomains;
@@ -1503,6 +1535,7 @@ namespace Jschady.Filescom
             CreatedAt = createdAt;
             Currency = currency;
             CustomNamespace = customNamespace;
+            DangerouslyUseCustomDomainForTransferUrls = dangerouslyUseCustomDomainForTransferUrls;
             DavEnabled = davEnabled;
             DavUserRootEnabled = davUserRootEnabled;
             DaysToRetainBackups = daysToRetainBackups;
@@ -1522,11 +1555,13 @@ namespace Jschady.Filescom
             Email = email;
             EmailFooterCustomText = emailFooterCustomText;
             EnforceParentSiteUserIpRestrictions = enforceParentSiteUserIpRestrictions;
+            ExavaultApiAvailable = exavaultApiAvailable;
             Fedramp = fedramp;
             FileActivityEventsEnabled = fileActivityEventsEnabled;
             FilesComRemoteServerEnabled = filesComRemoteServerEnabled;
             FolderPermissionsGroupsOnly = folderPermissionsGroupsOnly;
             FtpEnabled = ftpEnabled;
+            FtpTlsSessionReuseRequired = ftpTlsSessionReuseRequired;
             GroupAdminsCanAddUsers = groupAdminsCanAddUsers;
             GroupAdminsCanBypassUserLifecycleRules = groupAdminsCanBypassUserLifecycleRules;
             GroupAdminsCanDeleteUsers = groupAdminsCanDeleteUsers;

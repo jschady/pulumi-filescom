@@ -65,10 +65,12 @@ type LookupClickwrapArgs struct {
 
 // A collection of values returned by getClickwrap.
 type LookupClickwrapResult struct {
-	// Body text of Clickwrap (supports Markdown formatting).
+	// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 	Body string `pulumi:"body"`
 	// Clickwrap ID
 	Id int `pulumi:"id"`
+	// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+	InUse bool `pulumi:"inUse"`
 	// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
 	Name string `pulumi:"name"`
 	// Use this Clickwrap for Bundles?
@@ -109,7 +111,7 @@ func (o LookupClickwrapResultOutput) ToLookupClickwrapResultOutputWithContext(ct
 	return o
 }
 
-// Body text of Clickwrap (supports Markdown formatting).
+// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
 func (o LookupClickwrapResultOutput) Body() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupClickwrapResult) string { return v.Body }).(pulumi.StringOutput)
 }
@@ -117,6 +119,11 @@ func (o LookupClickwrapResultOutput) Body() pulumi.StringOutput {
 // Clickwrap ID
 func (o LookupClickwrapResultOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupClickwrapResult) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+func (o LookupClickwrapResultOutput) InUse() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupClickwrapResult) bool { return v.InUse }).(pulumi.BoolOutput)
 }
 
 // Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)

@@ -126,14 +126,16 @@ type Bundle struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Should folder uploads be prevented?
 	DontAllowFoldersInUploads pulumi.BoolOutput `pulumi:"dontAllowFoldersInUploads"`
-	// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+	// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 	DontSeparateSubmissionsByFolder pulumi.BoolOutput `pulumi:"dontSeparateSubmissionsByFolder"`
 	// Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
 	EffectiveExpiresAt pulumi.StringOutput `pulumi:"effectiveExpiresAt"`
+	// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+	EffectiveMaxUses pulumi.IntOutput `pulumi:"effectiveMaxUses"`
 	// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
 	ExpiresAt pulumi.StringOutput `pulumi:"expiresAt"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+	// Has no effect. A Share Link's snapshot is always finalized when the link is created.
 	FinalizeSnapshot pulumi.BoolPtrOutput `pulumi:"finalizeSnapshot"`
 	// Custom Form to use
 	FormFieldSet pulumi.StringOutput `pulumi:"formFieldSet"`
@@ -148,7 +150,7 @@ type Bundle struct {
 	InboxId pulumi.IntOutput `pulumi:"inboxId"`
 	// Internal name for identifying this Share Link.
 	InternalName pulumi.StringOutput `pulumi:"internalName"`
-	// Maximum number of times bundle can be accessed
+	// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 	MaxUses pulumi.IntOutput `pulumi:"maxUses"`
 	// Bundle internal note
 	Note pulumi.StringOutput `pulumi:"note"`
@@ -287,14 +289,16 @@ type bundleState struct {
 	Description *string `pulumi:"description"`
 	// Should folder uploads be prevented?
 	DontAllowFoldersInUploads *bool `pulumi:"dontAllowFoldersInUploads"`
-	// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+	// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 	DontSeparateSubmissionsByFolder *bool `pulumi:"dontSeparateSubmissionsByFolder"`
 	// Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
 	EffectiveExpiresAt *string `pulumi:"effectiveExpiresAt"`
+	// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+	EffectiveMaxUses *int `pulumi:"effectiveMaxUses"`
 	// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
 	ExpiresAt *string `pulumi:"expiresAt"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+	// Has no effect. A Share Link's snapshot is always finalized when the link is created.
 	FinalizeSnapshot *bool `pulumi:"finalizeSnapshot"`
 	// Custom Form to use
 	FormFieldSet *string `pulumi:"formFieldSet"`
@@ -309,7 +313,7 @@ type bundleState struct {
 	InboxId *int `pulumi:"inboxId"`
 	// Internal name for identifying this Share Link.
 	InternalName *string `pulumi:"internalName"`
-	// Maximum number of times bundle can be accessed
+	// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 	MaxUses *int `pulumi:"maxUses"`
 	// Bundle internal note
 	Note *string `pulumi:"note"`
@@ -397,14 +401,16 @@ type BundleState struct {
 	Description pulumi.StringPtrInput
 	// Should folder uploads be prevented?
 	DontAllowFoldersInUploads pulumi.BoolPtrInput
-	// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+	// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 	DontSeparateSubmissionsByFolder pulumi.BoolPtrInput
 	// Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
 	EffectiveExpiresAt pulumi.StringPtrInput
+	// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+	EffectiveMaxUses pulumi.IntPtrInput
 	// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
 	ExpiresAt pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+	// Has no effect. A Share Link's snapshot is always finalized when the link is created.
 	FinalizeSnapshot pulumi.BoolPtrInput
 	// Custom Form to use
 	FormFieldSet pulumi.StringPtrInput
@@ -419,7 +425,7 @@ type BundleState struct {
 	InboxId pulumi.IntPtrInput
 	// Internal name for identifying this Share Link.
 	InternalName pulumi.StringPtrInput
-	// Maximum number of times bundle can be accessed
+	// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 	MaxUses pulumi.IntPtrInput
 	// Bundle internal note
 	Note pulumi.StringPtrInput
@@ -495,12 +501,12 @@ type bundleArgs struct {
 	CreateSnapshot *bool `pulumi:"createSnapshot"`
 	// Public description
 	Description *string `pulumi:"description"`
-	// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+	// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 	DontSeparateSubmissionsByFolder *bool `pulumi:"dontSeparateSubmissionsByFolder"`
 	// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
 	ExpiresAt *string `pulumi:"expiresAt"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+	// Has no effect. A Share Link's snapshot is always finalized when the link is created.
 	FinalizeSnapshot *bool `pulumi:"finalizeSnapshot"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Id of Form Field Set to use with this bundle
@@ -511,7 +517,7 @@ type bundleArgs struct {
 	InboxId *int `pulumi:"inboxId"`
 	// Internal name for identifying this Share Link.
 	InternalName *string `pulumi:"internalName"`
-	// Maximum number of times bundle can be accessed
+	// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 	MaxUses *int `pulumi:"maxUses"`
 	// Bundle internal note
 	Note *string `pulumi:"note"`
@@ -565,12 +571,12 @@ type BundleArgs struct {
 	CreateSnapshot pulumi.BoolPtrInput
 	// Public description
 	Description pulumi.StringPtrInput
-	// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+	// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 	DontSeparateSubmissionsByFolder pulumi.BoolPtrInput
 	// Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
 	ExpiresAt pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+	// Has no effect. A Share Link's snapshot is always finalized when the link is created.
 	FinalizeSnapshot pulumi.BoolPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Id of Form Field Set to use with this bundle
@@ -581,7 +587,7 @@ type BundleArgs struct {
 	InboxId pulumi.IntPtrInput
 	// Internal name for identifying this Share Link.
 	InternalName pulumi.StringPtrInput
-	// Maximum number of times bundle can be accessed
+	// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 	MaxUses pulumi.IntPtrInput
 	// Bundle internal note
 	Note pulumi.StringPtrInput
@@ -790,7 +796,7 @@ func (o BundleOutput) DontAllowFoldersInUploads() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Bundle) pulumi.BoolOutput { return v.DontAllowFoldersInUploads }).(pulumi.BoolOutput)
 }
 
-// Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+// Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
 func (o BundleOutput) DontSeparateSubmissionsByFolder() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Bundle) pulumi.BoolOutput { return v.DontSeparateSubmissionsByFolder }).(pulumi.BoolOutput)
 }
@@ -800,13 +806,18 @@ func (o BundleOutput) EffectiveExpiresAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Bundle) pulumi.StringOutput { return v.EffectiveExpiresAt }).(pulumi.StringOutput)
 }
 
+// Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+func (o BundleOutput) EffectiveMaxUses() pulumi.IntOutput {
+	return o.ApplyT(func(v *Bundle) pulumi.IntOutput { return v.EffectiveMaxUses }).(pulumi.IntOutput)
+}
+
 // Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
 func (o BundleOutput) ExpiresAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Bundle) pulumi.StringOutput { return v.ExpiresAt }).(pulumi.StringOutput)
 }
 
 // **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-// If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+// Has no effect. A Share Link's snapshot is always finalized when the link is created.
 func (o BundleOutput) FinalizeSnapshot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Bundle) pulumi.BoolPtrOutput { return v.FinalizeSnapshot }).(pulumi.BoolPtrOutput)
 }
@@ -842,7 +853,7 @@ func (o BundleOutput) InternalName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Bundle) pulumi.StringOutput { return v.InternalName }).(pulumi.StringOutput)
 }
 
-// Maximum number of times bundle can be accessed
+// Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
 func (o BundleOutput) MaxUses() pulumi.IntOutput {
 	return o.ApplyT(func(v *Bundle) pulumi.IntOutput { return v.MaxUses }).(pulumi.IntOutput)
 }

@@ -36,6 +36,11 @@ namespace Jschady.Filescom
     ///         CcEmailsToResponsibleParty = false,
     ///         Notes = "This is a note about the partner.",
     ///         PartnerChannelTemplateId = 1,
+    ///         PartnerChannelTemplateIds = new[]
+    ///         {
+    ///             1,
+    ///             2,
+    ///         },
     ///         ResponsibleGroupId = 1,
     ///         ResponsibleUserId = 1,
     ///         ShowPartnerChannelHomePage = false,
@@ -75,7 +80,7 @@ namespace Jschady.Filescom
         public Output<bool> AllowBypassing2faPolicies { get; private set; } = null!;
 
         /// <summary>
-        /// Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        /// Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         /// </summary>
         [Output("allowCredentialChanges")]
         public Output<bool> AllowCredentialChanges { get; private set; } = null!;
@@ -99,7 +104,7 @@ namespace Jschady.Filescom
         public Output<string> AllowedIps { get; private set; } = null!;
 
         /// <summary>
-        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, emails sent to Partner users are copied to the responsible User or Group.
+        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         /// </summary>
         [Output("ccEmailsToResponsibleParty")]
         public Output<bool> CcEmailsToResponsibleParty { get; private set; } = null!;
@@ -129,10 +134,16 @@ namespace Jschady.Filescom
         public Output<ImmutableArray<int>> PartnerAdminIds { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the Partner Channel Template assigned to this Partner.
+        /// First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         /// </summary>
         [Output("partnerChannelTemplateId")]
         public Output<int> PartnerChannelTemplateId { get; private set; } = null!;
+
+        /// <summary>
+        /// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        /// </summary>
+        [Output("partnerChannelTemplateIds")]
+        public Output<ImmutableArray<int>> PartnerChannelTemplateIds { get; private set; } = null!;
 
         /// <summary>
         /// This site's role for this Partner in Connected Sites relationships. &lt;span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`"&gt;`host`&lt;/span&gt; is a Partner this site configured. &lt;span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`"&gt;`guest`&lt;/span&gt; is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. &lt;span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`"&gt;`hostAndGuest`&lt;/span&gt; is a configured Partner that is also the guest side of a connection. Promote a &lt;span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`"&gt;`guest`&lt;/span&gt; Partner by setting this to &lt;span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`"&gt;`hostAndGuest`&lt;/span&gt; together with a &lt;span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`"&gt;`rootFolder`&lt;/span&gt;.
@@ -242,7 +253,7 @@ namespace Jschady.Filescom
         public Input<bool>? AllowBypassing2faPolicies { get; set; }
 
         /// <summary>
-        /// Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        /// Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         /// </summary>
         [Input("allowCredentialChanges")]
         public Input<bool>? AllowCredentialChanges { get; set; }
@@ -266,7 +277,7 @@ namespace Jschady.Filescom
         public Input<string>? AllowedIps { get; set; }
 
         /// <summary>
-        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, emails sent to Partner users are copied to the responsible User or Group.
+        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         /// </summary>
         [Input("ccEmailsToResponsibleParty")]
         public Input<bool>? CcEmailsToResponsibleParty { get; set; }
@@ -284,10 +295,22 @@ namespace Jschady.Filescom
         public Input<string>? Notes { get; set; }
 
         /// <summary>
-        /// ID of the Partner Channel Template assigned to this Partner.
+        /// First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         /// </summary>
         [Input("partnerChannelTemplateId")]
         public Input<int>? PartnerChannelTemplateId { get; set; }
+
+        [Input("partnerChannelTemplateIds")]
+        private InputList<int>? _partnerChannelTemplateIds;
+
+        /// <summary>
+        /// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        /// </summary>
+        public InputList<int> PartnerChannelTemplateIds
+        {
+            get => _partnerChannelTemplateIds ?? (_partnerChannelTemplateIds = new InputList<int>());
+            set => _partnerChannelTemplateIds = value;
+        }
 
         /// <summary>
         /// This site's role for this Partner in Connected Sites relationships. &lt;span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`"&gt;`host`&lt;/span&gt; is a Partner this site configured. &lt;span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`"&gt;`guest`&lt;/span&gt; is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. &lt;span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`"&gt;`hostAndGuest`&lt;/span&gt; is a configured Partner that is also the guest side of a connection. Promote a &lt;span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`"&gt;`guest`&lt;/span&gt; Partner by setting this to &lt;span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`"&gt;`hostAndGuest`&lt;/span&gt; together with a &lt;span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`"&gt;`rootFolder`&lt;/span&gt;.
@@ -352,7 +375,7 @@ namespace Jschady.Filescom
         public Input<bool>? AllowBypassing2faPolicies { get; set; }
 
         /// <summary>
-        /// Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        /// Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         /// </summary>
         [Input("allowCredentialChanges")]
         public Input<bool>? AllowCredentialChanges { get; set; }
@@ -376,7 +399,7 @@ namespace Jschady.Filescom
         public Input<string>? AllowedIps { get; set; }
 
         /// <summary>
-        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, emails sent to Partner users are copied to the responsible User or Group.
+        /// When &lt;span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`"&gt;`true`&lt;/span&gt;, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         /// </summary>
         [Input("ccEmailsToResponsibleParty")]
         public Input<bool>? CcEmailsToResponsibleParty { get; set; }
@@ -412,10 +435,22 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// ID of the Partner Channel Template assigned to this Partner.
+        /// First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         /// </summary>
         [Input("partnerChannelTemplateId")]
         public Input<int>? PartnerChannelTemplateId { get; set; }
+
+        [Input("partnerChannelTemplateIds")]
+        private InputList<int>? _partnerChannelTemplateIds;
+
+        /// <summary>
+        /// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        /// </summary>
+        public InputList<int> PartnerChannelTemplateIds
+        {
+            get => _partnerChannelTemplateIds ?? (_partnerChannelTemplateIds = new InputList<int>());
+            set => _partnerChannelTemplateIds = value;
+        }
 
         /// <summary>
         /// This site's role for this Partner in Connected Sites relationships. &lt;span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`"&gt;`host`&lt;/span&gt; is a Partner this site configured. &lt;span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`"&gt;`guest`&lt;/span&gt; is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. &lt;span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`"&gt;`hostAndGuest`&lt;/span&gt; is a configured Partner that is also the guest side of a connection. Promote a &lt;span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`"&gt;`guest`&lt;/span&gt; Partner by setting this to &lt;span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`"&gt;`hostAndGuest`&lt;/span&gt; together with a &lt;span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`"&gt;`rootFolder`&lt;/span&gt;.

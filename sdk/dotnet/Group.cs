@@ -17,6 +17,8 @@ namespace Jschady.Filescom
     /// 
     /// Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
     /// 
+    /// Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
+    /// 
     /// ## Example Usage
     /// 
     /// &lt;!--Start PulumiCodeChooser --&gt;
@@ -65,7 +67,7 @@ namespace Jschady.Filescom
     public partial class Group : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Comma-delimited list of user IDs who are group administrators (separated by commas)
+        /// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in &lt;span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`"&gt;`userIds`&lt;/span&gt;.
         /// </summary>
         [Output("adminIds")]
         public Output<string> AdminIds { get; private set; } = null!;
@@ -119,6 +121,12 @@ namespace Jschady.Filescom
         public Output<string> Notes { get; private set; } = null!;
 
         /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        [Output("preferredWorkspaceId")]
+        public Output<int> PreferredWorkspaceId { get; private set; } = null!;
+
+        /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.
         /// </summary>
         [Output("restapiPermission")]
@@ -143,7 +151,7 @@ namespace Jschady.Filescom
         public Output<int> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// Comma-delimited list of user IDs who belong to this group (separated by commas)
+        /// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         /// </summary>
         [Output("userIds")]
         public Output<string> UserIds { get; private set; } = null!;
@@ -208,7 +216,7 @@ namespace Jschady.Filescom
     public sealed class GroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comma-delimited list of user IDs who are group administrators (separated by commas)
+        /// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in &lt;span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`"&gt;`userIds`&lt;/span&gt;.
         /// </summary>
         [Input("adminIds")]
         public Input<string>? AdminIds { get; set; }
@@ -260,6 +268,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("notes")]
         public Input<string>? Notes { get; set; }
+
+        /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        [Input("preferredWorkspaceId")]
+        public Input<int>? PreferredWorkspaceId { get; set; }
 
         /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.
@@ -280,7 +294,7 @@ namespace Jschady.Filescom
         public Input<bool>? SftpPermission { get; set; }
 
         /// <summary>
-        /// Comma-delimited list of user IDs who belong to this group (separated by commas)
+        /// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         /// </summary>
         [Input("userIds")]
         public Input<string>? UserIds { get; set; }
@@ -300,7 +314,7 @@ namespace Jschady.Filescom
     public sealed class GroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comma-delimited list of user IDs who are group administrators (separated by commas)
+        /// Comma-delimited list of Group Admin user IDs. These users are also group members and are included in &lt;span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`"&gt;`userIds`&lt;/span&gt;.
         /// </summary>
         [Input("adminIds")]
         public Input<string>? AdminIds { get; set; }
@@ -352,6 +366,12 @@ namespace Jschady.Filescom
         /// </summary>
         [Input("notes")]
         public Input<string>? Notes { get; set; }
+
+        /// <summary>
+        /// Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        /// </summary>
+        [Input("preferredWorkspaceId")]
+        public Input<int>? PreferredWorkspaceId { get; set; }
 
         /// <summary>
         /// If true, users in this group can use the REST API to login.  This will override a false value of &lt;span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`"&gt;`restapiPermission`&lt;/span&gt; on the user level.
@@ -378,7 +398,7 @@ namespace Jschady.Filescom
         public Input<int>? SiteId { get; set; }
 
         /// <summary>
-        /// Comma-delimited list of user IDs who belong to this group (separated by commas)
+        /// Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         /// </summary>
         [Input("userIds")]
         public Input<string>? UserIds { get; set; }

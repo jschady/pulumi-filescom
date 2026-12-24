@@ -17,7 +17,7 @@ namespace Jschady.Filescom.Outputs
         /// <summary>
         /// Configuration fields for this node type.
         /// </summary>
-        public readonly Outputs.AutomationDefinitionNodeGpgDecryptConfig Config;
+        public readonly Outputs.AutomationDefinitionNodeGpgDecryptConfig? Config;
         /// <summary>
         /// Unique node ID within the graph.
         /// </summary>
@@ -29,7 +29,7 @@ namespace Jschady.Filescom.Outputs
 
         [OutputConstructor]
         private AutomationDefinitionNodeGpgDecrypt(
-            Outputs.AutomationDefinitionNodeGpgDecryptConfig config,
+            Outputs.AutomationDefinitionNodeGpgDecryptConfig? config,
 
             string id,
 

@@ -26,7 +26,7 @@ class GetBundleResult:
     """
     A collection of values returned by getBundle.
     """
-    def __init__(__self__, bundlepaths=None, bypasses_site_expiration_rules=None, clickwrap_body=None, clickwrap_id=None, code=None, color_left=None, color_link=None, color_text=None, color_top=None, color_top_text=None, created_at=None, deleted=None, deleted_at=None, description=None, dont_allow_folders_in_uploads=None, dont_separate_submissions_by_folder=None, effective_expires_at=None, expires_at=None, form_field_set=None, group_id=None, has_inbox=None, id=None, inbox_id=None, internal_name=None, max_uses=None, note=None, password_protected=None, path_template=None, path_template_time_zone=None, paths=None, permissions=None, preview_only=None, requested_upload_slots=None, require_logout=None, require_registration=None, require_share_recipient=None, send_email_receipt_to_uploader=None, send_one_time_password_to_recipient_at_registration=None, skip_company=None, skip_email=None, skip_name=None, snapshot_id=None, start_access_on_date=None, url=None, user_id=None, username=None, watermark_attachment=None, watermark_value=None, workspace_id=None):
+    def __init__(__self__, bundlepaths=None, bypasses_site_expiration_rules=None, clickwrap_body=None, clickwrap_id=None, code=None, color_left=None, color_link=None, color_text=None, color_top=None, color_top_text=None, created_at=None, deleted=None, deleted_at=None, description=None, dont_allow_folders_in_uploads=None, dont_separate_submissions_by_folder=None, effective_expires_at=None, effective_max_uses=None, expires_at=None, form_field_set=None, group_id=None, has_inbox=None, id=None, inbox_id=None, internal_name=None, max_uses=None, note=None, password_protected=None, path_template=None, path_template_time_zone=None, paths=None, permissions=None, preview_only=None, requested_upload_slots=None, require_logout=None, require_registration=None, require_share_recipient=None, send_email_receipt_to_uploader=None, send_one_time_password_to_recipient_at_registration=None, skip_company=None, skip_email=None, skip_name=None, snapshot_id=None, start_access_on_date=None, url=None, user_id=None, username=None, watermark_attachment=None, watermark_value=None, workspace_id=None):
         if bundlepaths and not isinstance(bundlepaths, dict):
             raise TypeError("Expected argument 'bundlepaths' to be a dict")
         pulumi.set(__self__, "bundlepaths", bundlepaths)
@@ -78,6 +78,9 @@ class GetBundleResult:
         if effective_expires_at and not isinstance(effective_expires_at, str):
             raise TypeError("Expected argument 'effective_expires_at' to be a str")
         pulumi.set(__self__, "effective_expires_at", effective_expires_at)
+        if effective_max_uses and not isinstance(effective_max_uses, int):
+            raise TypeError("Expected argument 'effective_max_uses' to be a int")
+        pulumi.set(__self__, "effective_max_uses", effective_max_uses)
         if expires_at and not isinstance(expires_at, str):
             raise TypeError("Expected argument 'expires_at' to be a str")
         pulumi.set(__self__, "expires_at", expires_at)
@@ -299,7 +302,7 @@ class GetBundleResult:
     @pulumi.getter(name="dontSeparateSubmissionsByFolder")
     def dont_separate_submissions_by_folder(self) -> _builtins.bool:
         """
-        Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         """
         return pulumi.get(self, "dont_separate_submissions_by_folder")
 
@@ -310,6 +313,14 @@ class GetBundleResult:
         Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
         """
         return pulumi.get(self, "effective_expires_at")
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveMaxUses")
+    def effective_max_uses(self) -> _builtins.int:
+        """
+        Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+        """
+        return pulumi.get(self, "effective_max_uses")
 
     @_builtins.property
     @pulumi.getter(name="expiresAt")
@@ -371,7 +382,7 @@ class GetBundleResult:
     @pulumi.getter(name="maxUses")
     def max_uses(self) -> _builtins.int:
         """
-        Maximum number of times bundle can be accessed
+        Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         """
         return pulumi.get(self, "max_uses")
 
@@ -588,6 +599,7 @@ class AwaitableGetBundleResult(GetBundleResult):
             dont_allow_folders_in_uploads=self.dont_allow_folders_in_uploads,
             dont_separate_submissions_by_folder=self.dont_separate_submissions_by_folder,
             effective_expires_at=self.effective_expires_at,
+            effective_max_uses=self.effective_max_uses,
             expires_at=self.expires_at,
             form_field_set=self.form_field_set,
             group_id=self.group_id,
@@ -667,6 +679,7 @@ def get_bundle(id: Optional[_builtins.int] = None,
         dont_allow_folders_in_uploads=pulumi.get(__ret__, 'dont_allow_folders_in_uploads'),
         dont_separate_submissions_by_folder=pulumi.get(__ret__, 'dont_separate_submissions_by_folder'),
         effective_expires_at=pulumi.get(__ret__, 'effective_expires_at'),
+        effective_max_uses=pulumi.get(__ret__, 'effective_max_uses'),
         expires_at=pulumi.get(__ret__, 'expires_at'),
         form_field_set=pulumi.get(__ret__, 'form_field_set'),
         group_id=pulumi.get(__ret__, 'group_id'),
@@ -743,6 +756,7 @@ def get_bundle_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         dont_allow_folders_in_uploads=pulumi.get(__response__, 'dont_allow_folders_in_uploads'),
         dont_separate_submissions_by_folder=pulumi.get(__response__, 'dont_separate_submissions_by_folder'),
         effective_expires_at=pulumi.get(__response__, 'effective_expires_at'),
+        effective_max_uses=pulumi.get(__response__, 'effective_max_uses'),
         expires_at=pulumi.get(__response__, 'expires_at'),
         form_field_set=pulumi.get(__response__, 'form_field_set'),
         group_id=pulumi.get(__response__, 'group_id'),

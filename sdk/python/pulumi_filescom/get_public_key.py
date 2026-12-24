@@ -26,7 +26,7 @@ class GetPublicKeyResult:
     """
     A collection of values returned by getPublicKey.
     """
-    def __init__(__self__, created_at=None, expired=None, expires_at=None, fingerprint=None, fingerprint_sha256=None, generated_private_key=None, generated_public_key=None, id=None, last_login_at=None, status=None, title=None, user_id=None, username=None, workspace_id=None):
+    def __init__(__self__, created_at=None, expired=None, expires_at=None, fingerprint=None, fingerprint_sha256=None, generated_private_key=None, generated_public_key=None, id=None, key_size=None, key_type=None, last_login_at=None, status=None, title=None, user_id=None, username=None, workspace_id=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -51,6 +51,12 @@ class GetPublicKeyResult:
         if id and not isinstance(id, int):
             raise TypeError("Expected argument 'id' to be a int")
         pulumi.set(__self__, "id", id)
+        if key_size and not isinstance(key_size, int):
+            raise TypeError("Expected argument 'key_size' to be a int")
+        pulumi.set(__self__, "key_size", key_size)
+        if key_type and not isinstance(key_type, str):
+            raise TypeError("Expected argument 'key_type' to be a str")
+        pulumi.set(__self__, "key_type", key_type)
         if last_login_at and not isinstance(last_login_at, str):
             raise TypeError("Expected argument 'last_login_at' to be a str")
         pulumi.set(__self__, "last_login_at", last_login_at)
@@ -114,7 +120,7 @@ class GetPublicKeyResult:
     @pulumi.getter(name="generatedPrivateKey")
     def generated_private_key(self) -> _builtins.str:
         """
-        Only returned when generating keys. Private key generated for the user.
+        Available for 60 minutes after key creation, only to the API key or login session that requested generation.
         """
         return pulumi.get(self, "generated_private_key")
 
@@ -133,6 +139,22 @@ class GetPublicKeyResult:
         Public key ID
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="keySize")
+    def key_size(self) -> _builtins.int:
+        """
+        SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+        """
+        return pulumi.get(self, "key_size")
+
+    @_builtins.property
+    @pulumi.getter(name="keyType")
+    def key_type(self) -> _builtins.str:
+        """
+        SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+        """
+        return pulumi.get(self, "key_type")
 
     @_builtins.property
     @pulumi.getter(name="lastLoginAt")
@@ -197,6 +219,8 @@ class AwaitableGetPublicKeyResult(GetPublicKeyResult):
             generated_private_key=self.generated_private_key,
             generated_public_key=self.generated_public_key,
             id=self.id,
+            key_size=self.key_size,
+            key_type=self.key_type,
             last_login_at=self.last_login_at,
             status=self.status,
             title=self.title,
@@ -211,6 +235,8 @@ def get_public_key(id: Optional[_builtins.int] = None,
     A PublicKey is used to authenticate to Files.com via SFTP (SSH File Transfer Protocol). This method of authentication allows users to use their private key (which is never shared with Files.com) to authenticate themselves against the PublicKey stored on Files.com.
 
     When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
+
+    Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
 
     Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 
@@ -246,6 +272,8 @@ def get_public_key(id: Optional[_builtins.int] = None,
         generated_private_key=pulumi.get(__ret__, 'generated_private_key'),
         generated_public_key=pulumi.get(__ret__, 'generated_public_key'),
         id=pulumi.get(__ret__, 'id'),
+        key_size=pulumi.get(__ret__, 'key_size'),
+        key_type=pulumi.get(__ret__, 'key_type'),
         last_login_at=pulumi.get(__ret__, 'last_login_at'),
         status=pulumi.get(__ret__, 'status'),
         title=pulumi.get(__ret__, 'title'),
@@ -258,6 +286,8 @@ def get_public_key_output(id: pulumi.Input[Optional[_builtins.int]] = None,
     A PublicKey is used to authenticate to Files.com via SFTP (SSH File Transfer Protocol). This method of authentication allows users to use their private key (which is never shared with Files.com) to authenticate themselves against the PublicKey stored on Files.com.
 
     When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
+
+    Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
 
     Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 
@@ -292,6 +322,8 @@ def get_public_key_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         generated_private_key=pulumi.get(__response__, 'generated_private_key'),
         generated_public_key=pulumi.get(__response__, 'generated_public_key'),
         id=pulumi.get(__response__, 'id'),
+        key_size=pulumi.get(__response__, 'key_size'),
+        key_type=pulumi.get(__response__, 'key_type'),
         last_login_at=pulumi.get(__response__, 'last_login_at'),
         status=pulumi.get(__response__, 'status'),
         title=pulumi.get(__response__, 'title'),

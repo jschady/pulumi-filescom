@@ -114,7 +114,7 @@ export interface GetAs2PartnerResult {
      */
     readonly signatureValidationLevel: string;
     /**
-     * Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+     * Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
      */
     readonly uri: string;
     /**

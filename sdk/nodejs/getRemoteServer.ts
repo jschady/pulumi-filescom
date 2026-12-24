@@ -105,7 +105,7 @@ export interface GetRemoteServerResult {
      */
     readonly awsAccessKey: string;
     /**
-     * Azure Blob Storage: Account name
+     * Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     readonly azureBlobStorageAccount: string;
     /**
@@ -113,7 +113,7 @@ export interface GetRemoteServerResult {
      */
     readonly azureBlobStorageContainer: string;
     /**
-     * Azure Blob Storage: Custom DNS suffix
+     * Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     readonly azureBlobStorageDnsSuffix: string;
     /**
@@ -121,11 +121,11 @@ export interface GetRemoteServerResult {
      */
     readonly azureBlobStorageHierarchicalNamespace: boolean;
     /**
-     * Azure Files: Storage Account name
+     * Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
      */
     readonly azureFilesStorageAccount: string;
     /**
-     * Azure Files: Custom DNS suffix
+     * Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
      */
     readonly azureFilesStorageDnsSuffix: string;
     /**
@@ -153,7 +153,7 @@ export interface GetRemoteServerResult {
      */
     readonly cloudflareBucket: string;
     /**
-     * Cloudflare: endpoint
+     * Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     readonly cloudflareEndpoint: string;
     /**
@@ -241,7 +241,7 @@ export interface GetRemoteServerResult {
      */
     readonly googleCloudStorageS3CompatibleAccessKey: string;
     /**
-     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+     * Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
      */
     readonly hostname: string;
     /**
@@ -273,7 +273,7 @@ export interface GetRemoteServerResult {
      */
     readonly oneDriveAccountType: string;
     /**
-     * Route traffic to outbound on a files-agent
+     * Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
      */
     readonly outboundAgentId: number;
     /**
@@ -325,7 +325,7 @@ export interface GetRemoteServerResult {
      */
     readonly s3CompatibleBucket: string;
     /**
-     * S3-compatible: endpoint
+     * S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
      */
     readonly s3CompatibleEndpoint: string;
     /**

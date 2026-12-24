@@ -27,7 +27,7 @@ class ClickwrapArgs:
         """
         The set of arguments for constructing a Clickwrap resource.
 
-        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting).
+        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         :param pulumi.Input[_builtins.str] name: Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
         :param pulumi.Input[_builtins.str] use_with_bundles: Use this Clickwrap for Bundles?
         :param pulumi.Input[_builtins.str] use_with_inboxes: Use this Clickwrap for Inboxes?
@@ -48,7 +48,7 @@ class ClickwrapArgs:
     @pulumi.getter
     def body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Body text of Clickwrap (supports Markdown formatting).
+        Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         """
         return pulumi.get(self, "body")
 
@@ -109,6 +109,7 @@ class ClickwrapArgs:
 class _ClickwrapState:
     def __init__(__self__, *,
                  body: pulumi.Input[Optional[_builtins.str]] = None,
+                 in_use: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  use_with_bundles: pulumi.Input[Optional[_builtins.str]] = None,
                  use_with_inboxes: pulumi.Input[Optional[_builtins.str]] = None,
@@ -116,7 +117,8 @@ class _ClickwrapState:
         """
         Input properties used for looking up and filtering Clickwrap resources.
 
-        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting).
+        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
+        :param pulumi.Input[_builtins.bool] in_use: Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
         :param pulumi.Input[_builtins.str] name: Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
         :param pulumi.Input[_builtins.str] use_with_bundles: Use this Clickwrap for Bundles?
         :param pulumi.Input[_builtins.str] use_with_inboxes: Use this Clickwrap for Inboxes?
@@ -124,6 +126,8 @@ class _ClickwrapState:
         """
         if body is not None:
             pulumi.set(__self__, "body", body)
+        if in_use is not None:
+            pulumi.set(__self__, "in_use", in_use)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if use_with_bundles is not None:
@@ -137,13 +141,25 @@ class _ClickwrapState:
     @pulumi.getter
     def body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Body text of Clickwrap (supports Markdown formatting).
+        Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         """
         return pulumi.get(self, "body")
 
     @body.setter
     def body(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "body", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inUse")
+    def in_use(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+        """
+        return pulumi.get(self, "in_use")
+
+    @in_use.setter
+    def in_use(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "in_use", value)
 
     @_builtins.property
     @pulumi.getter
@@ -245,7 +261,7 @@ class Clickwrap(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting).
+        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         :param pulumi.Input[_builtins.str] name: Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
         :param pulumi.Input[_builtins.str] use_with_bundles: Use this Clickwrap for Bundles?
         :param pulumi.Input[_builtins.str] use_with_inboxes: Use this Clickwrap for Inboxes?
@@ -328,6 +344,7 @@ class Clickwrap(pulumi.CustomResource):
             __props__.__dict__["use_with_bundles"] = use_with_bundles
             __props__.__dict__["use_with_inboxes"] = use_with_inboxes
             __props__.__dict__["use_with_users"] = use_with_users
+            __props__.__dict__["in_use"] = None
         super(Clickwrap, __self__).__init__(
             'filescom:index/clickwrap:Clickwrap',
             resource_name,
@@ -339,6 +356,7 @@ class Clickwrap(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             body: pulumi.Input[Optional[_builtins.str]] = None,
+            in_use: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             use_with_bundles: pulumi.Input[Optional[_builtins.str]] = None,
             use_with_inboxes: pulumi.Input[Optional[_builtins.str]] = None,
@@ -350,7 +368,8 @@ class Clickwrap(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting).
+        :param pulumi.Input[_builtins.str] body: Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
+        :param pulumi.Input[_builtins.bool] in_use: Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
         :param pulumi.Input[_builtins.str] name: Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
         :param pulumi.Input[_builtins.str] use_with_bundles: Use this Clickwrap for Bundles?
         :param pulumi.Input[_builtins.str] use_with_inboxes: Use this Clickwrap for Inboxes?
@@ -361,6 +380,7 @@ class Clickwrap(pulumi.CustomResource):
         __props__ = _ClickwrapState.__new__(_ClickwrapState)
 
         __props__.__dict__["body"] = body
+        __props__.__dict__["in_use"] = in_use
         __props__.__dict__["name"] = name
         __props__.__dict__["use_with_bundles"] = use_with_bundles
         __props__.__dict__["use_with_inboxes"] = use_with_inboxes
@@ -371,12 +391,14 @@ class Clickwrap(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             body: pulumi.Input[Optional[_builtins.str]] = None,
+            in_use: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             use_with_bundles: pulumi.Input[Optional[_builtins.str]] = None,
             use_with_inboxes: pulumi.Input[Optional[_builtins.str]] = None,
             use_with_users: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["body"] = body
+        __props__["inUse"] = in_use
         __props__["name"] = name
         __props__["useWithBundles"] = use_with_bundles
         __props__["useWithInboxes"] = use_with_inboxes
@@ -387,9 +409,17 @@ class Clickwrap(pulumi.CustomResource):
     @pulumi.getter
     def body(self) -> pulumi.Output[_builtins.str]:
         """
-        Body text of Clickwrap (supports Markdown formatting).
+        Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         """
         return pulumi.get(self, "body")
+
+    @_builtins.property
+    @pulumi.getter(name="inUse")
+    def in_use(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+        """
+        return pulumi.get(self, "in_use")
 
     @_builtins.property
     @pulumi.getter

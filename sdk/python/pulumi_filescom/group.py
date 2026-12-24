@@ -28,6 +28,7 @@ class GroupArgs:
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -36,7 +37,7 @@ class GroupArgs:
         """
         The set of arguments for constructing a Group resource.
 
-        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of user IDs who are group administrators (separated by commas)
+        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs if applicable.  Newline delimited
         :param pulumi.Input[_builtins.bool] dav_permission: If true, users in this group can use WebDAV to login.  This will override a false value of <span pulumi-lang-nodejs="`davPermission`" pulumi-lang-dotnet="`DavPermission`" pulumi-lang-go="`davPermission`" pulumi-lang-python="`dav_permission`" pulumi-lang-yaml="`davPermission`" pulumi-lang-java="`davPermission`" pulumi-lang-hcl="`dav_permission`">`davPermission`</span> on the user level.
@@ -45,10 +46,11 @@ class GroupArgs:
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
-        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group (separated by commas)
+        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID
         """
         if admin_ids is not None:
@@ -69,6 +71,8 @@ class GroupArgs:
             pulumi.set(__self__, "name", name)
         if notes is not None:
             pulumi.set(__self__, "notes", notes)
+        if preferred_workspace_id is not None:
+            pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if restapi_permission is not None:
             pulumi.set(__self__, "restapi_permission", restapi_permission)
         if s3_compatible_endpoint_permission is not None:
@@ -84,7 +88,7 @@ class GroupArgs:
     @pulumi.getter(name="adminIds")
     def admin_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comma-delimited list of user IDs who are group administrators (separated by commas)
+        Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
         """
         return pulumi.get(self, "admin_ids")
 
@@ -187,6 +191,18 @@ class GroupArgs:
     @notes.setter
     def notes(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @preferred_workspace_id.setter
+    def preferred_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preferred_workspace_id", value)
 
     @_builtins.property
     @pulumi.getter(name="restapiPermission")
@@ -228,7 +244,7 @@ class GroupArgs:
     @pulumi.getter(name="userIds")
     def user_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comma-delimited list of user IDs who belong to this group (separated by commas)
+        Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         """
         return pulumi.get(self, "user_ids")
 
@@ -261,6 +277,7 @@ class _GroupState:
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -271,7 +288,7 @@ class _GroupState:
         """
         Input properties used for looking up and filtering Group resources.
 
-        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of user IDs who are group administrators (separated by commas)
+        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs if applicable.  Newline delimited
         :param pulumi.Input[_builtins.bool] dav_permission: If true, users in this group can use WebDAV to login.  This will override a false value of <span pulumi-lang-nodejs="`davPermission`" pulumi-lang-dotnet="`DavPermission`" pulumi-lang-go="`davPermission`" pulumi-lang-python="`dav_permission`" pulumi-lang-yaml="`davPermission`" pulumi-lang-java="`davPermission`" pulumi-lang-hcl="`dav_permission`">`davPermission`</span> on the user level.
@@ -280,11 +297,12 @@ class _GroupState:
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
         :param pulumi.Input[_builtins.int] site_id: Site ID
-        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group (separated by commas)
+        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         :param pulumi.Input[_builtins.str] usernames: Comma-delimited list of usernames who belong to this group (separated by commas)
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID
         """
@@ -306,6 +324,8 @@ class _GroupState:
             pulumi.set(__self__, "name", name)
         if notes is not None:
             pulumi.set(__self__, "notes", notes)
+        if preferred_workspace_id is not None:
+            pulumi.set(__self__, "preferred_workspace_id", preferred_workspace_id)
         if restapi_permission is not None:
             pulumi.set(__self__, "restapi_permission", restapi_permission)
         if s3_compatible_endpoint_permission is not None:
@@ -325,7 +345,7 @@ class _GroupState:
     @pulumi.getter(name="adminIds")
     def admin_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comma-delimited list of user IDs who are group administrators (separated by commas)
+        Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
         """
         return pulumi.get(self, "admin_ids")
 
@@ -428,6 +448,18 @@ class _GroupState:
     @notes.setter
     def notes(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @preferred_workspace_id.setter
+    def preferred_workspace_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preferred_workspace_id", value)
 
     @_builtins.property
     @pulumi.getter(name="restapiPermission")
@@ -481,7 +513,7 @@ class _GroupState:
     @pulumi.getter(name="userIds")
     def user_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comma-delimited list of user IDs who belong to this group (separated by commas)
+        Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         """
         return pulumi.get(self, "user_ids")
 
@@ -529,6 +561,7 @@ class Group(pulumi.CustomResource):
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -541,6 +574,8 @@ class Group(pulumi.CustomResource):
         All permissions can be managed via Groups, and Groups can also be synced to your identity platform via LDAP or SCIM.
 
         Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
+
+        Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
 
         ## Example Usage
 
@@ -581,7 +616,7 @@ class Group(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of user IDs who are group administrators (separated by commas)
+        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs if applicable.  Newline delimited
         :param pulumi.Input[_builtins.bool] dav_permission: If true, users in this group can use WebDAV to login.  This will override a false value of <span pulumi-lang-nodejs="`davPermission`" pulumi-lang-dotnet="`DavPermission`" pulumi-lang-go="`davPermission`" pulumi-lang-python="`dav_permission`" pulumi-lang-yaml="`davPermission`" pulumi-lang-java="`davPermission`" pulumi-lang-hcl="`dav_permission`">`davPermission`</span> on the user level.
@@ -590,10 +625,11 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
-        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group (separated by commas)
+        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID
         """
         ...
@@ -608,6 +644,8 @@ class Group(pulumi.CustomResource):
         All permissions can be managed via Groups, and Groups can also be synced to your identity platform via LDAP or SCIM.
 
         Files.com's Group Admin feature allows you to define Group Admins, who then have access to add and remove users within their groups.
+
+        Group Admins are always members of the groups they administer. They receive the group's folder permissions, protocol access, and any Workspace or Child Site administration assigned to the group.
 
         ## Example Usage
 
@@ -670,6 +708,7 @@ class Group(pulumi.CustomResource):
                  integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
                  restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
                  sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -693,6 +732,7 @@ class Group(pulumi.CustomResource):
             __props__.__dict__["integration_centric_profile_id"] = integration_centric_profile_id
             __props__.__dict__["name"] = name
             __props__.__dict__["notes"] = notes
+            __props__.__dict__["preferred_workspace_id"] = preferred_workspace_id
             __props__.__dict__["restapi_permission"] = restapi_permission
             __props__.__dict__["s3_compatible_endpoint_permission"] = s3_compatible_endpoint_permission
             __props__.__dict__["sftp_permission"] = sftp_permission
@@ -719,6 +759,7 @@ class Group(pulumi.CustomResource):
             integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             notes: pulumi.Input[Optional[_builtins.str]] = None,
+            preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -733,7 +774,7 @@ class Group(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of user IDs who are group administrators (separated by commas)
+        :param pulumi.Input[_builtins.str] admin_ids: Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
         :param pulumi.Input[_builtins.int] ai_assistant_personality_id: AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
         :param pulumi.Input[_builtins.str] allowed_ips: A list of allowed IPs if applicable.  Newline delimited
         :param pulumi.Input[_builtins.bool] dav_permission: If true, users in this group can use WebDAV to login.  This will override a false value of <span pulumi-lang-nodejs="`davPermission`" pulumi-lang-dotnet="`DavPermission`" pulumi-lang-go="`davPermission`" pulumi-lang-python="`dav_permission`" pulumi-lang-yaml="`davPermission`" pulumi-lang-java="`davPermission`" pulumi-lang-hcl="`dav_permission`">`davPermission`</span> on the user level.
@@ -742,11 +783,12 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] integration_centric_profile_id: Integration Centric Profile ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user assignment overrides it.
         :param pulumi.Input[_builtins.str] name: Group name
         :param pulumi.Input[_builtins.str] notes: Notes about this group
+        :param pulumi.Input[_builtins.int] preferred_workspace_id: Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
         :param pulumi.Input[_builtins.bool] restapi_permission: If true, users in this group can use the REST API to login.  This will override a false value of <span pulumi-lang-nodejs="`restapiPermission`" pulumi-lang-dotnet="`RestapiPermission`" pulumi-lang-go="`restapiPermission`" pulumi-lang-python="`restapi_permission`" pulumi-lang-yaml="`restapiPermission`" pulumi-lang-java="`restapiPermission`" pulumi-lang-hcl="`restapi_permission`">`restapiPermission`</span> on the user level.
         :param pulumi.Input[_builtins.bool] s3_compatible_endpoint_permission: If true, users in this group can access the S3-compatible endpoint. This will override a false value of <span pulumi-lang-nodejs="`s3CompatibleEndpointPermission`" pulumi-lang-dotnet="`S3CompatibleEndpointPermission`" pulumi-lang-go="`s3CompatibleEndpointPermission`" pulumi-lang-python="`s3_compatible_endpoint_permission`" pulumi-lang-yaml="`s3CompatibleEndpointPermission`" pulumi-lang-java="`s3CompatibleEndpointPermission`" pulumi-lang-hcl="`s3_compatible_endpoint_permission`">`s3CompatibleEndpointPermission`</span> on the user level. Defaults to false.
         :param pulumi.Input[_builtins.bool] sftp_permission: If true, users in this group can use SFTP to login.  This will override a false value of <span pulumi-lang-nodejs="`sftpPermission`" pulumi-lang-dotnet="`SftpPermission`" pulumi-lang-go="`sftpPermission`" pulumi-lang-python="`sftp_permission`" pulumi-lang-yaml="`sftpPermission`" pulumi-lang-java="`sftpPermission`" pulumi-lang-hcl="`sftp_permission`">`sftpPermission`</span> on the user level.
         :param pulumi.Input[_builtins.int] site_id: Site ID
-        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group (separated by commas)
+        :param pulumi.Input[_builtins.str] user_ids: Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         :param pulumi.Input[_builtins.str] usernames: Comma-delimited list of usernames who belong to this group (separated by commas)
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID
         """
@@ -763,6 +805,7 @@ class Group(pulumi.CustomResource):
         __props__.__dict__["integration_centric_profile_id"] = integration_centric_profile_id
         __props__.__dict__["name"] = name
         __props__.__dict__["notes"] = notes
+        __props__.__dict__["preferred_workspace_id"] = preferred_workspace_id
         __props__.__dict__["restapi_permission"] = restapi_permission
         __props__.__dict__["s3_compatible_endpoint_permission"] = s3_compatible_endpoint_permission
         __props__.__dict__["sftp_permission"] = sftp_permission
@@ -784,6 +827,7 @@ class Group(pulumi.CustomResource):
             integration_centric_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             notes: pulumi.Input[Optional[_builtins.str]] = None,
+            preferred_workspace_id: pulumi.Input[Optional[_builtins.int]] = None,
             restapi_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             s3_compatible_endpoint_permission: pulumi.Input[Optional[_builtins.bool]] = None,
             sftp_permission: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -801,6 +845,7 @@ class Group(pulumi.CustomResource):
         __props__["integrationCentricProfileId"] = integration_centric_profile_id
         __props__["name"] = name
         __props__["notes"] = notes
+        __props__["preferredWorkspaceId"] = preferred_workspace_id
         __props__["restapiPermission"] = restapi_permission
         __props__["s3CompatibleEndpointPermission"] = s3_compatible_endpoint_permission
         __props__["sftpPermission"] = sftp_permission
@@ -814,7 +859,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="adminIds")
     def admin_ids(self) -> pulumi.Output[_builtins.str]:
         """
-        Comma-delimited list of user IDs who are group administrators (separated by commas)
+        Comma-delimited list of Group Admin user IDs. These users are also group members and are included in <span pulumi-lang-nodejs="`userIds`" pulumi-lang-dotnet="`UserIds`" pulumi-lang-go="`userIds`" pulumi-lang-python="`user_ids`" pulumi-lang-yaml="`userIds`" pulumi-lang-java="`userIds`" pulumi-lang-hcl="`user_ids`">`userIds`</span>.
         """
         return pulumi.get(self, "admin_ids")
 
@@ -883,6 +928,14 @@ class Group(pulumi.CustomResource):
         return pulumi.get(self, "notes")
 
     @_builtins.property
+    @pulumi.getter(name="preferredWorkspaceId")
+    def preferred_workspace_id(self) -> pulumi.Output[_builtins.int]:
+        """
+        Custom Workspace a new Group member will use as their Preferred Workspace if they have no saved preference. The Group must have a Permission in that Workspace.
+        """
+        return pulumi.get(self, "preferred_workspace_id")
+
+    @_builtins.property
     @pulumi.getter(name="restapiPermission")
     def restapi_permission(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -918,7 +971,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="userIds")
     def user_ids(self) -> pulumi.Output[_builtins.str]:
         """
-        Comma-delimited list of user IDs who belong to this group (separated by commas)
+        Comma-delimited list of user IDs who belong to this group, including all Group Admins.
         """
         return pulumi.get(self, "user_ids")
 

@@ -26,7 +26,7 @@ class GetSnapshotResult:
     """
     A collection of values returned by getSnapshot.
     """
-    def __init__(__self__, bundle_id=None, expires_at=None, finalized_at=None, id=None, name=None, user_id=None, workspace_id=None):
+    def __init__(__self__, bundle_id=None, expires_at=None, finalized_at=None, id=None, name=None, shared_workflow_id=None, user_id=None, workspace_id=None):
         if bundle_id and not isinstance(bundle_id, int):
             raise TypeError("Expected argument 'bundle_id' to be a int")
         pulumi.set(__self__, "bundle_id", bundle_id)
@@ -42,6 +42,9 @@ class GetSnapshotResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if shared_workflow_id and not isinstance(shared_workflow_id, int):
+            raise TypeError("Expected argument 'shared_workflow_id' to be a int")
+        pulumi.set(__self__, "shared_workflow_id", shared_workflow_id)
         if user_id and not isinstance(user_id, int):
             raise TypeError("Expected argument 'user_id' to be a int")
         pulumi.set(__self__, "user_id", user_id)
@@ -90,6 +93,14 @@ class GetSnapshotResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="sharedWorkflowId")
+    def shared_workflow_id(self) -> _builtins.int:
+        """
+        Shared Workflow for which the Snapshot was created.
+        """
+        return pulumi.get(self, "shared_workflow_id")
+
+    @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.int:
         """
@@ -117,6 +128,7 @@ class AwaitableGetSnapshotResult(GetSnapshotResult):
             finalized_at=self.finalized_at,
             id=self.id,
             name=self.name,
+            shared_workflow_id=self.shared_workflow_id,
             user_id=self.user_id,
             workspace_id=self.workspace_id)
 
@@ -153,6 +165,7 @@ def get_snapshot(id: Optional[_builtins.int] = None,
         finalized_at=pulumi.get(__ret__, 'finalized_at'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
+        shared_workflow_id=pulumi.get(__ret__, 'shared_workflow_id'),
         user_id=pulumi.get(__ret__, 'user_id'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
 def get_snapshot_output(id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -186,5 +199,6 @@ def get_snapshot_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         finalized_at=pulumi.get(__response__, 'finalized_at'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
+        shared_workflow_id=pulumi.get(__response__, 'shared_workflow_id'),
         user_id=pulumi.get(__response__, 'user_id'),
         workspace_id=pulumi.get(__response__, 'workspace_id')))

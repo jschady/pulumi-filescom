@@ -395,13 +395,17 @@ namespace Jschady.Filescom
     public sealed class GetClickwrapResult
     {
         /// <summary>
-        /// Body text of Clickwrap (supports Markdown formatting).
+        /// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         /// </summary>
         public readonly string Body;
         /// <summary>
         /// Clickwrap ID
         /// </summary>
         public readonly int Id;
+        /// <summary>
+        /// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+        /// </summary>
+        public readonly bool InUse;
         /// <summary>
         /// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
         /// </summary>
@@ -425,6 +429,8 @@ namespace Jschady.Filescom
 
             int id,
 
+            bool inUse,
+
             string name,
 
             string useWithBundles,
@@ -435,6 +441,7 @@ namespace Jschady.Filescom
         {
             Body = body;
             Id = id;
+            InUse = inUse;
             Name = name;
             UseWithBundles = useWithBundles;
             UseWithInboxes = useWithInboxes;

@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -108,9 +110,14 @@ import * as utilities from "./utilities";
  *         3,
  *         5,
  *     ],
+ *     scheduleIntervalMinutes: 15,
  *     scheduleTimesOfDays: ["06:00"],
  *     scheduleTimeZone: "UTC",
  *     holidayRegion: "us",
+ *     scheduleTimeExceptions: [{
+ *         holidayRegion: "value",
+ *         timesOfDay: ["value"],
+ *     }],
  *     lookbackInterval: 3600,
  *     lateAcceptanceInterval: 900,
  *     inactivityInterval: 300,
@@ -264,6 +271,14 @@ export class Expectation extends pulumi.CustomResource {
      */
     declare public readonly scheduleId: pulumi.Output<number>;
     /**
+     * Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+     */
+    declare public readonly scheduleIntervalMinutes: pulumi.Output<number>;
+    /**
+     * Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+     */
+    declare public readonly scheduleTimeExceptions: pulumi.Output<outputs.ExpectationScheduleTimeException[]>;
+    /**
      * Time zone used by the Expectation schedule.
      */
     declare public readonly scheduleTimeZone: pulumi.Output<string>;
@@ -323,6 +338,8 @@ export class Expectation extends pulumi.CustomResource {
             resourceInputs["recurringDays"] = state?.recurringDays;
             resourceInputs["scheduleDaysOfWeeks"] = state?.scheduleDaysOfWeeks;
             resourceInputs["scheduleId"] = state?.scheduleId;
+            resourceInputs["scheduleIntervalMinutes"] = state?.scheduleIntervalMinutes;
+            resourceInputs["scheduleTimeExceptions"] = state?.scheduleTimeExceptions;
             resourceInputs["scheduleTimeZone"] = state?.scheduleTimeZone;
             resourceInputs["scheduleTimesOfDays"] = state?.scheduleTimesOfDays;
             resourceInputs["source"] = state?.source;
@@ -347,6 +364,8 @@ export class Expectation extends pulumi.CustomResource {
             resourceInputs["recurringDays"] = args?.recurringDays;
             resourceInputs["scheduleDaysOfWeeks"] = args?.scheduleDaysOfWeeks;
             resourceInputs["scheduleId"] = args?.scheduleId;
+            resourceInputs["scheduleIntervalMinutes"] = args?.scheduleIntervalMinutes;
+            resourceInputs["scheduleTimeExceptions"] = args?.scheduleTimeExceptions;
             resourceInputs["scheduleTimeZone"] = args?.scheduleTimeZone;
             resourceInputs["scheduleTimesOfDays"] = args?.scheduleTimesOfDays;
             resourceInputs["source"] = args?.source;
@@ -458,6 +477,14 @@ export interface ExpectationState {
      */
     scheduleId?: pulumi.Input<number | undefined>;
     /**
+     * Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+     */
+    scheduleIntervalMinutes?: pulumi.Input<number | undefined>;
+    /**
+     * Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+     */
+    scheduleTimeExceptions?: pulumi.Input<pulumi.Input<inputs.ExpectationScheduleTimeException>[] | undefined>;
+    /**
      * Time zone used by the Expectation schedule.
      */
     scheduleTimeZone?: pulumi.Input<string | undefined>;
@@ -551,6 +578,14 @@ export interface ExpectationArgs {
      * If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the Expectation's schedule fields.
      */
     scheduleId?: pulumi.Input<number | undefined>;
+    /**
+     * Set a delivery deadline every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+     */
+    scheduleIntervalMinutes?: pulumi.Input<number | undefined>;
+    /**
+     * Calendar-based replacement due times. Matching dates replace all normal times; holiday exclusions still apply. Calendars specifying different times on the same date conflict.
+     */
+    scheduleTimeExceptions?: pulumi.Input<pulumi.Input<inputs.ExpectationScheduleTimeException>[] | undefined>;
     /**
      * Time zone used by the Expectation schedule.
      */

@@ -49,7 +49,8 @@ import (
 //					pulumi.Int(3),
 //					pulumi.Int(5),
 //				},
-//				ScheduleTimeZone: pulumi.String("Eastern Time (US & Canada)"),
+//				ScheduleIntervalMinutes: pulumi.Int(15),
+//				ScheduleTimeZone:        pulumi.String("Eastern Time (US & Canada)"),
 //				ScheduleTimesOfDays: pulumi.StringArray{
 //					pulumi.String("06:30"),
 //				},
@@ -114,6 +115,8 @@ type AiTask struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayOutput `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
 	ScheduleId pulumi.IntOutput `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntOutput `pulumi:"scheduleIntervalMinutes"`
 	// Time zone used by the AI Task schedule.
 	ScheduleTimeZone pulumi.StringOutput `pulumi:"scheduleTimeZone"`
 	// Times of day in HH:MM format for the AI Task schedule.
@@ -195,6 +198,8 @@ type aiTaskState struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
 	ScheduleId *int `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes *int `pulumi:"scheduleIntervalMinutes"`
 	// Time zone used by the AI Task schedule.
 	ScheduleTimeZone *string `pulumi:"scheduleTimeZone"`
 	// Times of day in HH:MM format for the AI Task schedule.
@@ -244,6 +249,8 @@ type AiTaskState struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayInput
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
 	ScheduleId pulumi.IntPtrInput
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntPtrInput
 	// Time zone used by the AI Task schedule.
 	ScheduleTimeZone pulumi.StringPtrInput
 	// Times of day in HH:MM format for the AI Task schedule.
@@ -295,6 +302,8 @@ type aiTaskArgs struct {
 	ScheduleDaysOfWeeks []int `pulumi:"scheduleDaysOfWeeks"`
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
 	ScheduleId *int `pulumi:"scheduleId"`
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes *int `pulumi:"scheduleIntervalMinutes"`
 	// Time zone used by the AI Task schedule.
 	ScheduleTimeZone *string `pulumi:"scheduleTimeZone"`
 	// Times of day in HH:MM format for the AI Task schedule.
@@ -335,6 +344,8 @@ type AiTaskArgs struct {
 	ScheduleDaysOfWeeks pulumi.IntArrayInput
 	// If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
 	ScheduleId pulumi.IntPtrInput
+	// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+	ScheduleIntervalMinutes pulumi.IntPtrInput
 	// Time zone used by the AI Task schedule.
 	ScheduleTimeZone pulumi.StringPtrInput
 	// Times of day in HH:MM format for the AI Task schedule.
@@ -514,6 +525,11 @@ func (o AiTaskOutput) ScheduleDaysOfWeeks() pulumi.IntArrayOutput {
 // If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the AI Task's schedule fields.
 func (o AiTaskOutput) ScheduleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *AiTask) pulumi.IntOutput { return v.ScheduleId }).(pulumi.IntOutput)
+}
+
+// Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+func (o AiTaskOutput) ScheduleIntervalMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v *AiTask) pulumi.IntOutput { return v.ScheduleIntervalMinutes }).(pulumi.IntOutput)
 }
 
 // Time zone used by the AI Task schedule.

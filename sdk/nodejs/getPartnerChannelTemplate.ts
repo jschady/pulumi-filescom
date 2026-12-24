@@ -72,6 +72,10 @@ export interface GetPartnerChannelTemplateResult {
      */
     readonly fromPartnerRoutePathPattern: string;
     /**
+     * Form Field Sets attached to From Partner upload destinations. Managed Partner Channels receive copies of these assignments.
+     */
+    readonly fromPartnerUploadForms: any;
+    /**
      * The unique ID of the Partner Channel Template.
      */
     readonly id: number;
