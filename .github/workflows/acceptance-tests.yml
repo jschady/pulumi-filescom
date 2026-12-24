@@ -83,22 +83,22 @@ jobs:
           persist-credentials: false
           submodules: recursive
       - name: Set up the Go toolchain
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: provider/go.mod
           cache-dependency-path: provider/go.sum
       - name: Set up Node
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
       - name: Install Yarn
         run: npm install -g yarn@1.22.22
       - name: Set up Python
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
       - name: Set up .NET
-        uses: actions/setup-dotnet@v6.0.0
+        uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: "8.0.x"
       - name: Install the pinned Pulumi CLI
