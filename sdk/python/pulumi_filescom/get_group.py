@@ -305,8 +305,8 @@ def get_group(id: Optional[_builtins.int] = None,
         user_ids=pulumi.get(__ret__, 'user_ids'),
         usernames=pulumi.get(__ret__, 'usernames'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
-def get_group_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_group_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                     name: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGroupResult]:
     """
     A Group is a powerful tool for permissions and user management on Files.com.  Users can belong to multiple groups.

@@ -1237,8 +1237,8 @@ def get_user(id: Optional[_builtins.int] = None,
         username=pulumi.get(__ret__, 'username'),
         workspace_admin=pulumi.get(__ret__, 'workspace_admin'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
-def get_user_output(id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                    username: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_user_output(id: pulumi.Input[Optional[_builtins.int]] = None,
+                    username: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """
     A User represents a human or system/service user with the ability to connect to Files.com via any of the available connectivity methods (unless restricted to specific protocols).
