@@ -62,7 +62,7 @@ type LookupPartnerResult struct {
 	AiAssistantPersonalityId int `pulumi:"aiAssistantPersonalityId"`
 	// Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
 	AllowBypassing2faPolicies bool `pulumi:"allowBypassing2faPolicies"`
-	// Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+	// Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
 	AllowCredentialChanges bool `pulumi:"allowCredentialChanges"`
 	// Allow Partner Admins to provide GPG keys.
 	AllowProvidingGpgKeys bool `pulumi:"allowProvidingGpgKeys"`
@@ -70,7 +70,7 @@ type LookupPartnerResult struct {
 	AllowUserCreation bool `pulumi:"allowUserCreation"`
 	// A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
 	AllowedIps string `pulumi:"allowedIps"`
-	// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+	// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 	CcEmailsToResponsibleParty bool `pulumi:"ccEmailsToResponsibleParty"`
 	// Approved Connected Sites relationships for this Partner, in both directions. Empty when this Partner has no connections. Read-only.
 	Connections interface{} `pulumi:"connections"`
@@ -82,8 +82,10 @@ type LookupPartnerResult struct {
 	Notes string `pulumi:"notes"`
 	// Array of User IDs that are Partner Admins for this Partner.
 	PartnerAdminIds []int `pulumi:"partnerAdminIds"`
-	// ID of the Partner Channel Template assigned to this Partner.
+	// First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
 	PartnerChannelTemplateId int `pulumi:"partnerChannelTemplateId"`
+	// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+	PartnerChannelTemplateIds []int `pulumi:"partnerChannelTemplateIds"`
 	// This site's role for this Partner in Connected Sites relationships. <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`">`host`</span> is a Partner this site configured. <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> is a configured Partner that is also the guest side of a connection. Promote a <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> Partner by setting this to <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> together with a <span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`">`rootFolder`</span>.
 	PartnershipRole string `pulumi:"partnershipRole"`
 	// ID of the Group responsible for this Partner.
@@ -142,7 +144,7 @@ func (o LookupPartnerResultOutput) AllowBypassing2faPolicies() pulumi.BoolOutput
 	return o.ApplyT(func(v LookupPartnerResult) bool { return v.AllowBypassing2faPolicies }).(pulumi.BoolOutput)
 }
 
-// Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+// Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
 func (o LookupPartnerResultOutput) AllowCredentialChanges() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupPartnerResult) bool { return v.AllowCredentialChanges }).(pulumi.BoolOutput)
 }
@@ -162,7 +164,7 @@ func (o LookupPartnerResultOutput) AllowedIps() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPartnerResult) string { return v.AllowedIps }).(pulumi.StringOutput)
 }
 
-// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+// When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
 func (o LookupPartnerResultOutput) CcEmailsToResponsibleParty() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupPartnerResult) bool { return v.CcEmailsToResponsibleParty }).(pulumi.BoolOutput)
 }
@@ -192,9 +194,14 @@ func (o LookupPartnerResultOutput) PartnerAdminIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v LookupPartnerResult) []int { return v.PartnerAdminIds }).(pulumi.IntArrayOutput)
 }
 
-// ID of the Partner Channel Template assigned to this Partner.
+// First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
 func (o LookupPartnerResultOutput) PartnerChannelTemplateId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupPartnerResult) int { return v.PartnerChannelTemplateId }).(pulumi.IntOutput)
+}
+
+// IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+func (o LookupPartnerResultOutput) PartnerChannelTemplateIds() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v LookupPartnerResult) []int { return v.PartnerChannelTemplateIds }).(pulumi.IntArrayOutput)
 }
 
 // This site's role for this Partner in Connected Sites relationships. <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`" pulumi-lang-hcl="`host`">`host`</span> is a Partner this site configured. <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> is a configured Partner that is also the guest side of a connection. Promote a <span pulumi-lang-nodejs="`guest`" pulumi-lang-dotnet="`Guest`" pulumi-lang-go="`guest`" pulumi-lang-python="`guest`" pulumi-lang-yaml="`guest`" pulumi-lang-java="`guest`" pulumi-lang-hcl="`guest`">`guest`</span> Partner by setting this to <span pulumi-lang-nodejs="`hostAndGuest`" pulumi-lang-dotnet="`HostAndGuest`" pulumi-lang-go="`hostAndGuest`" pulumi-lang-python="`host_and_guest`" pulumi-lang-yaml="`hostAndGuest`" pulumi-lang-java="`hostAndGuest`" pulumi-lang-hcl="`host_and_guest`">`hostAndGuest`</span> together with a <span pulumi-lang-nodejs="`rootFolder`" pulumi-lang-dotnet="`RootFolder`" pulumi-lang-go="`rootFolder`" pulumi-lang-python="`root_folder`" pulumi-lang-yaml="`rootFolder`" pulumi-lang-java="`rootFolder`" pulumi-lang-hcl="`root_folder`">`rootFolder`</span>.

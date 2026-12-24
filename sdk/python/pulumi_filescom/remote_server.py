@@ -115,16 +115,16 @@ class RemoteServerArgs:
                AWS: secret key.
         :param pulumi.Input[_builtins.str] azure_blob_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name
+        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_blob_storage_container: Azure Blob Storage: Container name
-        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.bool] azure_blob_storage_hierarchical_namespace: Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
         :param pulumi.Input[_builtins.str] azure_blob_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name
-        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_files_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_share_name: Azure Files:  Storage Share name
@@ -137,7 +137,7 @@ class RemoteServerArgs:
         :param pulumi.Input[_builtins.str] buffer_uploads: If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
         :param pulumi.Input[_builtins.str] cloudflare_access_key: Cloudflare: Access Key.
         :param pulumi.Input[_builtins.str] cloudflare_bucket: Cloudflare: Bucket name
-        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint
+        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] cloudflare_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Cloudflare: Secret Key
         :param pulumi.Input[_builtins.int] custom_domain_id: Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires<span pulumi-lang-nodejs=" enableDedicatedIps " pulumi-lang-dotnet=" EnableDedicatedIps " pulumi-lang-go=" enableDedicatedIps " pulumi-lang-python=" enable_dedicated_ips " pulumi-lang-yaml=" enableDedicatedIps " pulumi-lang-java=" enableDedicatedIps " pulumi-lang-hcl=" enable_dedicated_ips "> enableDedicatedIps </span>and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
@@ -162,7 +162,7 @@ class RemoteServerArgs:
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_access_key: Google Cloud Storage: S3-compatible Access Key.
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Google Cloud Storage: S3-compatible secret key
-        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] linode_access_key: Linode: Access Key
         :param pulumi.Input[_builtins.str] linode_bucket: Linode: Bucket name
         :param pulumi.Input[_builtins.str] linode_region: Linode: region
@@ -171,7 +171,7 @@ class RemoteServerArgs:
         :param pulumi.Input[_builtins.int] max_connections: Max number of parallel connections.  Ignored for S3 connections (we will parallelize these as much as possible).
         :param pulumi.Input[_builtins.str] name: Internal name for your reference
         :param pulumi.Input[_builtins.str] one_drive_account_type: OneDrive: Either personal or<span pulumi-lang-nodejs=" businessOther " pulumi-lang-dotnet=" BusinessOther " pulumi-lang-go=" businessOther " pulumi-lang-python=" business_other " pulumi-lang-yaml=" businessOther " pulumi-lang-java=" businessOther " pulumi-lang-hcl=" business_other "> businessOther </span>account types
-        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent
+        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password, if needed.
         :param pulumi.Input[_builtins.bool] pin_to_site_region: If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
@@ -188,7 +188,7 @@ class RemoteServerArgs:
         :param pulumi.Input[_builtins.str] s3_bucket: S3 bucket name
         :param pulumi.Input[_builtins.str] s3_compatible_access_key: S3-compatible: Access Key
         :param pulumi.Input[_builtins.str] s3_compatible_bucket: S3-compatible: Bucket name
-        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint
+        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] s3_compatible_region: S3-compatible: region
         :param pulumi.Input[_builtins.str] s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                S3-compatible: Secret Key
@@ -448,7 +448,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="azureBlobStorageAccount")
     def azure_blob_storage_account(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Blob Storage: Account name
+        Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_account")
 
@@ -472,7 +472,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="azureBlobStorageDnsSuffix")
     def azure_blob_storage_dns_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Blob Storage: Custom DNS suffix
+        Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_dns_suffix")
 
@@ -522,7 +522,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="azureFilesStorageAccount")
     def azure_files_storage_account(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Files: Storage Account name
+        Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_account")
 
@@ -534,7 +534,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="azureFilesStorageDnsSuffix")
     def azure_files_storage_dns_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Files: Custom DNS suffix
+        Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_dns_suffix")
 
@@ -657,7 +657,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="cloudflareEndpoint")
     def cloudflare_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cloudflare: endpoint
+        Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "cloudflare_endpoint")
 
@@ -902,7 +902,7 @@ class RemoteServerArgs:
     @pulumi.getter
     def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "hostname")
 
@@ -999,7 +999,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="outboundAgentId")
     def outbound_agent_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Route traffic to outbound on a files-agent
+        Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         """
         return pulumi.get(self, "outbound_agent_id")
 
@@ -1159,7 +1159,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="s3CompatibleEndpoint")
     def s3_compatible_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        S3-compatible: endpoint
+        S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "s3_compatible_endpoint")
 
@@ -1580,16 +1580,16 @@ class _RemoteServerState:
                AWS: secret key.
         :param pulumi.Input[_builtins.str] azure_blob_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name
+        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_blob_storage_container: Azure Blob Storage: Container name
-        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.bool] azure_blob_storage_hierarchical_namespace: Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
         :param pulumi.Input[_builtins.str] azure_blob_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name
-        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_files_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_share_name: Azure Files:  Storage Share name
@@ -1602,7 +1602,7 @@ class _RemoteServerState:
         :param pulumi.Input[_builtins.str] buffer_uploads: If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
         :param pulumi.Input[_builtins.str] cloudflare_access_key: Cloudflare: Access Key.
         :param pulumi.Input[_builtins.str] cloudflare_bucket: Cloudflare: Bucket name
-        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint
+        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] cloudflare_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Cloudflare: Secret Key
         :param pulumi.Input[_builtins.int] custom_domain_id: Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires<span pulumi-lang-nodejs=" enableDedicatedIps " pulumi-lang-dotnet=" EnableDedicatedIps " pulumi-lang-go=" enableDedicatedIps " pulumi-lang-python=" enable_dedicated_ips " pulumi-lang-yaml=" enableDedicatedIps " pulumi-lang-java=" enableDedicatedIps " pulumi-lang-hcl=" enable_dedicated_ips "> enableDedicatedIps </span>and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
@@ -1634,7 +1634,7 @@ class _RemoteServerState:
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_access_key: Google Cloud Storage: S3-compatible Access Key.
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Google Cloud Storage: S3-compatible secret key
-        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] linode_access_key: Linode: Access Key
         :param pulumi.Input[_builtins.str] linode_bucket: Linode: Bucket name
         :param pulumi.Input[_builtins.str] linode_region: Linode: region
@@ -1643,7 +1643,7 @@ class _RemoteServerState:
         :param pulumi.Input[_builtins.int] max_connections: Max number of parallel connections.  Ignored for S3 connections (we will parallelize these as much as possible).
         :param pulumi.Input[_builtins.str] name: Internal name for your reference
         :param pulumi.Input[_builtins.str] one_drive_account_type: OneDrive: Either personal or<span pulumi-lang-nodejs=" businessOther " pulumi-lang-dotnet=" BusinessOther " pulumi-lang-go=" businessOther " pulumi-lang-python=" business_other " pulumi-lang-yaml=" businessOther " pulumi-lang-java=" businessOther " pulumi-lang-hcl=" business_other "> businessOther </span>account types
-        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent
+        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outbound_ip_addresses: Current eligible public IP addresses for the selected Custom Domain. Any address in this list may originate a connection. Empty when no domain is selected or its configuration is unavailable. Only included in responses for a single Remote Server.
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password, if needed.
@@ -1664,7 +1664,7 @@ class _RemoteServerState:
         :param pulumi.Input[_builtins.str] s3_bucket: S3 bucket name
         :param pulumi.Input[_builtins.str] s3_compatible_access_key: S3-compatible: Access Key
         :param pulumi.Input[_builtins.str] s3_compatible_bucket: S3-compatible: Bucket name
-        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint
+        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] s3_compatible_region: S3-compatible: region
         :param pulumi.Input[_builtins.str] s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                S3-compatible: Secret Key
@@ -1997,7 +1997,7 @@ class _RemoteServerState:
     @pulumi.getter(name="azureBlobStorageAccount")
     def azure_blob_storage_account(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Blob Storage: Account name
+        Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_account")
 
@@ -2021,7 +2021,7 @@ class _RemoteServerState:
     @pulumi.getter(name="azureBlobStorageDnsSuffix")
     def azure_blob_storage_dns_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Blob Storage: Custom DNS suffix
+        Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_dns_suffix")
 
@@ -2071,7 +2071,7 @@ class _RemoteServerState:
     @pulumi.getter(name="azureFilesStorageAccount")
     def azure_files_storage_account(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Files: Storage Account name
+        Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_account")
 
@@ -2083,7 +2083,7 @@ class _RemoteServerState:
     @pulumi.getter(name="azureFilesStorageDnsSuffix")
     def azure_files_storage_dns_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Azure Files: Custom DNS suffix
+        Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_dns_suffix")
 
@@ -2206,7 +2206,7 @@ class _RemoteServerState:
     @pulumi.getter(name="cloudflareEndpoint")
     def cloudflare_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cloudflare: endpoint
+        Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "cloudflare_endpoint")
 
@@ -2535,7 +2535,7 @@ class _RemoteServerState:
     @pulumi.getter
     def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "hostname")
 
@@ -2632,7 +2632,7 @@ class _RemoteServerState:
     @pulumi.getter(name="outboundAgentId")
     def outbound_agent_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Route traffic to outbound on a files-agent
+        Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         """
         return pulumi.get(self, "outbound_agent_id")
 
@@ -2840,7 +2840,7 @@ class _RemoteServerState:
     @pulumi.getter(name="s3CompatibleEndpoint")
     def s3_compatible_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        S3-compatible: endpoint
+        S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "s3_compatible_endpoint")
 
@@ -3414,16 +3414,16 @@ class RemoteServer(pulumi.CustomResource):
                AWS: secret key.
         :param pulumi.Input[_builtins.str] azure_blob_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name
+        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_blob_storage_container: Azure Blob Storage: Container name
-        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.bool] azure_blob_storage_hierarchical_namespace: Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
         :param pulumi.Input[_builtins.str] azure_blob_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name
-        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_files_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_share_name: Azure Files:  Storage Share name
@@ -3436,7 +3436,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] buffer_uploads: If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
         :param pulumi.Input[_builtins.str] cloudflare_access_key: Cloudflare: Access Key.
         :param pulumi.Input[_builtins.str] cloudflare_bucket: Cloudflare: Bucket name
-        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint
+        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] cloudflare_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Cloudflare: Secret Key
         :param pulumi.Input[_builtins.int] custom_domain_id: Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires<span pulumi-lang-nodejs=" enableDedicatedIps " pulumi-lang-dotnet=" EnableDedicatedIps " pulumi-lang-go=" enableDedicatedIps " pulumi-lang-python=" enable_dedicated_ips " pulumi-lang-yaml=" enableDedicatedIps " pulumi-lang-java=" enableDedicatedIps " pulumi-lang-hcl=" enable_dedicated_ips "> enableDedicatedIps </span>and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
@@ -3461,7 +3461,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_access_key: Google Cloud Storage: S3-compatible Access Key.
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Google Cloud Storage: S3-compatible secret key
-        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] linode_access_key: Linode: Access Key
         :param pulumi.Input[_builtins.str] linode_bucket: Linode: Bucket name
         :param pulumi.Input[_builtins.str] linode_region: Linode: region
@@ -3470,7 +3470,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_connections: Max number of parallel connections.  Ignored for S3 connections (we will parallelize these as much as possible).
         :param pulumi.Input[_builtins.str] name: Internal name for your reference
         :param pulumi.Input[_builtins.str] one_drive_account_type: OneDrive: Either personal or<span pulumi-lang-nodejs=" businessOther " pulumi-lang-dotnet=" BusinessOther " pulumi-lang-go=" businessOther " pulumi-lang-python=" business_other " pulumi-lang-yaml=" businessOther " pulumi-lang-java=" businessOther " pulumi-lang-hcl=" business_other "> businessOther </span>account types
-        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent
+        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password, if needed.
         :param pulumi.Input[_builtins.bool] pin_to_site_region: If true, we will ensure that all communications with this remote server are made through the primary region of the site.  This setting can also be overridden by a site-wide setting which will force it to true.
@@ -3487,7 +3487,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] s3_bucket: S3 bucket name
         :param pulumi.Input[_builtins.str] s3_compatible_access_key: S3-compatible: Access Key
         :param pulumi.Input[_builtins.str] s3_compatible_bucket: S3-compatible: Bucket name
-        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint
+        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] s3_compatible_region: S3-compatible: region
         :param pulumi.Input[_builtins.str] s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                S3-compatible: Secret Key
@@ -4005,16 +4005,16 @@ class RemoteServer(pulumi.CustomResource):
                AWS: secret key.
         :param pulumi.Input[_builtins.str] azure_blob_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name
+        :param pulumi.Input[_builtins.str] azure_blob_storage_account: Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_blob_storage_container: Azure Blob Storage: Container name
-        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_blob_storage_dns_suffix: Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.bool] azure_blob_storage_hierarchical_namespace: Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
         :param pulumi.Input[_builtins.str] azure_blob_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure Blob Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_access_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Access Key
-        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name
-        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix
+        :param pulumi.Input[_builtins.str] azure_files_storage_account: Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+        :param pulumi.Input[_builtins.str] azure_files_storage_dns_suffix: Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] azure_files_storage_sas_token: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Azure File Storage: Shared Access Signature (SAS) token
         :param pulumi.Input[_builtins.str] azure_files_storage_share_name: Azure Files:  Storage Share name
@@ -4027,7 +4027,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] buffer_uploads: If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
         :param pulumi.Input[_builtins.str] cloudflare_access_key: Cloudflare: Access Key.
         :param pulumi.Input[_builtins.str] cloudflare_bucket: Cloudflare: Bucket name
-        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint
+        :param pulumi.Input[_builtins.str] cloudflare_endpoint: Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] cloudflare_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Cloudflare: Secret Key
         :param pulumi.Input[_builtins.int] custom_domain_id: Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires<span pulumi-lang-nodejs=" enableDedicatedIps " pulumi-lang-dotnet=" EnableDedicatedIps " pulumi-lang-go=" enableDedicatedIps " pulumi-lang-python=" enable_dedicated_ips " pulumi-lang-yaml=" enableDedicatedIps " pulumi-lang-java=" enableDedicatedIps " pulumi-lang-hcl=" enable_dedicated_ips "> enableDedicatedIps </span>and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
@@ -4059,7 +4059,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_access_key: Google Cloud Storage: S3-compatible Access Key.
         :param pulumi.Input[_builtins.str] google_cloud_storage_s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Google Cloud Storage: S3-compatible secret key
-        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        :param pulumi.Input[_builtins.str] hostname: Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] linode_access_key: Linode: Access Key
         :param pulumi.Input[_builtins.str] linode_bucket: Linode: Bucket name
         :param pulumi.Input[_builtins.str] linode_region: Linode: region
@@ -4068,7 +4068,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_connections: Max number of parallel connections.  Ignored for S3 connections (we will parallelize these as much as possible).
         :param pulumi.Input[_builtins.str] name: Internal name for your reference
         :param pulumi.Input[_builtins.str] one_drive_account_type: OneDrive: Either personal or<span pulumi-lang-nodejs=" businessOther " pulumi-lang-dotnet=" BusinessOther " pulumi-lang-go=" businessOther " pulumi-lang-python=" business_other " pulumi-lang-yaml=" businessOther " pulumi-lang-java=" businessOther " pulumi-lang-hcl=" business_other "> businessOther </span>account types
-        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent
+        :param pulumi.Input[_builtins.int] outbound_agent_id: Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] outbound_ip_addresses: Current eligible public IP addresses for the selected Custom Domain. Any address in this list may originate a connection. Empty when no domain is selected or its configuration is unavailable. Only included in responses for a single Remote Server.
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password, if needed.
@@ -4089,7 +4089,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] s3_bucket: S3 bucket name
         :param pulumi.Input[_builtins.str] s3_compatible_access_key: S3-compatible: Access Key
         :param pulumi.Input[_builtins.str] s3_compatible_bucket: S3-compatible: Bucket name
-        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint
+        :param pulumi.Input[_builtins.str] s3_compatible_endpoint: S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         :param pulumi.Input[_builtins.str] s3_compatible_region: S3-compatible: region
         :param pulumi.Input[_builtins.str] s3_compatible_secret_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                S3-compatible: Secret Key
@@ -4509,7 +4509,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="azureBlobStorageAccount")
     def azure_blob_storage_account(self) -> pulumi.Output[_builtins.str]:
         """
-        Azure Blob Storage: Account name
+        Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_account")
 
@@ -4525,7 +4525,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="azureBlobStorageDnsSuffix")
     def azure_blob_storage_dns_suffix(self) -> pulumi.Output[_builtins.str]:
         """
-        Azure Blob Storage: Custom DNS suffix
+        Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_dns_suffix")
 
@@ -4559,7 +4559,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="azureFilesStorageAccount")
     def azure_files_storage_account(self) -> pulumi.Output[_builtins.str]:
         """
-        Azure Files: Storage Account name
+        Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_account")
 
@@ -4567,7 +4567,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="azureFilesStorageDnsSuffix")
     def azure_files_storage_dns_suffix(self) -> pulumi.Output[_builtins.str]:
         """
-        Azure Files: Custom DNS suffix
+        Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_dns_suffix")
 
@@ -4650,7 +4650,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="cloudflareEndpoint")
     def cloudflare_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        Cloudflare: endpoint
+        Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "cloudflare_endpoint")
 
@@ -4871,7 +4871,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter
     def hostname(self) -> pulumi.Output[_builtins.str]:
         """
-        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "hostname")
 
@@ -4936,7 +4936,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="outboundAgentId")
     def outbound_agent_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Route traffic to outbound on a files-agent
+        Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         """
         return pulumi.get(self, "outbound_agent_id")
 
@@ -5076,7 +5076,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="s3CompatibleEndpoint")
     def s3_compatible_endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        S3-compatible: endpoint
+        S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "s3_compatible_endpoint")
 

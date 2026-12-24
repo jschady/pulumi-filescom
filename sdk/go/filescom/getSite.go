@@ -70,6 +70,8 @@ type LookupSiteResult struct {
 	AllowUserLevel2faOverride bool `pulumi:"allowUserLevel2faOverride"`
 	// Allow the site-wide allowed IP restriction to be overriden on a per-user-basis?
 	AllowUserLevelAllowedIpOverride bool `pulumi:"allowUserLevelAllowedIpOverride"`
+	// Allow per-user overrides of the FTP TLS session reuse requirement?
+	AllowUserLevelFtpTlsSessionReuseOverride bool `pulumi:"allowUserLevelFtpTlsSessionReuseOverride"`
 	// Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 	AllowUserLevelSslOverride bool `pulumi:"allowUserLevelSslOverride"`
 	// Are users allowed to configure their two factor authentication to be bypassed for FTP/SFTP/WebDAV?
@@ -100,6 +102,8 @@ type LookupSiteResult struct {
 	BundleActivityNotifications string `pulumi:"bundleActivityNotifications"`
 	// Site-wide Bundle expiration in days
 	BundleExpiration int `pulumi:"bundleExpiration"`
+	// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+	BundleMaxUses int `pulumi:"bundleMaxUses"`
 	// Custom error message to show when bundle is not found.
 	BundleNotFoundMessage string `pulumi:"bundleNotFoundMessage"`
 	// Do Bundles require password protection?
@@ -156,6 +160,8 @@ type LookupSiteResult struct {
 	Currency string `pulumi:"currency"`
 	// Is this site using a custom namespace for users?
 	CustomNamespace bool `pulumi:"customNamespace"`
+	// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+	DangerouslyUseCustomDomainForTransferUrls bool `pulumi:"dangerouslyUseCustomDomainForTransferUrls"`
 	// Is WebDAV enabled?
 	DavEnabled bool `pulumi:"davEnabled"`
 	// Use user FTP roots also for WebDAV?
@@ -194,6 +200,8 @@ type LookupSiteResult struct {
 	EmailFooterCustomText string `pulumi:"emailFooterCustomText"`
 	// Require Parent Site users entering this Child Site to match its allowed IP addresses in addition to their existing IP restrictions. Applies to all Workspaces. Defaults to false.
 	EnforceParentSiteUserIpRestrictions bool `pulumi:"enforceParentSiteUserIpRestrictions"`
+	// Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+	ExavaultApiAvailable bool `pulumi:"exavaultApiAvailable"`
 	// Are FedRAMP security restrictions enabled for this site?
 	Fedramp bool `pulumi:"fedramp"`
 	// If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
@@ -204,6 +212,8 @@ type LookupSiteResult struct {
 	FolderPermissionsGroupsOnly bool `pulumi:"folderPermissionsGroupsOnly"`
 	// Is FTP enabled?
 	FtpEnabled bool `pulumi:"ftpEnabled"`
+	// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+	FtpTlsSessionReuseRequired bool `pulumi:"ftpTlsSessionReuseRequired"`
 	// Allow group admins to create users in their groups
 	GroupAdminsCanAddUsers bool `pulumi:"groupAdminsCanAddUsers"`
 	// Allow group admins to exempt users in their groups from lifecycle rules
@@ -338,7 +348,7 @@ type LookupSiteResult struct {
 	S3CompatibleEndpointEnabled bool `pulumi:"s3CompatibleEndpointEnabled"`
 	// Current session
 	Session string `pulumi:"session"`
-	// Session expiry in minutes
+	// Session expiry in minutes, from 15 to 10080. Set to null to use the default.
 	SessionExpiryMinutes int `pulumi:"sessionExpiryMinutes"`
 	// Is SFTP enabled?
 	SftpEnabled bool `pulumi:"sftpEnabled"`
@@ -366,7 +376,7 @@ type LookupSiteResult struct {
 	SitePublicFooter string `pulumi:"sitePublicFooter"`
 	// Custom site header text for public pages
 	SitePublicHeader string `pulumi:"sitePublicHeader"`
-	// SMTP server hostname or IP
+	// SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
 	SmtpAddress string `pulumi:"smtpAddress"`
 	// SMTP server authentication type
 	SmtpAuthentication string `pulumi:"smtpAuthentication"`
@@ -418,7 +428,7 @@ type LookupSiteResult struct {
 	UsersCanCreateSshKeys bool `pulumi:"usersCanCreateSshKeys"`
 	// Custom text send in user welcome email
 	WelcomeCustomText string `pulumi:"welcomeCustomText"`
-	// Include this email in welcome emails if enabled
+	// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 	WelcomeEmailCc string `pulumi:"welcomeEmailCc"`
 	// Will the welcome email be sent to new users?
 	WelcomeEmailEnabled bool `pulumi:"welcomeEmailEnabled"`
@@ -497,6 +507,11 @@ func (o LookupSiteResultOutput) AllowUserLevelAllowedIpOverride() pulumi.BoolOut
 	return o.ApplyT(func(v LookupSiteResult) bool { return v.AllowUserLevelAllowedIpOverride }).(pulumi.BoolOutput)
 }
 
+// Allow per-user overrides of the FTP TLS session reuse requirement?
+func (o LookupSiteResultOutput) AllowUserLevelFtpTlsSessionReuseOverride() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupSiteResult) bool { return v.AllowUserLevelFtpTlsSessionReuseOverride }).(pulumi.BoolOutput)
+}
+
 // Allow the site-wide FTP SSL requirement to be overriden on a per-user-basis?
 func (o LookupSiteResultOutput) AllowUserLevelSslOverride() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSiteResult) bool { return v.AllowUserLevelSslOverride }).(pulumi.BoolOutput)
@@ -570,6 +585,11 @@ func (o LookupSiteResultOutput) BundleActivityNotifications() pulumi.StringOutpu
 // Site-wide Bundle expiration in days
 func (o LookupSiteResultOutput) BundleExpiration() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupSiteResult) int { return v.BundleExpiration }).(pulumi.IntOutput)
+}
+
+// Maximum visitors per Share Link on this Site. Applies immediately to existing Share Links and across all Workspaces. Null disables the Site-wide cap.
+func (o LookupSiteResultOutput) BundleMaxUses() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupSiteResult) int { return v.BundleMaxUses }).(pulumi.IntOutput)
 }
 
 // Custom error message to show when bundle is not found.
@@ -712,6 +732,11 @@ func (o LookupSiteResultOutput) CustomNamespace() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSiteResult) bool { return v.CustomNamespace }).(pulumi.BoolOutput)
 }
 
+// Allow eligible Remote Server Mount and Files.com Agent transfer URLs to use the Site's custom domain. Enabling can serve file content from the same hostname as the signed-in web app. Disabled by default.
+func (o LookupSiteResultOutput) DangerouslyUseCustomDomainForTransferUrls() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupSiteResult) bool { return v.DangerouslyUseCustomDomainForTransferUrls }).(pulumi.BoolOutput)
+}
+
 // Is WebDAV enabled?
 func (o LookupSiteResultOutput) DavEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSiteResult) bool { return v.DavEnabled }).(pulumi.BoolOutput)
@@ -807,6 +832,11 @@ func (o LookupSiteResultOutput) EnforceParentSiteUserIpRestrictions() pulumi.Boo
 	return o.ApplyT(func(v LookupSiteResult) bool { return v.EnforceParentSiteUserIpRestrictions }).(pulumi.BoolOutput)
 }
 
+// Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+func (o LookupSiteResultOutput) ExavaultApiAvailable() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupSiteResult) bool { return v.ExavaultApiAvailable }).(pulumi.BoolOutput)
+}
+
 // Are FedRAMP security restrictions enabled for this site?
 func (o LookupSiteResultOutput) Fedramp() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSiteResult) bool { return v.Fedramp }).(pulumi.BoolOutput)
@@ -830,6 +860,11 @@ func (o LookupSiteResultOutput) FolderPermissionsGroupsOnly() pulumi.BoolOutput 
 // Is FTP enabled?
 func (o LookupSiteResultOutput) FtpEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSiteResult) bool { return v.FtpEnabled }).(pulumi.BoolOutput)
+}
+
+// Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
+func (o LookupSiteResultOutput) FtpTlsSessionReuseRequired() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupSiteResult) bool { return v.FtpTlsSessionReuseRequired }).(pulumi.BoolOutput)
 }
 
 // Allow group admins to create users in their groups
@@ -1167,7 +1202,7 @@ func (o LookupSiteResultOutput) Session() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSiteResult) string { return v.Session }).(pulumi.StringOutput)
 }
 
-// Session expiry in minutes
+// Session expiry in minutes, from 15 to 10080. Set to null to use the default.
 func (o LookupSiteResultOutput) SessionExpiryMinutes() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupSiteResult) int { return v.SessionExpiryMinutes }).(pulumi.IntOutput)
 }
@@ -1237,7 +1272,7 @@ func (o LookupSiteResultOutput) SitePublicHeader() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSiteResult) string { return v.SitePublicHeader }).(pulumi.StringOutput)
 }
 
-// SMTP server hostname or IP
+// SMTP server hostname or IP. Changing this clears the saved password unless<span pulumi-lang-nodejs=" smtpPassword " pulumi-lang-dotnet=" SmtpPassword " pulumi-lang-go=" smtpPassword " pulumi-lang-python=" smtp_password " pulumi-lang-yaml=" smtpPassword " pulumi-lang-java=" smtpPassword " pulumi-lang-hcl=" smtp_password "> smtpPassword </span>is provided with the change.
 func (o LookupSiteResultOutput) SmtpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSiteResult) string { return v.SmtpAddress }).(pulumi.StringOutput)
 }
@@ -1367,7 +1402,7 @@ func (o LookupSiteResultOutput) WelcomeCustomText() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSiteResult) string { return v.WelcomeCustomText }).(pulumi.StringOutput)
 }
 
-// Include this email in welcome emails if enabled
+// Copy welcome emails to this address when the email contains neither a create-password link nor a password.
 func (o LookupSiteResultOutput) WelcomeEmailCc() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSiteResult) string { return v.WelcomeEmailCc }).(pulumi.StringOutput)
 }

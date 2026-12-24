@@ -201,7 +201,11 @@ import * as utilities from "./utilities";
  *         auto_decrypt: {
  *             gpg_key_ids: [1],
  *             algorithm: "PGP/GPG",
- *             suffix: ".gpg",
+ *             suffixes: [
+ *                 ".gpg",
+ *                 ".pgp",
+ *                 ".asc",
+ *             ],
  *             ignore_mdc_error: false,
  *         },
  *     },

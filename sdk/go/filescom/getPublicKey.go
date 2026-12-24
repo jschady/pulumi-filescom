@@ -15,6 +15,8 @@ import (
 //
 // When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
 //
+// Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
+//
 // Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
 //
 // When generating new SSH keys, here are the available options: Files.com supports multiple SSH key algorithms: RSA (default 4096 bits, range 1024-4096 in 8-bit increments), DSA (1024 bits only), Ed25519 (256 bits), and ECDSA (256, 384, or 521 bits). When generating keys, the system uses these default lengths unless a specific length is specified.
@@ -76,12 +78,16 @@ type LookupPublicKeyResult struct {
 	Fingerprint string `pulumi:"fingerprint"`
 	// Public key fingerprint (SHA256)
 	FingerprintSha256 string `pulumi:"fingerprintSha256"`
-	// Only returned when generating keys. Private key generated for the user.
+	// Available for 60 minutes after key creation, only to the API key or login session that requested generation.
 	GeneratedPrivateKey string `pulumi:"generatedPrivateKey"`
 	// Only returned when generating keys. Public key generated for the user.
 	GeneratedPublicKey string `pulumi:"generatedPublicKey"`
 	// Public key ID
 	Id int `pulumi:"id"`
+	// SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+	KeySize int `pulumi:"keySize"`
+	// SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+	KeyType string `pulumi:"keyType"`
 	// Key's most recent login time via SFTP
 	LastLoginAt string `pulumi:"lastLoginAt"`
 	// Only returned when generating keys. Can be invalid, not_generated, generating, complete
@@ -151,7 +157,7 @@ func (o LookupPublicKeyResultOutput) FingerprintSha256() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPublicKeyResult) string { return v.FingerprintSha256 }).(pulumi.StringOutput)
 }
 
-// Only returned when generating keys. Private key generated for the user.
+// Available for 60 minutes after key creation, only to the API key or login session that requested generation.
 func (o LookupPublicKeyResultOutput) GeneratedPrivateKey() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPublicKeyResult) string { return v.GeneratedPrivateKey }).(pulumi.StringOutput)
 }
@@ -164,6 +170,16 @@ func (o LookupPublicKeyResultOutput) GeneratedPublicKey() pulumi.StringOutput {
 // Public key ID
 func (o LookupPublicKeyResultOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupPublicKeyResult) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+func (o LookupPublicKeyResultOutput) KeySize() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupPublicKeyResult) int { return v.KeySize }).(pulumi.IntOutput)
+}
+
+// SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+func (o LookupPublicKeyResultOutput) KeyType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupPublicKeyResult) string { return v.KeyType }).(pulumi.StringOutput)
 }
 
 // Key's most recent login time via SFTP

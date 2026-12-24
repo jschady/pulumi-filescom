@@ -446,7 +446,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string SignatureValidationLevel;
         /// <summary>
-        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         /// </summary>
         public readonly string Uri;
         /// <summary>

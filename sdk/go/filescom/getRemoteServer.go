@@ -111,17 +111,17 @@ type LookupRemoteServerResult struct {
 	AuthenticationMethod string `pulumi:"authenticationMethod"`
 	// AWS Access Key.
 	AwsAccessKey string `pulumi:"awsAccessKey"`
-	// Azure Blob Storage: Account name
+	// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 	AzureBlobStorageAccount string `pulumi:"azureBlobStorageAccount"`
 	// Azure Blob Storage: Container name
 	AzureBlobStorageContainer string `pulumi:"azureBlobStorageContainer"`
-	// Azure Blob Storage: Custom DNS suffix
+	// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 	AzureBlobStorageDnsSuffix string `pulumi:"azureBlobStorageDnsSuffix"`
 	// Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
 	AzureBlobStorageHierarchicalNamespace bool `pulumi:"azureBlobStorageHierarchicalNamespace"`
-	// Azure Files: Storage Account name
+	// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
 	AzureFilesStorageAccount string `pulumi:"azureFilesStorageAccount"`
-	// Azure Files: Custom DNS suffix
+	// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 	AzureFilesStorageDnsSuffix string `pulumi:"azureFilesStorageDnsSuffix"`
 	// Azure Files:  Storage Share name
 	AzureFilesStorageShareName string `pulumi:"azureFilesStorageShareName"`
@@ -135,7 +135,7 @@ type LookupRemoteServerResult struct {
 	CloudflareAccessKey string `pulumi:"cloudflareAccessKey"`
 	// Cloudflare: Bucket name
 	CloudflareBucket string `pulumi:"cloudflareBucket"`
-	// Cloudflare: endpoint
+	// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 	CloudflareEndpoint string `pulumi:"cloudflareEndpoint"`
 	// Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable*dedicated*ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
 	CustomDomainId int `pulumi:"customDomainId"`
@@ -179,7 +179,7 @@ type LookupRemoteServerResult struct {
 	GoogleCloudStorageProjectId string `pulumi:"googleCloudStorageProjectId"`
 	// Google Cloud Storage: S3-compatible Access Key.
 	GoogleCloudStorageS3CompatibleAccessKey string `pulumi:"googleCloudStorageS3CompatibleAccessKey"`
-	// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+	// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 	Hostname string `pulumi:"hostname"`
 	// Remote Server ID
 	Id int `pulumi:"id"`
@@ -195,7 +195,7 @@ type LookupRemoteServerResult struct {
 	Name string `pulumi:"name"`
 	// OneDrive: Either personal or<span pulumi-lang-nodejs=" businessOther " pulumi-lang-dotnet=" BusinessOther " pulumi-lang-go=" businessOther " pulumi-lang-python=" business_other " pulumi-lang-yaml=" businessOther " pulumi-lang-java=" businessOther " pulumi-lang-hcl=" business_other "> businessOther </span>account types
 	OneDriveAccountType string `pulumi:"oneDriveAccountType"`
-	// Route traffic to outbound on a files-agent
+	// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 	OutboundAgentId int `pulumi:"outboundAgentId"`
 	// Current eligible public IP addresses for the selected Custom Domain. Any address in this list may originate a connection. Empty when no domain is selected or its configuration is unavailable. Only included in responses for a single Remote Server.
 	OutboundIpAddresses []string `pulumi:"outboundIpAddresses"`
@@ -221,7 +221,7 @@ type LookupRemoteServerResult struct {
 	S3CompatibleAccessKey string `pulumi:"s3CompatibleAccessKey"`
 	// S3-compatible: Bucket name
 	S3CompatibleBucket string `pulumi:"s3CompatibleBucket"`
-	// S3-compatible: endpoint
+	// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 	S3CompatibleEndpoint string `pulumi:"s3CompatibleEndpoint"`
 	// S3-compatible: region
 	S3CompatibleRegion string `pulumi:"s3CompatibleRegion"`
@@ -324,7 +324,7 @@ func (o LookupRemoteServerResultOutput) AwsAccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.AwsAccessKey }).(pulumi.StringOutput)
 }
 
-// Azure Blob Storage: Account name
+// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
 func (o LookupRemoteServerResultOutput) AzureBlobStorageAccount() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.AzureBlobStorageAccount }).(pulumi.StringOutput)
 }
@@ -334,7 +334,7 @@ func (o LookupRemoteServerResultOutput) AzureBlobStorageContainer() pulumi.Strin
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.AzureBlobStorageContainer }).(pulumi.StringOutput)
 }
 
-// Azure Blob Storage: Custom DNS suffix
+// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 func (o LookupRemoteServerResultOutput) AzureBlobStorageDnsSuffix() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.AzureBlobStorageDnsSuffix }).(pulumi.StringOutput)
 }
@@ -344,12 +344,12 @@ func (o LookupRemoteServerResultOutput) AzureBlobStorageHierarchicalNamespace() 
 	return o.ApplyT(func(v LookupRemoteServerResult) bool { return v.AzureBlobStorageHierarchicalNamespace }).(pulumi.BoolOutput)
 }
 
-// Azure Files: Storage Account name
+// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
 func (o LookupRemoteServerResultOutput) AzureFilesStorageAccount() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.AzureFilesStorageAccount }).(pulumi.StringOutput)
 }
 
-// Azure Files: Custom DNS suffix
+// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
 func (o LookupRemoteServerResultOutput) AzureFilesStorageDnsSuffix() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.AzureFilesStorageDnsSuffix }).(pulumi.StringOutput)
 }
@@ -384,7 +384,7 @@ func (o LookupRemoteServerResultOutput) CloudflareBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.CloudflareBucket }).(pulumi.StringOutput)
 }
 
-// Cloudflare: endpoint
+// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
 func (o LookupRemoteServerResultOutput) CloudflareEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.CloudflareEndpoint }).(pulumi.StringOutput)
 }
@@ -494,7 +494,7 @@ func (o LookupRemoteServerResultOutput) GoogleCloudStorageS3CompatibleAccessKey(
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.GoogleCloudStorageS3CompatibleAccessKey }).(pulumi.StringOutput)
 }
 
-// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
 func (o LookupRemoteServerResultOutput) Hostname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.Hostname }).(pulumi.StringOutput)
 }
@@ -534,7 +534,7 @@ func (o LookupRemoteServerResultOutput) OneDriveAccountType() pulumi.StringOutpu
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.OneDriveAccountType }).(pulumi.StringOutput)
 }
 
-// Route traffic to outbound on a files-agent
+// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
 func (o LookupRemoteServerResultOutput) OutboundAgentId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) int { return v.OutboundAgentId }).(pulumi.IntOutput)
 }
@@ -599,7 +599,7 @@ func (o LookupRemoteServerResultOutput) S3CompatibleBucket() pulumi.StringOutput
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.S3CompatibleBucket }).(pulumi.StringOutput)
 }
 
-// S3-compatible: endpoint
+// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
 func (o LookupRemoteServerResultOutput) S3CompatibleEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.S3CompatibleEndpoint }).(pulumi.StringOutput)
 }

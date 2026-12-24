@@ -58,10 +58,16 @@ namespace Jschady.Filescom
     public partial class Clickwrap : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Body text of Clickwrap (supports Markdown formatting).
+        /// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         /// </summary>
         [Output("body")]
         public Output<string> Body { get; private set; } = null!;
+
+        /// <summary>
+        /// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+        /// </summary>
+        [Output("inUse")]
+        public Output<bool> InUse { get; private set; } = null!;
 
         /// <summary>
         /// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
@@ -135,7 +141,7 @@ namespace Jschady.Filescom
     public sealed class ClickwrapArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Body text of Clickwrap (supports Markdown formatting).
+        /// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         /// </summary>
         [Input("body")]
         public Input<string>? Body { get; set; }
@@ -173,10 +179,16 @@ namespace Jschady.Filescom
     public sealed class ClickwrapState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Body text of Clickwrap (supports Markdown formatting).
+        /// Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
         /// </summary>
         [Input("body")]
         public Input<string>? Body { get; set; }
+
+        /// <summary>
+        /// Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+        /// </summary>
+        [Input("inUse")]
+        public Input<bool>? InUse { get; set; }
 
         /// <summary>
         /// Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)

@@ -94,7 +94,7 @@ type LookupAs2PartnerResult struct {
 	ServerCertificate string `pulumi:"serverCertificate"`
 	// Should Files.com require signatures on incoming AS2 messages?  <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span>: require that incoming messages are signed with a valid matching signature. <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span>: Unsigned incoming messages are allowed. <span pulumi-lang-nodejs="`auto`" pulumi-lang-dotnet="`Auto`" pulumi-lang-go="`auto`" pulumi-lang-python="`auto`" pulumi-lang-yaml="`auto`" pulumi-lang-java="`auto`" pulumi-lang-hcl="`auto`">`auto`</span>: A one-time starting state. The next message received is always accepted and switches this to <span pulumi-lang-nodejs="`normal`" pulumi-lang-dotnet="`Normal`" pulumi-lang-go="`normal`" pulumi-lang-python="`normal`" pulumi-lang-yaml="`normal`" pulumi-lang-java="`normal`" pulumi-lang-hcl="`normal`">`normal`</span> if it carries a valid signature, or <span pulumi-lang-nodejs="`none`" pulumi-lang-dotnet="`None`" pulumi-lang-go="`none`" pulumi-lang-python="`none`" pulumi-lang-yaml="`none`" pulumi-lang-java="`none`" pulumi-lang-hcl="`none`">`none`</span> if it does not.
 	SignatureValidationLevel string `pulumi:"signatureValidationLevel"`
-	// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+	// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
 	Uri string `pulumi:"uri"`
 	// ID of the Workspace associated with this AS2 Partner.
 	WorkspaceId int `pulumi:"workspaceId"`
@@ -220,7 +220,7 @@ func (o LookupAs2PartnerResultOutput) SignatureValidationLevel() pulumi.StringOu
 	return o.ApplyT(func(v LookupAs2PartnerResult) string { return v.SignatureValidationLevel }).(pulumi.StringOutput)
 }
 
-// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
 func (o LookupAs2PartnerResultOutput) Uri() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAs2PartnerResult) string { return v.Uri }).(pulumi.StringOutput)
 }

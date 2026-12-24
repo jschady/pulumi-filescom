@@ -499,10 +499,6 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly int DaysRemainingUntilPasswordExpire;
         /// <summary>
-        /// Workspace ID the user should land in by default when more than one Workspace is available.
-        /// </summary>
-        public readonly int DefaultWorkspaceId;
-        /// <summary>
         /// Desktop Configuration Profile ID assigned directly to this user, if any.
         /// </summary>
         public readonly int DesktopConfigurationProfileId;
@@ -534,6 +530,10 @@ namespace Jschady.Filescom
         /// Can the user access with FTP/FTPS?
         /// </summary>
         public readonly bool FtpPermission;
+        /// <summary>
+        /// FTP TLS session reuse requirement: use*system*setting, always*require, or never*require
+        /// </summary>
+        public readonly string FtpTlsSessionReuseRequired;
         /// <summary>
         /// Comma-separated list of group IDs of which this user is a member
         /// </summary>
@@ -674,6 +674,10 @@ namespace Jschady.Filescom
         /// Number of days to allow user to use the same password
         /// </summary>
         public readonly int PasswordValidityDays;
+        /// <summary>
+        /// Workspace ID the user should land in by default when more than one Workspace is available.
+        /// </summary>
+        public readonly int PreferredWorkspaceId;
         /// <summary>
         /// Primary group ID for Group Admin scoping
         /// </summary>
@@ -819,8 +823,6 @@ namespace Jschady.Filescom
 
             int daysRemainingUntilPasswordExpire,
 
-            int defaultWorkspaceId,
-
             int desktopConfigurationProfileId,
 
             bool disabled,
@@ -836,6 +838,8 @@ namespace Jschady.Filescom
             string firstLoginAt,
 
             bool ftpPermission,
+
+            string ftpTlsSessionReuseRequired,
 
             string groupIds,
 
@@ -906,6 +910,8 @@ namespace Jschady.Filescom
             string passwordSetAt,
 
             int passwordValidityDays,
+
+            int preferredWorkspaceId,
 
             int primaryGroupId,
 
@@ -978,7 +984,6 @@ namespace Jschady.Filescom
             CreatedAt = createdAt;
             DavPermission = davPermission;
             DaysRemainingUntilPasswordExpire = daysRemainingUntilPasswordExpire;
-            DefaultWorkspaceId = defaultWorkspaceId;
             DesktopConfigurationProfileId = desktopConfigurationProfileId;
             Disabled = disabled;
             DisabledExpiredOrInactive = disabledExpiredOrInactive;
@@ -987,6 +992,7 @@ namespace Jschady.Filescom
             FilesystemLayout = filesystemLayout;
             FirstLoginAt = firstLoginAt;
             FtpPermission = ftpPermission;
+            FtpTlsSessionReuseRequired = ftpTlsSessionReuseRequired;
             GroupIds = groupIds;
             HeaderText = headerText;
             Id = id;
@@ -1022,6 +1028,7 @@ namespace Jschady.Filescom
             PasswordExpired = passwordExpired;
             PasswordSetAt = passwordSetAt;
             PasswordValidityDays = passwordValidityDays;
+            PreferredWorkspaceId = preferredWorkspaceId;
             PrimaryGroupId = primaryGroupId;
             PublicKeysCount = publicKeysCount;
             ReadonlySiteAdmin = readonlySiteAdmin;

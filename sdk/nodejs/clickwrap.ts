@@ -81,9 +81,13 @@ export class Clickwrap extends pulumi.CustomResource {
     }
 
     /**
-     * Body text of Clickwrap (supports Markdown formatting).
+     * Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
      */
     declare public readonly body: pulumi.Output<string>;
+    /**
+     * Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+     */
+    declare public /*out*/ readonly inUse: pulumi.Output<boolean>;
     /**
      * Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
      */
@@ -115,6 +119,7 @@ export class Clickwrap extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ClickwrapState | undefined;
             resourceInputs["body"] = state?.body;
+            resourceInputs["inUse"] = state?.inUse;
             resourceInputs["name"] = state?.name;
             resourceInputs["useWithBundles"] = state?.useWithBundles;
             resourceInputs["useWithInboxes"] = state?.useWithInboxes;
@@ -126,6 +131,7 @@ export class Clickwrap extends pulumi.CustomResource {
             resourceInputs["useWithBundles"] = args?.useWithBundles;
             resourceInputs["useWithInboxes"] = args?.useWithInboxes;
             resourceInputs["useWithUsers"] = args?.useWithUsers;
+            resourceInputs["inUse"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Clickwrap.__pulumiType, name, resourceInputs, opts);
@@ -137,9 +143,13 @@ export class Clickwrap extends pulumi.CustomResource {
  */
 export interface ClickwrapState {
     /**
-     * Body text of Clickwrap (supports Markdown formatting).
+     * Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
      */
     body?: pulumi.Input<string | undefined>;
+    /**
+     * Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+     */
+    inUse?: pulumi.Input<boolean | undefined>;
     /**
      * Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
      */
@@ -163,7 +173,7 @@ export interface ClickwrapState {
  */
 export interface ClickwrapArgs {
     /**
-     * Body text of Clickwrap (supports Markdown formatting).
+     * Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
      */
     body?: pulumi.Input<string | undefined>;
     /**

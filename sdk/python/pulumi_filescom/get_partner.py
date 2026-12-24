@@ -26,7 +26,7 @@ class GetPartnerResult:
     """
     A collection of values returned by getPartner.
     """
-    def __init__(__self__, ai_assistant_personality_id=None, allow_bypassing2fa_policies=None, allow_credential_changes=None, allow_providing_gpg_keys=None, allow_user_creation=None, allowed_ips=None, cc_emails_to_responsible_party=None, connections=None, id=None, name=None, notes=None, partner_admin_ids=None, partner_channel_template_id=None, partnership_role=None, responsible_group_id=None, responsible_user_id=None, root_folder=None, show_partner_channel_home_page=None, tags=None, user_ids=None, workspace_id=None):
+    def __init__(__self__, ai_assistant_personality_id=None, allow_bypassing2fa_policies=None, allow_credential_changes=None, allow_providing_gpg_keys=None, allow_user_creation=None, allowed_ips=None, cc_emails_to_responsible_party=None, connections=None, id=None, name=None, notes=None, partner_admin_ids=None, partner_channel_template_id=None, partner_channel_template_ids=None, partnership_role=None, responsible_group_id=None, responsible_user_id=None, root_folder=None, show_partner_channel_home_page=None, tags=None, user_ids=None, workspace_id=None):
         if ai_assistant_personality_id and not isinstance(ai_assistant_personality_id, int):
             raise TypeError("Expected argument 'ai_assistant_personality_id' to be a int")
         pulumi.set(__self__, "ai_assistant_personality_id", ai_assistant_personality_id)
@@ -66,6 +66,9 @@ class GetPartnerResult:
         if partner_channel_template_id and not isinstance(partner_channel_template_id, int):
             raise TypeError("Expected argument 'partner_channel_template_id' to be a int")
         pulumi.set(__self__, "partner_channel_template_id", partner_channel_template_id)
+        if partner_channel_template_ids and not isinstance(partner_channel_template_ids, list):
+            raise TypeError("Expected argument 'partner_channel_template_ids' to be a list")
+        pulumi.set(__self__, "partner_channel_template_ids", partner_channel_template_ids)
         if partnership_role and not isinstance(partnership_role, str):
             raise TypeError("Expected argument 'partnership_role' to be a str")
         pulumi.set(__self__, "partnership_role", partnership_role)
@@ -111,7 +114,7 @@ class GetPartnerResult:
     @pulumi.getter(name="allowCredentialChanges")
     def allow_credential_changes(self) -> _builtins.bool:
         """
-        Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+        Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
         """
         return pulumi.get(self, "allow_credential_changes")
 
@@ -143,7 +146,7 @@ class GetPartnerResult:
     @pulumi.getter(name="ccEmailsToResponsibleParty")
     def cc_emails_to_responsible_party(self) -> _builtins.bool:
         """
-        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, emails sent to Partner users are copied to the responsible User or Group.
+        When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
         """
         return pulumi.get(self, "cc_emails_to_responsible_party")
 
@@ -191,9 +194,17 @@ class GetPartnerResult:
     @pulumi.getter(name="partnerChannelTemplateId")
     def partner_channel_template_id(self) -> _builtins.int:
         """
-        ID of the Partner Channel Template assigned to this Partner.
+        First assigned Partner Channel Template ID, for compatibility. Use partner*channel*template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
         """
         return pulumi.get(self, "partner_channel_template_id")
+
+    @_builtins.property
+    @pulumi.getter(name="partnerChannelTemplateIds")
+    def partner_channel_template_ids(self) -> Sequence[_builtins.int]:
+        """
+        IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+        """
+        return pulumi.get(self, "partner_channel_template_ids")
 
     @_builtins.property
     @pulumi.getter(name="partnershipRole")
@@ -279,6 +290,7 @@ class AwaitableGetPartnerResult(GetPartnerResult):
             notes=self.notes,
             partner_admin_ids=self.partner_admin_ids,
             partner_channel_template_id=self.partner_channel_template_id,
+            partner_channel_template_ids=self.partner_channel_template_ids,
             partnership_role=self.partnership_role,
             responsible_group_id=self.responsible_group_id,
             responsible_user_id=self.responsible_user_id,
@@ -327,6 +339,7 @@ def get_partner(id: Optional[_builtins.int] = None,
         notes=pulumi.get(__ret__, 'notes'),
         partner_admin_ids=pulumi.get(__ret__, 'partner_admin_ids'),
         partner_channel_template_id=pulumi.get(__ret__, 'partner_channel_template_id'),
+        partner_channel_template_ids=pulumi.get(__ret__, 'partner_channel_template_ids'),
         partnership_role=pulumi.get(__ret__, 'partnership_role'),
         responsible_group_id=pulumi.get(__ret__, 'responsible_group_id'),
         responsible_user_id=pulumi.get(__ret__, 'responsible_user_id'),
@@ -372,6 +385,7 @@ def get_partner_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         notes=pulumi.get(__response__, 'notes'),
         partner_admin_ids=pulumi.get(__response__, 'partner_admin_ids'),
         partner_channel_template_id=pulumi.get(__response__, 'partner_channel_template_id'),
+        partner_channel_template_ids=pulumi.get(__response__, 'partner_channel_template_ids'),
         partnership_role=pulumi.get(__response__, 'partnership_role'),
         responsible_group_id=pulumi.get(__response__, 'responsible_group_id'),
         responsible_user_id=pulumi.get(__response__, 'responsible_user_id'),

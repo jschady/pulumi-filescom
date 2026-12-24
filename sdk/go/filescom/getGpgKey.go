@@ -82,6 +82,10 @@ type LookupGpgKeyResult struct {
 	PrivateKeyPasswordMd5 string `pulumi:"privateKeyPasswordMd5"`
 	// MD5 hash of the GPG public key
 	PublicKeyMd5 string `pulumi:"publicKeyMd5"`
+	// Key generation status. Only returned for generated keys.
+	Status string `pulumi:"status"`
+	// Key generation error message. Only returned for generated keys.
+	StatusMessage string `pulumi:"statusMessage"`
 	// User ID who owns this GPG Key, if applicable.
 	UserId int `pulumi:"userId"`
 	// Workspace ID (0 for default workspace).
@@ -166,6 +170,16 @@ func (o LookupGpgKeyResultOutput) PrivateKeyPasswordMd5() pulumi.StringOutput {
 // MD5 hash of the GPG public key
 func (o LookupGpgKeyResultOutput) PublicKeyMd5() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGpgKeyResult) string { return v.PublicKeyMd5 }).(pulumi.StringOutput)
+}
+
+// Key generation status. Only returned for generated keys.
+func (o LookupGpgKeyResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupGpgKeyResult) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Key generation error message. Only returned for generated keys.
+func (o LookupGpgKeyResultOutput) StatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupGpgKeyResult) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
 // User ID who owns this GPG Key, if applicable.

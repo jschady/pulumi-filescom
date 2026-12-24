@@ -276,8 +276,12 @@ import (
 //						"gpg_key_ids": []int{
 //							1,
 //						},
-//						"algorithm":        "PGP/GPG",
-//						"suffix":           ".gpg",
+//						"algorithm": "PGP/GPG",
+//						"suffixes": []string{
+//							".gpg",
+//							".pgp",
+//							".asc",
+//						},
 //						"ignore_mdc_error": false,
 //					},
 //				}),

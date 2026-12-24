@@ -321,7 +321,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="azureBlobStorageAccount")
     def azure_blob_storage_account(self) -> _builtins.str:
         """
-        Azure Blob Storage: Account name
+        Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_account")
 
@@ -337,7 +337,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="azureBlobStorageDnsSuffix")
     def azure_blob_storage_dns_suffix(self) -> _builtins.str:
         """
-        Azure Blob Storage: Custom DNS suffix
+        Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_blob_storage_dns_suffix")
 
@@ -353,7 +353,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="azureFilesStorageAccount")
     def azure_files_storage_account(self) -> _builtins.str:
         """
-        Azure Files: Storage Account name
+        Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_account")
 
@@ -361,7 +361,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="azureFilesStorageDnsSuffix")
     def azure_files_storage_dns_suffix(self) -> _builtins.str:
         """
-        Azure Files: Custom DNS suffix
+        Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "azure_files_storage_dns_suffix")
 
@@ -417,7 +417,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="cloudflareEndpoint")
     def cloudflare_endpoint(self) -> _builtins.str:
         """
-        Cloudflare: endpoint
+        Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "cloudflare_endpoint")
 
@@ -593,7 +593,7 @@ class GetRemoteServerResult:
     @pulumi.getter
     def hostname(self) -> _builtins.str:
         """
-        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "hostname")
 
@@ -657,7 +657,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="outboundAgentId")
     def outbound_agent_id(self) -> _builtins.int:
         """
-        Route traffic to outbound on a files-agent
+        Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         """
         return pulumi.get(self, "outbound_agent_id")
 
@@ -761,7 +761,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="s3CompatibleEndpoint")
     def s3_compatible_endpoint(self) -> _builtins.str:
         """
-        S3-compatible: endpoint
+        S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         """
         return pulumi.get(self, "s3_compatible_endpoint")
 

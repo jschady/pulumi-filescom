@@ -183,7 +183,7 @@ namespace Jschady.Filescom
         public Output<string> SignatureValidationLevel { get; private set; } = null!;
 
         /// <summary>
-        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         /// </summary>
         [Output("uri")]
         public Output<string> Uri { get; private set; } = null!;
@@ -359,7 +359,7 @@ namespace Jschady.Filescom
         public Input<string>? SignatureValidationLevel { get; set; }
 
         /// <summary>
-        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         /// </summary>
         [Input("uri", required: true)]
         public Input<string> Uri { get; set; } = null!;
@@ -526,7 +526,7 @@ namespace Jschady.Filescom
         public Input<string>? SignatureValidationLevel { get; set; }
 
         /// <summary>
-        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+        /// Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http*auth*password is provided with the change.
         /// </summary>
         [Input("uri")]
         public Input<string>? Uri { get; set; }

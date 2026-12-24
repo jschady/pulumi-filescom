@@ -22,6 +22,7 @@ class GpgKeyArgs:
                  generate_email: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_full_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_keypair: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  partner_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -39,6 +40,8 @@ class GpgKeyArgs:
                Expiration date of the key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.str] generate_full_name: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Full name of the key owner. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+        :param pulumi.Input[_builtins.str] generate_key_type: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.bool] generate_keypair: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                If true, generate a new GPG key pair. Can not be used with <span pulumi-lang-nodejs="`publicKey`" pulumi-lang-dotnet="`PublicKey`" pulumi-lang-go="`publicKey`" pulumi-lang-python="`public_key`" pulumi-lang-yaml="`publicKey`" pulumi-lang-java="`publicKey`" pulumi-lang-hcl="`public_key`">`publicKey`</span>/<span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`">`privateKey`</span>
         :param pulumi.Input[_builtins.str] name: GPG key name.
@@ -58,6 +61,8 @@ class GpgKeyArgs:
             pulumi.set(__self__, "generate_expires_at", generate_expires_at)
         if generate_full_name is not None:
             pulumi.set(__self__, "generate_full_name", generate_full_name)
+        if generate_key_type is not None:
+            pulumi.set(__self__, "generate_key_type", generate_key_type)
         if generate_keypair is not None:
             pulumi.set(__self__, "generate_keypair", generate_keypair)
         if name is not None:
@@ -113,6 +118,19 @@ class GpgKeyArgs:
     @generate_full_name.setter
     def generate_full_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "generate_full_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="generateKeyType")
+    def generate_key_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+        """
+        return pulumi.get(self, "generate_key_type")
+
+    @generate_key_type.setter
+    def generate_key_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "generate_key_type", value)
 
     @_builtins.property
     @pulumi.getter(name="generateKeypair")
@@ -222,6 +240,7 @@ class _GpgKeyState:
                  generate_email: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_full_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_keypair: pulumi.Input[Optional[_builtins.bool]] = None,
                  generated_private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  generated_public_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -234,6 +253,8 @@ class _GpgKeyState:
                  private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
                  public_key: pulumi.Input[Optional[_builtins.str]] = None,
                  public_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 status_message: pulumi.Input[Optional[_builtins.str]] = None,
                  user_id: pulumi.Input[Optional[_builtins.int]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
@@ -246,6 +267,8 @@ class _GpgKeyState:
                Expiration date of the key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.str] generate_full_name: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Full name of the key owner. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+        :param pulumi.Input[_builtins.str] generate_key_type: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.bool] generate_keypair: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                If true, generate a new GPG key pair. Can not be used with <span pulumi-lang-nodejs="`publicKey`" pulumi-lang-dotnet="`PublicKey`" pulumi-lang-go="`publicKey`" pulumi-lang-python="`public_key`" pulumi-lang-yaml="`publicKey`" pulumi-lang-java="`publicKey`" pulumi-lang-hcl="`public_key`">`publicKey`</span>/<span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`">`privateKey`</span>
         :param pulumi.Input[_builtins.str] generated_private_key: GPG private key.
@@ -262,6 +285,8 @@ class _GpgKeyState:
         :param pulumi.Input[_builtins.str] public_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The GPG public key
         :param pulumi.Input[_builtins.str] public_key_md5: MD5 hash of the GPG public key
+        :param pulumi.Input[_builtins.str] status: Key generation status. Only returned for generated keys.
+        :param pulumi.Input[_builtins.str] status_message: Key generation error message. Only returned for generated keys.
         :param pulumi.Input[_builtins.int] user_id: User ID who owns this GPG Key, if applicable.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID (0 for default workspace).
         """
@@ -273,6 +298,8 @@ class _GpgKeyState:
             pulumi.set(__self__, "generate_expires_at", generate_expires_at)
         if generate_full_name is not None:
             pulumi.set(__self__, "generate_full_name", generate_full_name)
+        if generate_key_type is not None:
+            pulumi.set(__self__, "generate_key_type", generate_key_type)
         if generate_keypair is not None:
             pulumi.set(__self__, "generate_keypair", generate_keypair)
         if generated_private_key is not None:
@@ -297,6 +324,10 @@ class _GpgKeyState:
             pulumi.set(__self__, "public_key", public_key)
         if public_key_md5 is not None:
             pulumi.set(__self__, "public_key_md5", public_key_md5)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if status_message is not None:
+            pulumi.set(__self__, "status_message", status_message)
         if user_id is not None:
             pulumi.set(__self__, "user_id", user_id)
         if workspace_id is not None:
@@ -352,6 +383,19 @@ class _GpgKeyState:
     @generate_full_name.setter
     def generate_full_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "generate_full_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="generateKeyType")
+    def generate_key_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+        """
+        return pulumi.get(self, "generate_key_type")
+
+    @generate_key_type.setter
+    def generate_key_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "generate_key_type", value)
 
     @_builtins.property
     @pulumi.getter(name="generateKeypair")
@@ -502,6 +546,30 @@ class _GpgKeyState:
         pulumi.set(self, "public_key_md5", value)
 
     @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key generation status. Only returned for generated keys.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key generation error message. Only returned for generated keys.
+        """
+        return pulumi.get(self, "status_message")
+
+    @status_message.setter
+    def status_message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status_message", value)
+
+    @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -535,6 +603,7 @@ class GpgKey(pulumi.CustomResource):
                  generate_email: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_full_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_keypair: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  partner_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -566,7 +635,8 @@ class GpgKey(pulumi.CustomResource):
             generate_expires_at="2025-06-19 12:00:00",
             generate_keypair=False,
             generate_full_name="John Doe",
-            generate_email="jdoe@example.com")
+            generate_email="jdoe@example.com",
+            generate_key_type="rsa")
         ```
         <!--End PulumiCodeChooser -->
 
@@ -589,6 +659,8 @@ class GpgKey(pulumi.CustomResource):
                Expiration date of the key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.str] generate_full_name: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Full name of the key owner. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+        :param pulumi.Input[_builtins.str] generate_key_type: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.bool] generate_keypair: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                If true, generate a new GPG key pair. Can not be used with <span pulumi-lang-nodejs="`publicKey`" pulumi-lang-dotnet="`PublicKey`" pulumi-lang-go="`publicKey`" pulumi-lang-python="`public_key`" pulumi-lang-yaml="`publicKey`" pulumi-lang-java="`publicKey`" pulumi-lang-hcl="`public_key`">`publicKey`</span>/<span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`">`privateKey`</span>
         :param pulumi.Input[_builtins.str] name: GPG key name.
@@ -630,7 +702,8 @@ class GpgKey(pulumi.CustomResource):
             generate_expires_at="2025-06-19 12:00:00",
             generate_keypair=False,
             generate_full_name="John Doe",
-            generate_email="jdoe@example.com")
+            generate_email="jdoe@example.com",
+            generate_key_type="rsa")
         ```
         <!--End PulumiCodeChooser -->
 
@@ -663,6 +736,7 @@ class GpgKey(pulumi.CustomResource):
                  generate_email: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_full_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_key_type: pulumi.Input[Optional[_builtins.str]] = None,
                  generate_keypair: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  partner_id: pulumi.Input[Optional[_builtins.int]] = None,
@@ -683,6 +757,7 @@ class GpgKey(pulumi.CustomResource):
             __props__.__dict__["generate_email"] = None if generate_email is None else pulumi.Output.secret(generate_email)
             __props__.__dict__["generate_expires_at"] = None if generate_expires_at is None else pulumi.Output.secret(generate_expires_at)
             __props__.__dict__["generate_full_name"] = None if generate_full_name is None else pulumi.Output.secret(generate_full_name)
+            __props__.__dict__["generate_key_type"] = None if generate_key_type is None else pulumi.Output.secret(generate_key_type)
             __props__.__dict__["generate_keypair"] = None if generate_keypair is None else pulumi.Output.secret(generate_keypair)
             __props__.__dict__["name"] = name
             __props__.__dict__["partner_id"] = partner_id
@@ -698,7 +773,9 @@ class GpgKey(pulumi.CustomResource):
             __props__.__dict__["private_key_md5"] = None
             __props__.__dict__["private_key_password_md5"] = None
             __props__.__dict__["public_key_md5"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["generateEmail", "generateExpiresAt", "generateFullName", "generateKeypair", "generatedPrivateKey", "privateKey", "privateKeyPassword", "publicKey"])
+            __props__.__dict__["status"] = None
+            __props__.__dict__["status_message"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["generateEmail", "generateExpiresAt", "generateFullName", "generateKeyType", "generateKeypair", "generatedPrivateKey", "privateKey", "privateKeyPassword", "publicKey"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(GpgKey, __self__).__init__(
             'filescom:index/gpgKey:GpgKey',
@@ -714,6 +791,7 @@ class GpgKey(pulumi.CustomResource):
             generate_email: pulumi.Input[Optional[_builtins.str]] = None,
             generate_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
             generate_full_name: pulumi.Input[Optional[_builtins.str]] = None,
+            generate_key_type: pulumi.Input[Optional[_builtins.str]] = None,
             generate_keypair: pulumi.Input[Optional[_builtins.bool]] = None,
             generated_private_key: pulumi.Input[Optional[_builtins.str]] = None,
             generated_public_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -726,6 +804,8 @@ class GpgKey(pulumi.CustomResource):
             private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             public_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
             user_id: pulumi.Input[Optional[_builtins.int]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'GpgKey':
         """
@@ -742,6 +822,8 @@ class GpgKey(pulumi.CustomResource):
                Expiration date of the key. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.str] generate_full_name: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Full name of the key owner. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+        :param pulumi.Input[_builtins.str] generate_key_type: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         :param pulumi.Input[_builtins.bool] generate_keypair: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                If true, generate a new GPG key pair. Can not be used with <span pulumi-lang-nodejs="`publicKey`" pulumi-lang-dotnet="`PublicKey`" pulumi-lang-go="`publicKey`" pulumi-lang-python="`public_key`" pulumi-lang-yaml="`publicKey`" pulumi-lang-java="`publicKey`" pulumi-lang-hcl="`public_key`">`publicKey`</span>/<span pulumi-lang-nodejs="`privateKey`" pulumi-lang-dotnet="`PrivateKey`" pulumi-lang-go="`privateKey`" pulumi-lang-python="`private_key`" pulumi-lang-yaml="`privateKey`" pulumi-lang-java="`privateKey`" pulumi-lang-hcl="`private_key`">`privateKey`</span>
         :param pulumi.Input[_builtins.str] generated_private_key: GPG private key.
@@ -758,6 +840,8 @@ class GpgKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] public_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The GPG public key
         :param pulumi.Input[_builtins.str] public_key_md5: MD5 hash of the GPG public key
+        :param pulumi.Input[_builtins.str] status: Key generation status. Only returned for generated keys.
+        :param pulumi.Input[_builtins.str] status_message: Key generation error message. Only returned for generated keys.
         :param pulumi.Input[_builtins.int] user_id: User ID who owns this GPG Key, if applicable.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID (0 for default workspace).
         """
@@ -769,6 +853,7 @@ class GpgKey(pulumi.CustomResource):
         __props__.__dict__["generate_email"] = generate_email
         __props__.__dict__["generate_expires_at"] = generate_expires_at
         __props__.__dict__["generate_full_name"] = generate_full_name
+        __props__.__dict__["generate_key_type"] = generate_key_type
         __props__.__dict__["generate_keypair"] = generate_keypair
         __props__.__dict__["generated_private_key"] = generated_private_key
         __props__.__dict__["generated_public_key"] = generated_public_key
@@ -781,6 +866,8 @@ class GpgKey(pulumi.CustomResource):
         __props__.__dict__["private_key_password_md5"] = private_key_password_md5
         __props__.__dict__["public_key"] = public_key
         __props__.__dict__["public_key_md5"] = public_key_md5
+        __props__.__dict__["status"] = status
+        __props__.__dict__["status_message"] = status_message
         __props__.__dict__["user_id"] = user_id
         __props__.__dict__["workspace_id"] = workspace_id
         return GpgKey(resource_name, opts=opts, __props__=__props__)
@@ -792,6 +879,7 @@ class GpgKey(pulumi.CustomResource):
             generate_email: pulumi.Input[Optional[_builtins.str]] = None,
             generate_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
             generate_full_name: pulumi.Input[Optional[_builtins.str]] = None,
+            generate_key_type: pulumi.Input[Optional[_builtins.str]] = None,
             generate_keypair: pulumi.Input[Optional[_builtins.bool]] = None,
             generated_private_key: pulumi.Input[Optional[_builtins.str]] = None,
             generated_public_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -804,6 +892,8 @@ class GpgKey(pulumi.CustomResource):
             private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             public_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
             user_id: pulumi.Input[Optional[_builtins.int]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -811,6 +901,7 @@ class GpgKey(pulumi.CustomResource):
         __props__["generateEmail"] = generate_email
         __props__["generateExpiresAt"] = generate_expires_at
         __props__["generateFullName"] = generate_full_name
+        __props__["generateKeyType"] = generate_key_type
         __props__["generateKeypair"] = generate_keypair
         __props__["generatedPrivateKey"] = generated_private_key
         __props__["generatedPublicKey"] = generated_public_key
@@ -823,6 +914,8 @@ class GpgKey(pulumi.CustomResource):
         __props__["privateKeyPasswordMd5"] = private_key_password_md5
         __props__["publicKey"] = public_key
         __props__["publicKeyMd5"] = public_key_md5
+        __props__["status"] = status
+        __props__["statusMessage"] = status_message
         __props__["userId"] = user_id
         __props__["workspaceId"] = workspace_id
         return pulumi.runtime.exists_resource(None, 'filescom:index/gpgKey:GpgKey', id, __props__, opts or pulumi.ResourceOptions())
@@ -861,6 +954,15 @@ class GpgKey(pulumi.CustomResource):
         Full name of the key owner. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
         """
         return pulumi.get(self, "generate_full_name")
+
+    @_builtins.property
+    @pulumi.getter(name="generateKeyType")
+    def generate_key_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Type of key pair to generate. <span pulumi-lang-nodejs="`rsa`" pulumi-lang-dotnet="`Rsa`" pulumi-lang-go="`rsa`" pulumi-lang-python="`rsa`" pulumi-lang-yaml="`rsa`" pulumi-lang-java="`rsa`" pulumi-lang-hcl="`rsa`">`rsa`</span> is an RSA-4096 key pair and is the default. <span pulumi-lang-nodejs="`gnupgHybrid`" pulumi-lang-dotnet="`GnupgHybrid`" pulumi-lang-go="`gnupgHybrid`" pulumi-lang-python="`gnupg_hybrid`" pulumi-lang-yaml="`gnupgHybrid`" pulumi-lang-java="`gnupgHybrid`" pulumi-lang-hcl="`gnupg_hybrid`">`gnupgHybrid`</span> is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. <span pulumi-lang-nodejs="`rfc9980`" pulumi-lang-dotnet="`Rfc9980`" pulumi-lang-go="`rfc9980`" pulumi-lang-python="`rfc9980`" pulumi-lang-yaml="`rfc9980`" pulumi-lang-java="`rfc9980`" pulumi-lang-hcl="`rfc9980`">`rfc9980`</span> is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if <span pulumi-lang-nodejs="`generateKeypair`" pulumi-lang-dotnet="`GenerateKeypair`" pulumi-lang-go="`generateKeypair`" pulumi-lang-python="`generate_keypair`" pulumi-lang-yaml="`generateKeypair`" pulumi-lang-java="`generateKeypair`" pulumi-lang-hcl="`generate_keypair`">`generateKeypair`</span> is false.
+        """
+        return pulumi.get(self, "generate_key_type")
 
     @_builtins.property
     @pulumi.getter(name="generateKeypair")
@@ -961,6 +1063,22 @@ class GpgKey(pulumi.CustomResource):
         MD5 hash of the GPG public key
         """
         return pulumi.get(self, "public_key_md5")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Output[_builtins.str]:
+        """
+        Key generation status. Only returned for generated keys.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Output[_builtins.str]:
+        """
+        Key generation error message. Only returned for generated keys.
+        """
+        return pulumi.get(self, "status_message")
 
     @_builtins.property
     @pulumi.getter(name="userId")

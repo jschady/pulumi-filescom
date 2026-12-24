@@ -199,7 +199,7 @@ namespace Jschady.Filescom
         public Output<string?> AzureBlobStorageAccessKey { get; private set; } = null!;
 
         /// <summary>
-        /// Azure Blob Storage: Account name
+        /// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Output("azureBlobStorageAccount")]
         public Output<string> AzureBlobStorageAccount { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Jschady.Filescom
         public Output<string> AzureBlobStorageContainer { get; private set; } = null!;
 
         /// <summary>
-        /// Azure Blob Storage: Custom DNS suffix
+        /// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Output("azureBlobStorageDnsSuffix")]
         public Output<string> AzureBlobStorageDnsSuffix { get; private set; } = null!;
@@ -237,13 +237,13 @@ namespace Jschady.Filescom
         public Output<string?> AzureFilesStorageAccessKey { get; private set; } = null!;
 
         /// <summary>
-        /// Azure Files: Storage Account name
+        /// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Output("azureFilesStorageAccount")]
         public Output<string> AzureFilesStorageAccount { get; private set; } = null!;
 
         /// <summary>
-        /// Azure Files: Custom DNS suffix
+        /// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Output("azureFilesStorageDnsSuffix")]
         public Output<string> AzureFilesStorageDnsSuffix { get; private set; } = null!;
@@ -306,7 +306,7 @@ namespace Jschady.Filescom
         public Output<string> CloudflareBucket { get; private set; } = null!;
 
         /// <summary>
-        /// Cloudflare: endpoint
+        /// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Output("cloudflareEndpoint")]
         public Output<string> CloudflareEndpoint { get; private set; } = null!;
@@ -473,7 +473,7 @@ namespace Jschady.Filescom
         public Output<string?> GoogleCloudStorageS3CompatibleSecretKey { get; private set; } = null!;
 
         /// <summary>
-        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Output("hostname")]
         public Output<string> Hostname { get; private set; } = null!;
@@ -522,7 +522,7 @@ namespace Jschady.Filescom
         public Output<string> OneDriveAccountType { get; private set; } = null!;
 
         /// <summary>
-        /// Route traffic to outbound on a files-agent
+        /// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         /// </summary>
         [Output("outboundAgentId")]
         public Output<int> OutboundAgentId { get; private set; } = null!;
@@ -628,7 +628,7 @@ namespace Jschady.Filescom
         public Output<string> S3CompatibleBucket { get; private set; } = null!;
 
         /// <summary>
-        /// S3-compatible: endpoint
+        /// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Output("s3CompatibleEndpoint")]
         public Output<string> S3CompatibleEndpoint { get; private set; } = null!;
@@ -919,7 +919,7 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// Azure Blob Storage: Account name
+        /// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureBlobStorageAccount")]
         public Input<string>? AzureBlobStorageAccount { get; set; }
@@ -931,7 +931,7 @@ namespace Jschady.Filescom
         public Input<string>? AzureBlobStorageContainer { get; set; }
 
         /// <summary>
-        /// Azure Blob Storage: Custom DNS suffix
+        /// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureBlobStorageDnsSuffix")]
         public Input<string>? AzureBlobStorageDnsSuffix { get; set; }
@@ -977,13 +977,13 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// Azure Files: Storage Account name
+        /// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureFilesStorageAccount")]
         public Input<string>? AzureFilesStorageAccount { get; set; }
 
         /// <summary>
-        /// Azure Files: Custom DNS suffix
+        /// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureFilesStorageDnsSuffix")]
         public Input<string>? AzureFilesStorageDnsSuffix { get; set; }
@@ -1076,7 +1076,7 @@ namespace Jschady.Filescom
         public Input<string>? CloudflareBucket { get; set; }
 
         /// <summary>
-        /// Cloudflare: endpoint
+        /// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("cloudflareEndpoint")]
         public Input<string>? CloudflareEndpoint { get; set; }
@@ -1251,7 +1251,7 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
@@ -1310,7 +1310,7 @@ namespace Jschady.Filescom
         public Input<string>? OneDriveAccountType { get; set; }
 
         /// <summary>
-        /// Route traffic to outbound on a files-agent
+        /// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         /// </summary>
         [Input("outboundAgentId")]
         public Input<int>? OutboundAgentId { get; set; }
@@ -1432,7 +1432,7 @@ namespace Jschady.Filescom
         public Input<string>? S3CompatibleBucket { get; set; }
 
         /// <summary>
-        /// S3-compatible: endpoint
+        /// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("s3CompatibleEndpoint")]
         public Input<string>? S3CompatibleEndpoint { get; set; }
@@ -1709,7 +1709,7 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// Azure Blob Storage: Account name
+        /// Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureBlobStorageAccount")]
         public Input<string>? AzureBlobStorageAccount { get; set; }
@@ -1721,7 +1721,7 @@ namespace Jschady.Filescom
         public Input<string>? AzureBlobStorageContainer { get; set; }
 
         /// <summary>
-        /// Azure Blob Storage: Custom DNS suffix
+        /// Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureBlobStorageDnsSuffix")]
         public Input<string>? AzureBlobStorageDnsSuffix { get; set; }
@@ -1767,13 +1767,13 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// Azure Files: Storage Account name
+        /// Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureFilesStorageAccount")]
         public Input<string>? AzureFilesStorageAccount { get; set; }
 
         /// <summary>
-        /// Azure Files: Custom DNS suffix
+        /// Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("azureFilesStorageDnsSuffix")]
         public Input<string>? AzureFilesStorageDnsSuffix { get; set; }
@@ -1866,7 +1866,7 @@ namespace Jschady.Filescom
         public Input<string>? CloudflareBucket { get; set; }
 
         /// <summary>
-        /// Cloudflare: endpoint
+        /// Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("cloudflareEndpoint")]
         public Input<string>? CloudflareEndpoint { get; set; }
@@ -2083,7 +2083,7 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+        /// Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
@@ -2142,7 +2142,7 @@ namespace Jschady.Filescom
         public Input<string>? OneDriveAccountType { get; set; }
 
         /// <summary>
-        /// Route traffic to outbound on a files-agent
+        /// Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
         /// </summary>
         [Input("outboundAgentId")]
         public Input<int>? OutboundAgentId { get; set; }
@@ -2294,7 +2294,7 @@ namespace Jschady.Filescom
         public Input<string>? S3CompatibleBucket { get; set; }
 
         /// <summary>
-        /// S3-compatible: endpoint
+        /// S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
         /// </summary>
         [Input("s3CompatibleEndpoint")]
         public Input<string>? S3CompatibleEndpoint { get; set; }

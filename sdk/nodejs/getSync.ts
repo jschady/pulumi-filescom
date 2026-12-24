@@ -124,6 +124,10 @@ export interface GetSyncResult {
      */
     readonly scheduleId: number;
     /**
+     * Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+     */
+    readonly scheduleIntervalMinutes: number;
+    /**
      * Time zone for the schedule. If not set, times are interpreted as UTC.
      */
     readonly scheduleTimeZone: string;

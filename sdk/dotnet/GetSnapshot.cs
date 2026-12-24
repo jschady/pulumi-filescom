@@ -400,6 +400,10 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string Name;
         /// <summary>
+        /// Shared Workflow for which the Snapshot was created.
+        /// </summary>
+        public readonly int SharedWorkflowId;
+        /// <summary>
         /// The user that created this snapshot, if applicable.
         /// </summary>
         public readonly int UserId;
@@ -420,6 +424,8 @@ namespace Jschady.Filescom
 
             string name,
 
+            int sharedWorkflowId,
+
             int userId,
 
             int workspaceId)
@@ -429,6 +435,7 @@ namespace Jschady.Filescom
             FinalizedAt = finalizedAt;
             Id = id;
             Name = name;
+            SharedWorkflowId = sharedWorkflowId;
             UserId = userId;
             WorkspaceId = workspaceId;
         }

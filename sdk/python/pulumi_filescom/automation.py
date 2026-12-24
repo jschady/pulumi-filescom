@@ -48,8 +48,12 @@ class AutomationArgs:
                  retry_on_failure_number_of_attempts: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_trigger_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_partner_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
                  sync_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  trigger: pulumi.Input[Optional[_builtins.str]] = None,
@@ -87,8 +91,12 @@ class AutomationArgs:
         :param pulumi.Input[_builtins.int] retry_on_failure_number_of_attempts: If the Automation fails, retry at most this many times.  Maximum allowed value: 10.  Set to null to disable.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, Custom schedule description for when the automation should be run. 0 is Sunday, 1 is Monday, etc.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the automation's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone for the schedule. If not set, times are interpreted as UTC.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day to run in HH:MM format (24-hour). For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_group_ids: Groups whose members can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_partner_ids: Partners whose users can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_user_ids: Users who can start this Shared Workflow.
         :param pulumi.Input[_builtins.str] source: Source path/glob.  See Automation docs for exact description, but this is used to filter for files in the <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> to find files to operate on. Supports globs, except on remote mounts.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] sync_ids: IDs of Syncs to run by this Automation.
         :param pulumi.Input[_builtins.str] trigger: How this automation is triggered to run.
@@ -150,10 +158,18 @@ class AutomationArgs:
             pulumi.set(__self__, "schedule_days_of_weeks", schedule_days_of_weeks)
         if schedule_id is not None:
             pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes is not None:
+            pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone is not None:
             pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
         if schedule_times_of_days is not None:
             pulumi.set(__self__, "schedule_times_of_days", schedule_times_of_days)
+        if shared_trigger_group_ids is not None:
+            pulumi.set(__self__, "shared_trigger_group_ids", shared_trigger_group_ids)
+        if shared_trigger_partner_ids is not None:
+            pulumi.set(__self__, "shared_trigger_partner_ids", shared_trigger_partner_ids)
+        if shared_trigger_user_ids is not None:
+            pulumi.set(__self__, "shared_trigger_user_ids", shared_trigger_user_ids)
         if source is not None:
             pulumi.set(__self__, "source", source)
         if sync_ids is not None:
@@ -494,6 +510,18 @@ class AutomationArgs:
         pulumi.set(self, "schedule_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @schedule_interval_minutes.setter
+    def schedule_interval_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "schedule_interval_minutes", value)
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -516,6 +544,42 @@ class AutomationArgs:
     @schedule_times_of_days.setter
     def schedule_times_of_days(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "schedule_times_of_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerGroupIds")
+    def shared_trigger_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Groups whose members can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_group_ids")
+
+    @shared_trigger_group_ids.setter
+    def shared_trigger_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "shared_trigger_group_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerPartnerIds")
+    def shared_trigger_partner_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Partners whose users can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_partner_ids")
+
+    @shared_trigger_partner_ids.setter
+    def shared_trigger_partner_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "shared_trigger_partner_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerUserIds")
+    def shared_trigger_user_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Users who can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_user_ids")
+
+    @shared_trigger_user_ids.setter
+    def shared_trigger_user_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "shared_trigger_user_ids", value)
 
     @_builtins.property
     @pulumi.getter
@@ -607,7 +671,9 @@ class _AutomationState:
     def __init__(__self__, *,
                  always_overwrite_size_matching_files: pulumi.Input[Optional[_builtins.bool]] = None,
                  always_serialize_jobs: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application_actions: Optional[Any] = None,
                  automation: pulumi.Input[Optional[_builtins.str]] = None,
+                 converted_automation_id: pulumi.Input[Optional[_builtins.int]] = None,
                  definition: pulumi.Input[Optional['AutomationDefinitionArgs']] = None,
                  deleted: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -627,6 +693,7 @@ class _AutomationState:
                  last_modified_at: pulumi.Input[Optional[_builtins.str]] = None,
                  legacy_folder_matching: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 original_automation_id: pulumi.Input[Optional[_builtins.int]] = None,
                  overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  path_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -637,8 +704,12 @@ class _AutomationState:
                  schedule: Optional[Any] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_trigger_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_partner_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
                  sync_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  trigger: pulumi.Input[Optional[_builtins.str]] = None,
@@ -654,7 +725,9 @@ class _AutomationState:
 
         :param pulumi.Input[_builtins.bool] always_overwrite_size_matching_files: Ordinarily, files with identical size in the source and destination will be skipped from copy operations to prevent wasted transfer.  If this flag is <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span> we will overwrite the destination file always.  Note that this may cause large amounts of wasted transfer usage.  This setting has no effect unless <span pulumi-lang-nodejs="`overwriteFiles`" pulumi-lang-dotnet="`OverwriteFiles`" pulumi-lang-go="`overwriteFiles`" pulumi-lang-python="`overwrite_files`" pulumi-lang-yaml="`overwriteFiles`" pulumi-lang-java="`overwriteFiles`" pulumi-lang-hcl="`overwrite_files`">`overwriteFiles`</span> is also set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>.
         :param pulumi.Input[_builtins.bool] always_serialize_jobs: Ordinarily, we will allow automation runs to run in parallel for non-scheduled automations. If this flag is <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span> we will force automation runs to be serialized (run one at a time, one after another). This can resolve some issues with race conditions on remote systems at the cost of some performance.
+        :param Any application_actions: Normalized application action metadata keyed by pinned action fingerprint.
         :param pulumi.Input[_builtins.str] automation: Automation type
+        :param pulumi.Input[_builtins.int] converted_automation_id: ID of this v1 Automation's converted v2 copy, when present.
         :param pulumi.Input['AutomationDefinitionArgs'] definition: Automation v2 graph definition.
         :param pulumi.Input[_builtins.bool] deleted: Indicates if the automation has been deleted.
         :param pulumi.Input[_builtins.str] description: Description for the this Automation.
@@ -674,6 +747,7 @@ class _AutomationState:
         :param pulumi.Input[_builtins.str] last_modified_at: Time when automation was last modified. Does not change for name or description updates.
         :param pulumi.Input[_builtins.bool] legacy_folder_matching: If <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, use the legacy behavior for this automation, where it can operate on folders in addition to just files.  This behavior no longer works and should not be used.
         :param pulumi.Input[_builtins.str] name: Name for this automation.
+        :param pulumi.Input[_builtins.int] original_automation_id: ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
         :param pulumi.Input[_builtins.bool] overwrite_files: If true, existing files will be overwritten with new files on Move/Copy automations.  Note: by default files will not be overwritten on Copy automations if they appear to be the same file size as the newly incoming file.  Use the <span pulumi-lang-nodejs="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-dotnet="`AlwaysOverwriteSizeMatchingFiles`" pulumi-lang-go="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-python="`always_overwrite_size_matching_files`" pulumi-lang-yaml="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-java="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-hcl="`always_overwrite_size_matching_files`">`alwaysOverwriteSizeMatchingFiles`</span> option in conjunction with <span pulumi-lang-nodejs="`overwriteFiles`" pulumi-lang-dotnet="`OverwriteFiles`" pulumi-lang-go="`overwriteFiles`" pulumi-lang-python="`overwrite_files`" pulumi-lang-yaml="`overwriteFiles`" pulumi-lang-java="`overwriteFiles`" pulumi-lang-hcl="`overwrite_files`">`overwriteFiles`</span> to override this behavior and overwrite files no matter what.
         :param pulumi.Input[_builtins.str] path: Path on which this Automation runs.  Supports globs, except on remote mounts. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
         :param pulumi.Input[_builtins.str] path_time_zone: Timezone to use when rendering timestamps in paths.
@@ -684,8 +758,12 @@ class _AutomationState:
         :param Any schedule: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, Custom schedule description for when the automation should be run in json format.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, Custom schedule description for when the automation should be run. 0 is Sunday, 1 is Monday, etc.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the automation's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone for the schedule. If not set, times are interpreted as UTC.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day to run in HH:MM format (24-hour). For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_group_ids: Groups whose members can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_partner_ids: Partners whose users can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_user_ids: Users who can start this Shared Workflow.
         :param pulumi.Input[_builtins.str] source: Source path/glob.  See Automation docs for exact description, but this is used to filter for files in the <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> to find files to operate on. Supports globs, except on remote mounts.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] sync_ids: IDs of Syncs to run by this Automation.
         :param pulumi.Input[_builtins.str] trigger: How this automation is triggered to run.
@@ -694,15 +772,19 @@ class _AutomationState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] user_ids: IDs of Users for the Automation (i.e. who to Request File from)
         :param Any value: A Hash of attributes specific to the automation type.
         :param pulumi.Input[_builtins.int] version: Current Automation v2 definition version.
-        :param pulumi.Input[_builtins.str] webhook_url: If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL of the webhook to trigger the Automation.
+        :param pulumi.Input[_builtins.str] webhook_url: If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single <span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`">`file`</span> part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID
         """
         if always_overwrite_size_matching_files is not None:
             pulumi.set(__self__, "always_overwrite_size_matching_files", always_overwrite_size_matching_files)
         if always_serialize_jobs is not None:
             pulumi.set(__self__, "always_serialize_jobs", always_serialize_jobs)
+        if application_actions is not None:
+            pulumi.set(__self__, "application_actions", application_actions)
         if automation is not None:
             pulumi.set(__self__, "automation", automation)
+        if converted_automation_id is not None:
+            pulumi.set(__self__, "converted_automation_id", converted_automation_id)
         if definition is not None:
             pulumi.set(__self__, "definition", definition)
         if deleted is not None:
@@ -741,6 +823,8 @@ class _AutomationState:
             pulumi.set(__self__, "legacy_folder_matching", legacy_folder_matching)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if original_automation_id is not None:
+            pulumi.set(__self__, "original_automation_id", original_automation_id)
         if overwrite_files is not None:
             pulumi.set(__self__, "overwrite_files", overwrite_files)
         if path is not None:
@@ -761,10 +845,18 @@ class _AutomationState:
             pulumi.set(__self__, "schedule_days_of_weeks", schedule_days_of_weeks)
         if schedule_id is not None:
             pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes is not None:
+            pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone is not None:
             pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
         if schedule_times_of_days is not None:
             pulumi.set(__self__, "schedule_times_of_days", schedule_times_of_days)
+        if shared_trigger_group_ids is not None:
+            pulumi.set(__self__, "shared_trigger_group_ids", shared_trigger_group_ids)
+        if shared_trigger_partner_ids is not None:
+            pulumi.set(__self__, "shared_trigger_partner_ids", shared_trigger_partner_ids)
+        if shared_trigger_user_ids is not None:
+            pulumi.set(__self__, "shared_trigger_user_ids", shared_trigger_user_ids)
         if source is not None:
             pulumi.set(__self__, "source", source)
         if sync_ids is not None:
@@ -811,6 +903,18 @@ class _AutomationState:
         pulumi.set(self, "always_serialize_jobs", value)
 
     @_builtins.property
+    @pulumi.getter(name="applicationActions")
+    def application_actions(self) -> Optional[Any]:
+        """
+        Normalized application action metadata keyed by pinned action fingerprint.
+        """
+        return pulumi.get(self, "application_actions")
+
+    @application_actions.setter
+    def application_actions(self, value: Optional[Any]):
+        pulumi.set(self, "application_actions", value)
+
+    @_builtins.property
     @pulumi.getter
     def automation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -821,6 +925,18 @@ class _AutomationState:
     @automation.setter
     def automation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "automation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="convertedAutomationId")
+    def converted_automation_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        ID of this v1 Automation's converted v2 copy, when present.
+        """
+        return pulumi.get(self, "converted_automation_id")
+
+    @converted_automation_id.setter
+    def converted_automation_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "converted_automation_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1051,6 +1167,18 @@ class _AutomationState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="originalAutomationId")
+    def original_automation_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
+        """
+        return pulumi.get(self, "original_automation_id")
+
+    @original_automation_id.setter
+    def original_automation_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "original_automation_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="overwriteFiles")
     def overwrite_files(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1171,6 +1299,18 @@ class _AutomationState:
         pulumi.set(self, "schedule_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @schedule_interval_minutes.setter
+    def schedule_interval_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "schedule_interval_minutes", value)
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1193,6 +1333,42 @@ class _AutomationState:
     @schedule_times_of_days.setter
     def schedule_times_of_days(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "schedule_times_of_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerGroupIds")
+    def shared_trigger_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Groups whose members can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_group_ids")
+
+    @shared_trigger_group_ids.setter
+    def shared_trigger_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "shared_trigger_group_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerPartnerIds")
+    def shared_trigger_partner_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Partners whose users can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_partner_ids")
+
+    @shared_trigger_partner_ids.setter
+    def shared_trigger_partner_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "shared_trigger_partner_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerUserIds")
+    def shared_trigger_user_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Users who can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_user_ids")
+
+    @shared_trigger_user_ids.setter
+    def shared_trigger_user_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "shared_trigger_user_ids", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1294,7 +1470,7 @@ class _AutomationState:
     @pulumi.getter(name="webhookUrl")
     def webhook_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL of the webhook to trigger the Automation.
+        If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single <span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`">`file`</span> part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
         """
         return pulumi.get(self, "webhook_url")
 
@@ -1348,8 +1524,12 @@ class Automation(pulumi.CustomResource):
                  retry_on_failure_number_of_attempts: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_trigger_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_partner_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
                  sync_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  trigger: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1579,11 +1759,15 @@ class Automation(pulumi.CustomResource):
                 2,
             ],
             schedule_id=1,
+            shared_trigger_user_ids=[1],
+            shared_trigger_group_ids=[1],
+            shared_trigger_partner_ids=[1],
             schedule_days_of_weeks=[
                 0,
                 1,
                 3,
             ],
+            schedule_interval_minutes=15,
             schedule_times_of_days=[
                 "7:30",
                 "11:30",
@@ -1691,8 +1875,12 @@ class Automation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] retry_on_failure_number_of_attempts: If the Automation fails, retry at most this many times.  Maximum allowed value: 10.  Set to null to disable.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, Custom schedule description for when the automation should be run. 0 is Sunday, 1 is Monday, etc.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the automation's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone for the schedule. If not set, times are interpreted as UTC.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day to run in HH:MM format (24-hour). For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_group_ids: Groups whose members can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_partner_ids: Partners whose users can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_user_ids: Users who can start this Shared Workflow.
         :param pulumi.Input[_builtins.str] source: Source path/glob.  See Automation docs for exact description, but this is used to filter for files in the <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> to find files to operate on. Supports globs, except on remote mounts.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] sync_ids: IDs of Syncs to run by this Automation.
         :param pulumi.Input[_builtins.str] trigger: How this automation is triggered to run.
@@ -1928,11 +2116,15 @@ class Automation(pulumi.CustomResource):
                 2,
             ],
             schedule_id=1,
+            shared_trigger_user_ids=[1],
+            shared_trigger_group_ids=[1],
+            shared_trigger_partner_ids=[1],
             schedule_days_of_weeks=[
                 0,
                 1,
                 3,
             ],
+            schedule_interval_minutes=15,
             schedule_times_of_days=[
                 "7:30",
                 "11:30",
@@ -2053,8 +2245,12 @@ class Automation(pulumi.CustomResource):
                  retry_on_failure_number_of_attempts: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 shared_trigger_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_partner_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 shared_trigger_user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  source: pulumi.Input[Optional[_builtins.str]] = None,
                  sync_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  trigger: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2100,8 +2296,12 @@ class Automation(pulumi.CustomResource):
             __props__.__dict__["retry_on_failure_number_of_attempts"] = retry_on_failure_number_of_attempts
             __props__.__dict__["schedule_days_of_weeks"] = schedule_days_of_weeks
             __props__.__dict__["schedule_id"] = schedule_id
+            __props__.__dict__["schedule_interval_minutes"] = schedule_interval_minutes
             __props__.__dict__["schedule_time_zone"] = schedule_time_zone
             __props__.__dict__["schedule_times_of_days"] = schedule_times_of_days
+            __props__.__dict__["shared_trigger_group_ids"] = shared_trigger_group_ids
+            __props__.__dict__["shared_trigger_partner_ids"] = shared_trigger_partner_ids
+            __props__.__dict__["shared_trigger_user_ids"] = shared_trigger_user_ids
             __props__.__dict__["source"] = source
             __props__.__dict__["sync_ids"] = sync_ids
             __props__.__dict__["trigger"] = trigger
@@ -2109,10 +2309,13 @@ class Automation(pulumi.CustomResource):
             __props__.__dict__["user_ids"] = user_ids
             __props__.__dict__["value"] = value
             __props__.__dict__["workspace_id"] = workspace_id
+            __props__.__dict__["application_actions"] = None
+            __props__.__dict__["converted_automation_id"] = None
             __props__.__dict__["deleted"] = None
             __props__.__dict__["human_readable_schedule"] = None
             __props__.__dict__["inbound_email_address"] = None
             __props__.__dict__["last_modified_at"] = None
+            __props__.__dict__["original_automation_id"] = None
             __props__.__dict__["schedule"] = None
             __props__.__dict__["user_id"] = None
             __props__.__dict__["version"] = None
@@ -2129,7 +2332,9 @@ class Automation(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             always_overwrite_size_matching_files: pulumi.Input[Optional[_builtins.bool]] = None,
             always_serialize_jobs: pulumi.Input[Optional[_builtins.bool]] = None,
+            application_actions: Optional[Any] = None,
             automation: pulumi.Input[Optional[_builtins.str]] = None,
+            converted_automation_id: pulumi.Input[Optional[_builtins.int]] = None,
             definition: pulumi.Input[Optional[Union['AutomationDefinitionArgs', 'AutomationDefinitionArgsDict', 'outputs.AutomationDefinition']]] = None,
             deleted: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2149,6 +2354,7 @@ class Automation(pulumi.CustomResource):
             last_modified_at: pulumi.Input[Optional[_builtins.str]] = None,
             legacy_folder_matching: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            original_automation_id: pulumi.Input[Optional[_builtins.int]] = None,
             overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None,
             path: pulumi.Input[Optional[_builtins.str]] = None,
             path_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2159,8 +2365,12 @@ class Automation(pulumi.CustomResource):
             schedule: Optional[Any] = None,
             schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+            schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            shared_trigger_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            shared_trigger_partner_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            shared_trigger_user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             source: pulumi.Input[Optional[_builtins.str]] = None,
             sync_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             trigger: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2180,7 +2390,9 @@ class Automation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] always_overwrite_size_matching_files: Ordinarily, files with identical size in the source and destination will be skipped from copy operations to prevent wasted transfer.  If this flag is <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span> we will overwrite the destination file always.  Note that this may cause large amounts of wasted transfer usage.  This setting has no effect unless <span pulumi-lang-nodejs="`overwriteFiles`" pulumi-lang-dotnet="`OverwriteFiles`" pulumi-lang-go="`overwriteFiles`" pulumi-lang-python="`overwrite_files`" pulumi-lang-yaml="`overwriteFiles`" pulumi-lang-java="`overwriteFiles`" pulumi-lang-hcl="`overwrite_files`">`overwriteFiles`</span> is also set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>.
         :param pulumi.Input[_builtins.bool] always_serialize_jobs: Ordinarily, we will allow automation runs to run in parallel for non-scheduled automations. If this flag is <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span> we will force automation runs to be serialized (run one at a time, one after another). This can resolve some issues with race conditions on remote systems at the cost of some performance.
+        :param Any application_actions: Normalized application action metadata keyed by pinned action fingerprint.
         :param pulumi.Input[_builtins.str] automation: Automation type
+        :param pulumi.Input[_builtins.int] converted_automation_id: ID of this v1 Automation's converted v2 copy, when present.
         :param pulumi.Input[Union['AutomationDefinitionArgs', 'AutomationDefinitionArgsDict', 'outputs.AutomationDefinition']] definition: Automation v2 graph definition.
         :param pulumi.Input[_builtins.bool] deleted: Indicates if the automation has been deleted.
         :param pulumi.Input[_builtins.str] description: Description for the this Automation.
@@ -2200,6 +2412,7 @@ class Automation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] last_modified_at: Time when automation was last modified. Does not change for name or description updates.
         :param pulumi.Input[_builtins.bool] legacy_folder_matching: If <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, use the legacy behavior for this automation, where it can operate on folders in addition to just files.  This behavior no longer works and should not be used.
         :param pulumi.Input[_builtins.str] name: Name for this automation.
+        :param pulumi.Input[_builtins.int] original_automation_id: ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
         :param pulumi.Input[_builtins.bool] overwrite_files: If true, existing files will be overwritten with new files on Move/Copy automations.  Note: by default files will not be overwritten on Copy automations if they appear to be the same file size as the newly incoming file.  Use the <span pulumi-lang-nodejs="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-dotnet="`AlwaysOverwriteSizeMatchingFiles`" pulumi-lang-go="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-python="`always_overwrite_size_matching_files`" pulumi-lang-yaml="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-java="`alwaysOverwriteSizeMatchingFiles`" pulumi-lang-hcl="`always_overwrite_size_matching_files`">`alwaysOverwriteSizeMatchingFiles`</span> option in conjunction with <span pulumi-lang-nodejs="`overwriteFiles`" pulumi-lang-dotnet="`OverwriteFiles`" pulumi-lang-go="`overwriteFiles`" pulumi-lang-python="`overwrite_files`" pulumi-lang-yaml="`overwriteFiles`" pulumi-lang-java="`overwriteFiles`" pulumi-lang-hcl="`overwrite_files`">`overwriteFiles`</span> to override this behavior and overwrite files no matter what.
         :param pulumi.Input[_builtins.str] path: Path on which this Automation runs.  Supports globs, except on remote mounts. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
         :param pulumi.Input[_builtins.str] path_time_zone: Timezone to use when rendering timestamps in paths.
@@ -2210,8 +2423,12 @@ class Automation(pulumi.CustomResource):
         :param Any schedule: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, Custom schedule description for when the automation should be run in json format.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] schedule_days_of_weeks: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, Custom schedule description for when the automation should be run. 0 is Sunday, 1 is Monday, etc.
         :param pulumi.Input[_builtins.int] schedule_id: If trigger is <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, the reusable Schedule used instead of the automation's schedule fields.
+        :param pulumi.Input[_builtins.int] schedule_interval_minutes: Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
         :param pulumi.Input[_builtins.str] schedule_time_zone: Time zone for the schedule. If not set, times are interpreted as UTC.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_times_of_days: Times of day to run in HH:MM format (24-hour). For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_group_ids: Groups whose members can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_partner_ids: Partners whose users can start this Shared Workflow.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] shared_trigger_user_ids: Users who can start this Shared Workflow.
         :param pulumi.Input[_builtins.str] source: Source path/glob.  See Automation docs for exact description, but this is used to filter for files in the <span pulumi-lang-nodejs="`path`" pulumi-lang-dotnet="`Path`" pulumi-lang-go="`path`" pulumi-lang-python="`path`" pulumi-lang-yaml="`path`" pulumi-lang-java="`path`" pulumi-lang-hcl="`path`">`path`</span> to find files to operate on. Supports globs, except on remote mounts.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] sync_ids: IDs of Syncs to run by this Automation.
         :param pulumi.Input[_builtins.str] trigger: How this automation is triggered to run.
@@ -2220,7 +2437,7 @@ class Automation(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] user_ids: IDs of Users for the Automation (i.e. who to Request File from)
         :param Any value: A Hash of attributes specific to the automation type.
         :param pulumi.Input[_builtins.int] version: Current Automation v2 definition version.
-        :param pulumi.Input[_builtins.str] webhook_url: If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL of the webhook to trigger the Automation.
+        :param pulumi.Input[_builtins.str] webhook_url: If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single <span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`">`file`</span> part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
         :param pulumi.Input[_builtins.int] workspace_id: Workspace ID
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -2229,7 +2446,9 @@ class Automation(pulumi.CustomResource):
 
         __props__.__dict__["always_overwrite_size_matching_files"] = always_overwrite_size_matching_files
         __props__.__dict__["always_serialize_jobs"] = always_serialize_jobs
+        __props__.__dict__["application_actions"] = application_actions
         __props__.__dict__["automation"] = automation
+        __props__.__dict__["converted_automation_id"] = converted_automation_id
         __props__.__dict__["definition"] = definition
         __props__.__dict__["deleted"] = deleted
         __props__.__dict__["description"] = description
@@ -2249,6 +2468,7 @@ class Automation(pulumi.CustomResource):
         __props__.__dict__["last_modified_at"] = last_modified_at
         __props__.__dict__["legacy_folder_matching"] = legacy_folder_matching
         __props__.__dict__["name"] = name
+        __props__.__dict__["original_automation_id"] = original_automation_id
         __props__.__dict__["overwrite_files"] = overwrite_files
         __props__.__dict__["path"] = path
         __props__.__dict__["path_time_zone"] = path_time_zone
@@ -2259,8 +2479,12 @@ class Automation(pulumi.CustomResource):
         __props__.__dict__["schedule"] = schedule
         __props__.__dict__["schedule_days_of_weeks"] = schedule_days_of_weeks
         __props__.__dict__["schedule_id"] = schedule_id
+        __props__.__dict__["schedule_interval_minutes"] = schedule_interval_minutes
         __props__.__dict__["schedule_time_zone"] = schedule_time_zone
         __props__.__dict__["schedule_times_of_days"] = schedule_times_of_days
+        __props__.__dict__["shared_trigger_group_ids"] = shared_trigger_group_ids
+        __props__.__dict__["shared_trigger_partner_ids"] = shared_trigger_partner_ids
+        __props__.__dict__["shared_trigger_user_ids"] = shared_trigger_user_ids
         __props__.__dict__["source"] = source
         __props__.__dict__["sync_ids"] = sync_ids
         __props__.__dict__["trigger"] = trigger
@@ -2278,7 +2502,9 @@ class Automation(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             always_overwrite_size_matching_files: pulumi.Input[Optional[_builtins.bool]] = None,
             always_serialize_jobs: pulumi.Input[Optional[_builtins.bool]] = None,
+            application_actions: Optional[Any] = None,
             automation: pulumi.Input[Optional[_builtins.str]] = None,
+            converted_automation_id: pulumi.Input[Optional[_builtins.int]] = None,
             definition: pulumi.Input[Optional[Union['AutomationDefinitionArgs', 'AutomationDefinitionArgsDict', 'outputs.AutomationDefinition']]] = None,
             deleted: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2298,6 +2524,7 @@ class Automation(pulumi.CustomResource):
             last_modified_at: pulumi.Input[Optional[_builtins.str]] = None,
             legacy_folder_matching: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            original_automation_id: pulumi.Input[Optional[_builtins.int]] = None,
             overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None,
             path: pulumi.Input[Optional[_builtins.str]] = None,
             path_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2308,8 +2535,12 @@ class Automation(pulumi.CustomResource):
             schedule: Optional[Any] = None,
             schedule_days_of_weeks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             schedule_id: pulumi.Input[Optional[_builtins.int]] = None,
+            schedule_interval_minutes: pulumi.Input[Optional[_builtins.int]] = None,
             schedule_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_times_of_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            shared_trigger_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            shared_trigger_partner_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            shared_trigger_user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             source: pulumi.Input[Optional[_builtins.str]] = None,
             sync_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             trigger: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2323,7 +2554,9 @@ class Automation(pulumi.CustomResource):
         __props__: dict = {}
         __props__["alwaysOverwriteSizeMatchingFiles"] = always_overwrite_size_matching_files
         __props__["alwaysSerializeJobs"] = always_serialize_jobs
+        __props__["applicationActions"] = application_actions
         __props__["automation"] = automation
+        __props__["convertedAutomationId"] = converted_automation_id
         __props__["definition"] = definition
         __props__["deleted"] = deleted
         __props__["description"] = description
@@ -2343,6 +2576,7 @@ class Automation(pulumi.CustomResource):
         __props__["lastModifiedAt"] = last_modified_at
         __props__["legacyFolderMatching"] = legacy_folder_matching
         __props__["name"] = name
+        __props__["originalAutomationId"] = original_automation_id
         __props__["overwriteFiles"] = overwrite_files
         __props__["path"] = path
         __props__["pathTimeZone"] = path_time_zone
@@ -2353,8 +2587,12 @@ class Automation(pulumi.CustomResource):
         __props__["schedule"] = schedule
         __props__["scheduleDaysOfWeeks"] = schedule_days_of_weeks
         __props__["scheduleId"] = schedule_id
+        __props__["scheduleIntervalMinutes"] = schedule_interval_minutes
         __props__["scheduleTimeZone"] = schedule_time_zone
         __props__["scheduleTimesOfDays"] = schedule_times_of_days
+        __props__["sharedTriggerGroupIds"] = shared_trigger_group_ids
+        __props__["sharedTriggerPartnerIds"] = shared_trigger_partner_ids
+        __props__["sharedTriggerUserIds"] = shared_trigger_user_ids
         __props__["source"] = source
         __props__["syncIds"] = sync_ids
         __props__["trigger"] = trigger
@@ -2384,12 +2622,28 @@ class Automation(pulumi.CustomResource):
         return pulumi.get(self, "always_serialize_jobs")
 
     @_builtins.property
+    @pulumi.getter(name="applicationActions")
+    def application_actions(self) -> pulumi.Output[Any]:
+        """
+        Normalized application action metadata keyed by pinned action fingerprint.
+        """
+        return pulumi.get(self, "application_actions")
+
+    @_builtins.property
     @pulumi.getter
     def automation(self) -> pulumi.Output[_builtins.str]:
         """
         Automation type
         """
         return pulumi.get(self, "automation")
+
+    @_builtins.property
+    @pulumi.getter(name="convertedAutomationId")
+    def converted_automation_id(self) -> pulumi.Output[_builtins.int]:
+        """
+        ID of this v1 Automation's converted v2 copy, when present.
+        """
+        return pulumi.get(self, "converted_automation_id")
 
     @_builtins.property
     @pulumi.getter
@@ -2544,6 +2798,14 @@ class Automation(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="originalAutomationId")
+    def original_automation_id(self) -> pulumi.Output[_builtins.int]:
+        """
+        ID of the retained v1 Automation for a converted Automation. Re-enable that v1 Automation to pause this copy and revert the conversion.
+        """
+        return pulumi.get(self, "original_automation_id")
+
+    @_builtins.property
     @pulumi.getter(name="overwriteFiles")
     def overwrite_files(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -2624,6 +2886,14 @@ class Automation(pulumi.CustomResource):
         return pulumi.get(self, "schedule_id")
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> pulumi.Output[_builtins.int]:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>. For v2 Automations, set this field in the Scheduled trigger's definition.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> pulumi.Output[_builtins.str]:
         """
@@ -2638,6 +2908,30 @@ class Automation(pulumi.CustomResource):
         Times of day to run in HH:MM format (24-hour). For <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>, run at these times on specified days of week. For <span pulumi-lang-nodejs="`daily`" pulumi-lang-dotnet="`Daily`" pulumi-lang-go="`daily`" pulumi-lang-python="`daily`" pulumi-lang-yaml="`daily`" pulumi-lang-java="`daily`" pulumi-lang-hcl="`daily`">`daily`</span>, run at these times on the scheduled interval date.
         """
         return pulumi.get(self, "schedule_times_of_days")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerGroupIds")
+    def shared_trigger_group_ids(self) -> pulumi.Output[Sequence[_builtins.int]]:
+        """
+        Groups whose members can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_group_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerPartnerIds")
+    def shared_trigger_partner_ids(self) -> pulumi.Output[Sequence[_builtins.int]]:
+        """
+        Partners whose users can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_partner_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedTriggerUserIds")
+    def shared_trigger_user_ids(self) -> pulumi.Output[Sequence[_builtins.int]]:
+        """
+        Users who can start this Shared Workflow.
+        """
+        return pulumi.get(self, "shared_trigger_user_ids")
 
     @_builtins.property
     @pulumi.getter
@@ -2707,7 +3001,7 @@ class Automation(pulumi.CustomResource):
     @pulumi.getter(name="webhookUrl")
     def webhook_url(self) -> pulumi.Output[_builtins.str]:
         """
-        If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL of the webhook to trigger the Automation.
+        If trigger is <span pulumi-lang-nodejs="`webhook`" pulumi-lang-dotnet="`Webhook`" pulumi-lang-go="`webhook`" pulumi-lang-python="`webhook`" pulumi-lang-yaml="`webhook`" pulumi-lang-java="`webhook`" pulumi-lang-hcl="`webhook`">`webhook`</span>, this is the URL to start the Automation. For a v2 webhook configured to upload a file, POST multipart form data with a single <span pulumi-lang-nodejs="`file`" pulumi-lang-dotnet="`File`" pulumi-lang-go="`file`" pulumi-lang-python="`file`" pulumi-lang-yaml="`file`" pulumi-lang-java="`file`" pulumi-lang-hcl="`file`">`file`</span> part or send a raw body with the `X-Files-Filename` header. A JSON body is saved as `payload.json` when the header is omitted.
         """
         return pulumi.get(self, "webhook_url")
 

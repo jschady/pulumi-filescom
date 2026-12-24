@@ -69,9 +69,10 @@ namespace Jschady.Filescom
     ///                     {
     ///                         new Filescom.Inputs.HolidayCalendarDefinitionMonthsWeekdayRuleArgs
     ///                         {
-    ///                             Name = "Thanksgiving",
+    ///                             Name = "Day after Thanksgiving",
     ///                             Week = 4,
     ///                             Wday = 4,
+    ///                             DayOffset = 1,
     ///                         },
     ///                     },
     ///                 } },

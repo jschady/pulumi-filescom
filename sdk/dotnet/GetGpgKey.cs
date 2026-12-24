@@ -426,6 +426,14 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string PublicKeyMd5;
         /// <summary>
+        /// Key generation status. Only returned for generated keys.
+        /// </summary>
+        public readonly string Status;
+        /// <summary>
+        /// Key generation error message. Only returned for generated keys.
+        /// </summary>
+        public readonly string StatusMessage;
+        /// <summary>
         /// User ID who owns this GPG Key, if applicable.
         /// </summary>
         public readonly int UserId;
@@ -456,6 +464,10 @@ namespace Jschady.Filescom
 
             string publicKeyMd5,
 
+            string status,
+
+            string statusMessage,
+
             int userId,
 
             int workspaceId)
@@ -470,6 +482,8 @@ namespace Jschady.Filescom
             PrivateKeyMd5 = privateKeyMd5;
             PrivateKeyPasswordMd5 = privateKeyPasswordMd5;
             PublicKeyMd5 = publicKeyMd5;
+            Status = status;
+            StatusMessage = statusMessage;
             UserId = userId;
             WorkspaceId = workspaceId;
         }

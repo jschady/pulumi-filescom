@@ -131,10 +131,6 @@ export interface GetUserResult {
      */
     readonly daysRemainingUntilPasswordExpire: number;
     /**
-     * Workspace ID the user should land in by default when more than one Workspace is available.
-     */
-    readonly defaultWorkspaceId: number;
-    /**
      * Desktop Configuration Profile ID assigned directly to this user, if any.
      */
     readonly desktopConfigurationProfileId: number;
@@ -166,6 +162,10 @@ export interface GetUserResult {
      * Can the user access with FTP/FTPS?
      */
     readonly ftpPermission: boolean;
+    /**
+     * FTP TLS session reuse requirement: use*system*setting, always*require, or never*require
+     */
+    readonly ftpTlsSessionReuseRequired: string;
     /**
      * Comma-separated list of group IDs of which this user is a member
      */
@@ -306,6 +306,10 @@ export interface GetUserResult {
      * Number of days to allow user to use the same password
      */
     readonly passwordValidityDays: number;
+    /**
+     * Workspace ID the user should land in by default when more than one Workspace is available.
+     */
+    readonly preferredWorkspaceId: number;
     /**
      * Primary group ID for Group Admin scoping
      */

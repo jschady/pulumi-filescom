@@ -40,9 +40,10 @@ import * as utilities from "./utilities";
  *             },
  *             "11": {
  *                 weekdayRules: [{
- *                     name: "Thanksgiving",
+ *                     name: "Day after Thanksgiving",
  *                     week: 4,
  *                     wday: 4,
+ *                     dayOffset: 1,
  *                 }],
  *             },
  *             "12": {

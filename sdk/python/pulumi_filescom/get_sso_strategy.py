@@ -26,7 +26,7 @@ class GetSsoStrategyResult:
     """
     A collection of values returned by getSsoStrategy.
     """
-    def __init__(__self__, deprovision_behavior=None, deprovision_groups=None, deprovision_users=None, display_on_login_page=None, enabled=None, id=None, label=None, ldap_base_dn=None, ldap_domain=None, ldap_host=None, ldap_host2=None, ldap_host3=None, ldap_port=None, ldap_provisioning_enabled=None, ldap_secure=None, ldap_server_certificate=None, ldap_type=None, ldap_username=None, ldap_username_field=None, logo_url=None, protocol=None, provider_identifier=None, provider_=None, provision_attachments_permission=None, provision_company=None, provision_dav_permission=None, provision_email_signup_groups=None, provision_filesystem_layout=None, provision_ftp_permission=None, provision_group_admin_groups=None, provision_group_default=None, provision_group_exclusion=None, provision_group_inclusion=None, provision_group_required=None, provision_groups=None, provision_readonly_site_admin_groups=None, provision_require2fa=None, provision_sftp_permission=None, provision_site_admin_groups=None, provision_time_zone=None, provision_users=None, saml_provider_cert_fingerprint=None, saml_provider_issuer_url=None, saml_provider_metadata_content=None, saml_provider_metadata_url=None, saml_provider_slo_target_url=None, saml_provider_sso_target_url=None, scim_authentication_method=None, scim_oauth_access_token=None, scim_oauth_access_token_expires_at=None, scim_username=None, subdomain=None, user_count=None):
+    def __init__(__self__, deprovision_behavior=None, deprovision_groups=None, deprovision_users=None, display_on_login_page=None, enabled=None, id=None, label=None, ldap_base_dn=None, ldap_domain=None, ldap_host=None, ldap_host2=None, ldap_host3=None, ldap_port=None, ldap_provisioning_enabled=None, ldap_secure=None, ldap_server_certificate=None, ldap_type=None, ldap_username=None, ldap_username_field=None, logo_url=None, protocol=None, provider_identifier=None, provider_=None, provision_attachments_permission=None, provision_company=None, provision_dav_permission=None, provision_email_signup_groups=None, provision_filesystem_layout=None, provision_ftp_permission=None, provision_group_admin_groups=None, provision_group_default=None, provision_group_exclusion=None, provision_group_inclusion=None, provision_group_required=None, provision_groups=None, provision_readonly_site_admin_groups=None, provision_require2fa=None, provision_sftp_permission=None, provision_site_admin_groups=None, provision_time_zone=None, provision_users=None, public_sso_domain=None, saml_provider_cert_fingerprint=None, saml_provider_issuer_url=None, saml_provider_metadata_content=None, saml_provider_metadata_url=None, saml_provider_slo_target_url=None, saml_provider_sso_target_url=None, scim_authentication_method=None, scim_oauth_access_token=None, scim_oauth_access_token_expires_at=None, scim_username=None, subdomain=None, user_count=None):
         if deprovision_behavior and not isinstance(deprovision_behavior, str):
             raise TypeError("Expected argument 'deprovision_behavior' to be a str")
         pulumi.set(__self__, "deprovision_behavior", deprovision_behavior)
@@ -150,6 +150,9 @@ class GetSsoStrategyResult:
         if provision_users and not isinstance(provision_users, bool):
             raise TypeError("Expected argument 'provision_users' to be a bool")
         pulumi.set(__self__, "provision_users", provision_users)
+        if public_sso_domain and not isinstance(public_sso_domain, str):
+            raise TypeError("Expected argument 'public_sso_domain' to be a str")
+        pulumi.set(__self__, "public_sso_domain", public_sso_domain)
         if saml_provider_cert_fingerprint and not isinstance(saml_provider_cert_fingerprint, str):
             raise TypeError("Expected argument 'saml_provider_cert_fingerprint' to be a str")
         pulumi.set(__self__, "saml_provider_cert_fingerprint", saml_provider_cert_fingerprint)
@@ -513,6 +516,14 @@ class GetSsoStrategyResult:
         return pulumi.get(self, "provision_users")
 
     @_builtins.property
+    @pulumi.getter(name="publicSsoDomain")
+    def public_sso_domain(self) -> _builtins.str:
+        """
+        Username domain that can publicly discover this SSO provider on this site. Set to null to turn off discovery.
+        """
+        return pulumi.get(self, "public_sso_domain")
+
+    @_builtins.property
     @pulumi.getter(name="samlProviderCertFingerprint")
     def saml_provider_cert_fingerprint(self) -> _builtins.str:
         """
@@ -656,6 +667,7 @@ class AwaitableGetSsoStrategyResult(GetSsoStrategyResult):
             provision_site_admin_groups=self.provision_site_admin_groups,
             provision_time_zone=self.provision_time_zone,
             provision_users=self.provision_users,
+            public_sso_domain=self.public_sso_domain,
             saml_provider_cert_fingerprint=self.saml_provider_cert_fingerprint,
             saml_provider_issuer_url=self.saml_provider_issuer_url,
             saml_provider_metadata_content=self.saml_provider_metadata_content,
@@ -739,6 +751,7 @@ def get_sso_strategy(id: Optional[_builtins.int] = None,
         provision_site_admin_groups=pulumi.get(__ret__, 'provision_site_admin_groups'),
         provision_time_zone=pulumi.get(__ret__, 'provision_time_zone'),
         provision_users=pulumi.get(__ret__, 'provision_users'),
+        public_sso_domain=pulumi.get(__ret__, 'public_sso_domain'),
         saml_provider_cert_fingerprint=pulumi.get(__ret__, 'saml_provider_cert_fingerprint'),
         saml_provider_issuer_url=pulumi.get(__ret__, 'saml_provider_issuer_url'),
         saml_provider_metadata_content=pulumi.get(__ret__, 'saml_provider_metadata_content'),
@@ -819,6 +832,7 @@ def get_sso_strategy_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         provision_site_admin_groups=pulumi.get(__response__, 'provision_site_admin_groups'),
         provision_time_zone=pulumi.get(__response__, 'provision_time_zone'),
         provision_users=pulumi.get(__response__, 'provision_users'),
+        public_sso_domain=pulumi.get(__response__, 'public_sso_domain'),
         saml_provider_cert_fingerprint=pulumi.get(__response__, 'saml_provider_cert_fingerprint'),
         saml_provider_issuer_url=pulumi.get(__response__, 'saml_provider_issuer_url'),
         saml_provider_metadata_content=pulumi.get(__response__, 'saml_provider_metadata_content'),

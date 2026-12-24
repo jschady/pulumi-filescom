@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
  *
  * When a user configures their PublicKey, it allows them to bypass traditional password-based authentication, leveraging the security of key-based authentication instead.
  *
+ * Partner Administrators can add, rename, or remove another user's SSH keys only when that user belongs to their Partner and **Allow Credential Changes** is enabled for that Partner.
+ *
  * Note that Files.com's SSH support is limited to file operations only. While users can securely transfer files and manage their data via SFTP, they do not have access to a full shell environment for executing arbitrary commands.
  *
  * When generating new SSH keys, here are the available options: Files.com supports multiple SSH key algorithms: RSA (default 4096 bits, range 1024-4096 in 8-bit increments), DSA (1024 bits only), Ed25519 (256 bits), and ECDSA (256, 384, or 521 bits). When generating keys, the system uses these default lengths unless a specific length is specified.
@@ -123,13 +125,21 @@ export class PublicKey extends pulumi.CustomResource {
      */
     declare public readonly generatePrivateKeyPassword: pulumi.Output<string | undefined>;
     /**
-     * Only returned when generating keys. Private key generated for the user.
+     * Available for 60 minutes after key creation, only to the API key or login session that requested generation.
      */
     declare public /*out*/ readonly generatedPrivateKey: pulumi.Output<string>;
     /**
      * Only returned when generating keys. Public key generated for the user.
      */
     declare public /*out*/ readonly generatedPublicKey: pulumi.Output<string>;
+    /**
+     * SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+     */
+    declare public /*out*/ readonly keySize: pulumi.Output<number>;
+    /**
+     * SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+     */
+    declare public /*out*/ readonly keyType: pulumi.Output<string>;
     /**
      * Key's most recent login time via SFTP
      */
@@ -184,6 +194,8 @@ export class PublicKey extends pulumi.CustomResource {
             resourceInputs["generatePrivateKeyPassword"] = state?.generatePrivateKeyPassword;
             resourceInputs["generatedPrivateKey"] = state?.generatedPrivateKey;
             resourceInputs["generatedPublicKey"] = state?.generatedPublicKey;
+            resourceInputs["keySize"] = state?.keySize;
+            resourceInputs["keyType"] = state?.keyType;
             resourceInputs["lastLoginAt"] = state?.lastLoginAt;
             resourceInputs["publicKey"] = state?.publicKey;
             resourceInputs["status"] = state?.status;
@@ -210,6 +222,8 @@ export class PublicKey extends pulumi.CustomResource {
             resourceInputs["fingerprintSha256"] = undefined /*out*/;
             resourceInputs["generatedPrivateKey"] = undefined /*out*/;
             resourceInputs["generatedPublicKey"] = undefined /*out*/;
+            resourceInputs["keySize"] = undefined /*out*/;
+            resourceInputs["keyType"] = undefined /*out*/;
             resourceInputs["lastLoginAt"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["username"] = undefined /*out*/;
@@ -267,13 +281,21 @@ export interface PublicKeyState {
      */
     generatePrivateKeyPassword?: pulumi.Input<string | undefined>;
     /**
-     * Only returned when generating keys. Private key generated for the user.
+     * Available for 60 minutes after key creation, only to the API key or login session that requested generation.
      */
     generatedPrivateKey?: pulumi.Input<string | undefined>;
     /**
      * Only returned when generating keys. Public key generated for the user.
      */
     generatedPublicKey?: pulumi.Input<string | undefined>;
+    /**
+     * SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+     */
+    keySize?: pulumi.Input<number | undefined>;
+    /**
+     * SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+     */
+    keyType?: pulumi.Input<string | undefined>;
     /**
      * Key's most recent login time via SFTP
      */

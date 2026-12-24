@@ -386,7 +386,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// Where this custom domain routes. Can be &lt;span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`"&gt;`siteAlias`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`"&gt;`publicHosting`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`"&gt;`s3Endpoint`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`"&gt;`unassigned`&lt;/span&gt; (not routing traffic). Set to &lt;span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`"&gt;`unassigned`&lt;/span&gt; automatically when a bound &lt;span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`"&gt;`publicHosting`&lt;/span&gt; folder behavior is deleted, and can be set manually via the API for any reason.
+        /// Where this custom domain routes. Can be &lt;span pulumi-lang-nodejs="`siteAlias`" pulumi-lang-dotnet="`SiteAlias`" pulumi-lang-go="`siteAlias`" pulumi-lang-python="`site_alias`" pulumi-lang-yaml="`siteAlias`" pulumi-lang-java="`siteAlias`" pulumi-lang-hcl="`site_alias`"&gt;`siteAlias`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`"&gt;`publicHosting`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`s3Endpoint`" pulumi-lang-dotnet="`S3Endpoint`" pulumi-lang-go="`s3Endpoint`" pulumi-lang-python="`s3_endpoint`" pulumi-lang-yaml="`s3Endpoint`" pulumi-lang-java="`s3Endpoint`" pulumi-lang-hcl="`s3_endpoint`"&gt;`s3Endpoint`&lt;/span&gt;, &lt;span pulumi-lang-nodejs="`fileContent`" pulumi-lang-dotnet="`FileContent`" pulumi-lang-go="`fileContent`" pulumi-lang-python="`file_content`" pulumi-lang-yaml="`fileContent`" pulumi-lang-java="`fileContent`" pulumi-lang-hcl="`file_content`"&gt;`fileContent`&lt;/span&gt;, or &lt;span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`"&gt;`unassigned`&lt;/span&gt; (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to &lt;span pulumi-lang-nodejs="`unassigned`" pulumi-lang-dotnet="`Unassigned`" pulumi-lang-go="`unassigned`" pulumi-lang-python="`unassigned`" pulumi-lang-yaml="`unassigned`" pulumi-lang-java="`unassigned`" pulumi-lang-hcl="`unassigned`"&gt;`unassigned`&lt;/span&gt; automatically when a bound &lt;span pulumi-lang-nodejs="`publicHosting`" pulumi-lang-dotnet="`PublicHosting`" pulumi-lang-go="`publicHosting`" pulumi-lang-python="`public_hosting`" pulumi-lang-yaml="`publicHosting`" pulumi-lang-java="`publicHosting`" pulumi-lang-hcl="`public_hosting`"&gt;`publicHosting`&lt;/span&gt; folder behavior is deleted, and can be set manually via the API for any reason.
         /// </summary>
         public readonly string Destination;
         /// <summary>
@@ -413,6 +413,10 @@ namespace Jschady.Filescom
         /// Eligible public IP addresses for Remote Server outbound connections. Empty when this Custom Domain is not eligible for outbound selection.
         /// </summary>
         public readonly ImmutableArray<string> OutboundIpAddresses;
+        /// <summary>
+        /// Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
+        /// </summary>
+        public readonly ImmutableArray<string> S3CorsAllowedOrigins;
         /// <summary>
         /// Current SSL certificate ID.
         /// </summary>
@@ -448,6 +452,8 @@ namespace Jschady.Filescom
 
             ImmutableArray<string> outboundIpAddresses,
 
+            ImmutableArray<string> s3CorsAllowedOrigins,
+
             int sslCertificateId,
 
             string updatedAt,
@@ -464,6 +470,7 @@ namespace Jschady.Filescom
             Id = id;
             IpAddresses = ipAddresses;
             OutboundIpAddresses = outboundIpAddresses;
+            S3CorsAllowedOrigins = s3CorsAllowedOrigins;
             SslCertificateId = sslCertificateId;
             UpdatedAt = updatedAt;
             WorkspaceId = workspaceId;

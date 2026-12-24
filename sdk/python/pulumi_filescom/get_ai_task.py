@@ -26,7 +26,7 @@ class GetAiTaskResult:
     """
     A collection of values returned by getAiTask.
     """
-    def __init__(__self__, created_at=None, description=None, disabled=None, holiday_region=None, human_readable_schedule=None, id=None, interval=None, last_run_at=None, master_admin_user_id=None, name=None, path=None, permission_set=None, prompt=None, recurring_day=None, recurring_days=None, schedule_days_of_weeks=None, schedule_id=None, schedule_time_zone=None, schedule_times_of_days=None, source=None, trigger=None, trigger_actions=None, updated_at=None, workspace_id=None):
+    def __init__(__self__, created_at=None, description=None, disabled=None, holiday_region=None, human_readable_schedule=None, id=None, interval=None, last_run_at=None, master_admin_user_id=None, name=None, path=None, permission_set=None, prompt=None, recurring_day=None, recurring_days=None, schedule_days_of_weeks=None, schedule_id=None, schedule_interval_minutes=None, schedule_time_zone=None, schedule_times_of_days=None, source=None, trigger=None, trigger_actions=None, updated_at=None, workspace_id=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -78,6 +78,9 @@ class GetAiTaskResult:
         if schedule_id and not isinstance(schedule_id, int):
             raise TypeError("Expected argument 'schedule_id' to be a int")
         pulumi.set(__self__, "schedule_id", schedule_id)
+        if schedule_interval_minutes and not isinstance(schedule_interval_minutes, int):
+            raise TypeError("Expected argument 'schedule_interval_minutes' to be a int")
+        pulumi.set(__self__, "schedule_interval_minutes", schedule_interval_minutes)
         if schedule_time_zone and not isinstance(schedule_time_zone, str):
             raise TypeError("Expected argument 'schedule_time_zone' to be a str")
         pulumi.set(__self__, "schedule_time_zone", schedule_time_zone)
@@ -237,6 +240,14 @@ class GetAiTaskResult:
         return pulumi.get(self, "schedule_id")
 
     @_builtins.property
+    @pulumi.getter(name="scheduleIntervalMinutes")
+    def schedule_interval_minutes(self) -> _builtins.int:
+        """
+        Run every N minutes (1–59, subject to the Site plan minimum). Use by itself with <span pulumi-lang-nodejs="`customSchedule`" pulumi-lang-dotnet="`CustomSchedule`" pulumi-lang-go="`customSchedule`" pulumi-lang-python="`custom_schedule`" pulumi-lang-yaml="`customSchedule`" pulumi-lang-java="`customSchedule`" pulumi-lang-hcl="`custom_schedule`">`customSchedule`</span>.
+        """
+        return pulumi.get(self, "schedule_interval_minutes")
+
+    @_builtins.property
     @pulumi.getter(name="scheduleTimeZone")
     def schedule_time_zone(self) -> _builtins.str:
         """
@@ -316,6 +327,7 @@ class AwaitableGetAiTaskResult(GetAiTaskResult):
             recurring_days=self.recurring_days,
             schedule_days_of_weeks=self.schedule_days_of_weeks,
             schedule_id=self.schedule_id,
+            schedule_interval_minutes=self.schedule_interval_minutes,
             schedule_time_zone=self.schedule_time_zone,
             schedule_times_of_days=self.schedule_times_of_days,
             source=self.source,
@@ -367,6 +379,7 @@ def get_ai_task(id: Optional[_builtins.int] = None,
         recurring_days=pulumi.get(__ret__, 'recurring_days'),
         schedule_days_of_weeks=pulumi.get(__ret__, 'schedule_days_of_weeks'),
         schedule_id=pulumi.get(__ret__, 'schedule_id'),
+        schedule_interval_minutes=pulumi.get(__ret__, 'schedule_interval_minutes'),
         schedule_time_zone=pulumi.get(__ret__, 'schedule_time_zone'),
         schedule_times_of_days=pulumi.get(__ret__, 'schedule_times_of_days'),
         source=pulumi.get(__ret__, 'source'),
@@ -415,6 +428,7 @@ def get_ai_task_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         recurring_days=pulumi.get(__response__, 'recurring_days'),
         schedule_days_of_weeks=pulumi.get(__response__, 'schedule_days_of_weeks'),
         schedule_id=pulumi.get(__response__, 'schedule_id'),
+        schedule_interval_minutes=pulumi.get(__response__, 'schedule_interval_minutes'),
         schedule_time_zone=pulumi.get(__response__, 'schedule_time_zone'),
         schedule_times_of_days=pulumi.get(__response__, 'schedule_times_of_days'),
         source=pulumi.get(__response__, 'source'),

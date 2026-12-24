@@ -60,16 +60,16 @@ class BundleArgs:
         :param pulumi.Input[_builtins.bool] create_snapshot: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                If true, create a snapshot of this bundle's contents.
         :param pulumi.Input[_builtins.str] description: Public description
-        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         :param pulumi.Input[_builtins.str] expires_at: Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
         :param pulumi.Input[_builtins.bool] finalize_snapshot: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+               Has no effect. A Share Link's snapshot is always finalized when the link is created.
         :param pulumi.Input[_builtins.int] form_field_set_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Id of Form Field Set to use with this bundle
         :param pulumi.Input[_builtins.int] group_id: Owning group ID. If set, members of this group can view, edit, and share this Share Link.
         :param pulumi.Input[_builtins.int] inbox_id: ID of the associated inbox, if available.
         :param pulumi.Input[_builtins.str] internal_name: Internal name for identifying this Share Link.
-        :param pulumi.Input[_builtins.int] max_uses: Maximum number of times bundle can be accessed
+        :param pulumi.Input[_builtins.int] max_uses: Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         :param pulumi.Input[_builtins.str] note: Bundle internal note
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for this bundle.
@@ -228,7 +228,7 @@ class BundleArgs:
     @pulumi.getter(name="dontSeparateSubmissionsByFolder")
     def dont_separate_submissions_by_folder(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         """
         return pulumi.get(self, "dont_separate_submissions_by_folder")
 
@@ -253,7 +253,7 @@ class BundleArgs:
     def finalize_snapshot(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+        Has no effect. A Share Link's snapshot is always finalized when the link is created.
         """
         return pulumi.get(self, "finalize_snapshot")
 
@@ -314,7 +314,7 @@ class BundleArgs:
     @pulumi.getter(name="maxUses")
     def max_uses(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum number of times bundle can be accessed
+        Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         """
         return pulumi.get(self, "max_uses")
 
@@ -549,6 +549,7 @@ class _BundleState:
                  dont_allow_folders_in_uploads: pulumi.Input[Optional[_builtins.bool]] = None,
                  dont_separate_submissions_by_folder: pulumi.Input[Optional[_builtins.bool]] = None,
                  effective_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 effective_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
                  expires_at: pulumi.Input[Optional[_builtins.str]] = None,
                  finalize_snapshot: pulumi.Input[Optional[_builtins.bool]] = None,
                  form_field_set: pulumi.Input[Optional[_builtins.str]] = None,
@@ -603,11 +604,12 @@ class _BundleState:
         :param pulumi.Input[_builtins.str] deleted_at: Bundle deleted at date/time
         :param pulumi.Input[_builtins.str] description: Public description
         :param pulumi.Input[_builtins.bool] dont_allow_folders_in_uploads: Should folder uploads be prevented?
-        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         :param pulumi.Input[_builtins.str] effective_expires_at: Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
+        :param pulumi.Input[_builtins.int] effective_max_uses: Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
         :param pulumi.Input[_builtins.str] expires_at: Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
         :param pulumi.Input[_builtins.bool] finalize_snapshot: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+               Has no effect. A Share Link's snapshot is always finalized when the link is created.
         :param pulumi.Input[_builtins.str] form_field_set: Custom Form to use
         :param pulumi.Input[_builtins.int] form_field_set_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Id of Form Field Set to use with this bundle
@@ -615,7 +617,7 @@ class _BundleState:
         :param pulumi.Input[_builtins.bool] has_inbox: Does this bundle have an associated inbox?
         :param pulumi.Input[_builtins.int] inbox_id: ID of the associated inbox, if available.
         :param pulumi.Input[_builtins.str] internal_name: Internal name for identifying this Share Link.
-        :param pulumi.Input[_builtins.int] max_uses: Maximum number of times bundle can be accessed
+        :param pulumi.Input[_builtins.int] max_uses: Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         :param pulumi.Input[_builtins.str] note: Bundle internal note
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for this bundle.
@@ -678,6 +680,8 @@ class _BundleState:
             pulumi.set(__self__, "dont_separate_submissions_by_folder", dont_separate_submissions_by_folder)
         if effective_expires_at is not None:
             pulumi.set(__self__, "effective_expires_at", effective_expires_at)
+        if effective_max_uses is not None:
+            pulumi.set(__self__, "effective_max_uses", effective_max_uses)
         if expires_at is not None:
             pulumi.set(__self__, "expires_at", expires_at)
         if finalize_snapshot is not None:
@@ -944,7 +948,7 @@ class _BundleState:
     @pulumi.getter(name="dontSeparateSubmissionsByFolder")
     def dont_separate_submissions_by_folder(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         """
         return pulumi.get(self, "dont_separate_submissions_by_folder")
 
@@ -965,6 +969,18 @@ class _BundleState:
         pulumi.set(self, "effective_expires_at", value)
 
     @_builtins.property
+    @pulumi.getter(name="effectiveMaxUses")
+    def effective_max_uses(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+        """
+        return pulumi.get(self, "effective_max_uses")
+
+    @effective_max_uses.setter
+    def effective_max_uses(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "effective_max_uses", value)
+
+    @_builtins.property
     @pulumi.getter(name="expiresAt")
     def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -981,7 +997,7 @@ class _BundleState:
     def finalize_snapshot(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+        Has no effect. A Share Link's snapshot is always finalized when the link is created.
         """
         return pulumi.get(self, "finalize_snapshot")
 
@@ -1066,7 +1082,7 @@ class _BundleState:
     @pulumi.getter(name="maxUses")
     def max_uses(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum number of times bundle can be accessed
+        Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         """
         return pulumi.get(self, "max_uses")
 
@@ -1482,16 +1498,16 @@ class Bundle(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] create_snapshot: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                If true, create a snapshot of this bundle's contents.
         :param pulumi.Input[_builtins.str] description: Public description
-        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         :param pulumi.Input[_builtins.str] expires_at: Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
         :param pulumi.Input[_builtins.bool] finalize_snapshot: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+               Has no effect. A Share Link's snapshot is always finalized when the link is created.
         :param pulumi.Input[_builtins.int] form_field_set_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Id of Form Field Set to use with this bundle
         :param pulumi.Input[_builtins.int] group_id: Owning group ID. If set, members of this group can view, edit, and share this Share Link.
         :param pulumi.Input[_builtins.int] inbox_id: ID of the associated inbox, if available.
         :param pulumi.Input[_builtins.str] internal_name: Internal name for identifying this Share Link.
-        :param pulumi.Input[_builtins.int] max_uses: Maximum number of times bundle can be accessed
+        :param pulumi.Input[_builtins.int] max_uses: Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         :param pulumi.Input[_builtins.str] note: Bundle internal note
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for this bundle.
@@ -1681,6 +1697,7 @@ class Bundle(pulumi.CustomResource):
             __props__.__dict__["deleted_at"] = None
             __props__.__dict__["dont_allow_folders_in_uploads"] = None
             __props__.__dict__["effective_expires_at"] = None
+            __props__.__dict__["effective_max_uses"] = None
             __props__.__dict__["form_field_set"] = None
             __props__.__dict__["has_inbox"] = None
             __props__.__dict__["password_protected"] = None
@@ -1720,6 +1737,7 @@ class Bundle(pulumi.CustomResource):
             dont_allow_folders_in_uploads: pulumi.Input[Optional[_builtins.bool]] = None,
             dont_separate_submissions_by_folder: pulumi.Input[Optional[_builtins.bool]] = None,
             effective_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+            effective_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
             expires_at: pulumi.Input[Optional[_builtins.str]] = None,
             finalize_snapshot: pulumi.Input[Optional[_builtins.bool]] = None,
             form_field_set: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1778,11 +1796,12 @@ class Bundle(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] deleted_at: Bundle deleted at date/time
         :param pulumi.Input[_builtins.str] description: Public description
         :param pulumi.Input[_builtins.bool] dont_allow_folders_in_uploads: Should folder uploads be prevented?
-        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        :param pulumi.Input[_builtins.bool] dont_separate_submissions_by_folder: Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         :param pulumi.Input[_builtins.str] effective_expires_at: Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
+        :param pulumi.Input[_builtins.int] effective_max_uses: Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
         :param pulumi.Input[_builtins.str] expires_at: Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
         :param pulumi.Input[_builtins.bool] finalize_snapshot: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+               Has no effect. A Share Link's snapshot is always finalized when the link is created.
         :param pulumi.Input[_builtins.str] form_field_set: Custom Form to use
         :param pulumi.Input[_builtins.int] form_field_set_id: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Id of Form Field Set to use with this bundle
@@ -1790,7 +1809,7 @@ class Bundle(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] has_inbox: Does this bundle have an associated inbox?
         :param pulumi.Input[_builtins.int] inbox_id: ID of the associated inbox, if available.
         :param pulumi.Input[_builtins.str] internal_name: Internal name for identifying this Share Link.
-        :param pulumi.Input[_builtins.int] max_uses: Maximum number of times bundle can be accessed
+        :param pulumi.Input[_builtins.int] max_uses: Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         :param pulumi.Input[_builtins.str] note: Bundle internal note
         :param pulumi.Input[_builtins.str] password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for this bundle.
@@ -1839,6 +1858,7 @@ class Bundle(pulumi.CustomResource):
         __props__.__dict__["dont_allow_folders_in_uploads"] = dont_allow_folders_in_uploads
         __props__.__dict__["dont_separate_submissions_by_folder"] = dont_separate_submissions_by_folder
         __props__.__dict__["effective_expires_at"] = effective_expires_at
+        __props__.__dict__["effective_max_uses"] = effective_max_uses
         __props__.__dict__["expires_at"] = expires_at
         __props__.__dict__["finalize_snapshot"] = finalize_snapshot
         __props__.__dict__["form_field_set"] = form_field_set
@@ -1896,6 +1916,7 @@ class Bundle(pulumi.CustomResource):
             dont_allow_folders_in_uploads: pulumi.Input[Optional[_builtins.bool]] = None,
             dont_separate_submissions_by_folder: pulumi.Input[Optional[_builtins.bool]] = None,
             effective_expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+            effective_max_uses: pulumi.Input[Optional[_builtins.int]] = None,
             expires_at: pulumi.Input[Optional[_builtins.str]] = None,
             finalize_snapshot: pulumi.Input[Optional[_builtins.bool]] = None,
             form_field_set: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1949,6 +1970,7 @@ class Bundle(pulumi.CustomResource):
         __props__["dontAllowFoldersInUploads"] = dont_allow_folders_in_uploads
         __props__["dontSeparateSubmissionsByFolder"] = dont_separate_submissions_by_folder
         __props__["effectiveExpiresAt"] = effective_expires_at
+        __props__["effectiveMaxUses"] = effective_max_uses
         __props__["expiresAt"] = expires_at
         __props__["finalizeSnapshot"] = finalize_snapshot
         __props__["formFieldSet"] = form_field_set
@@ -2118,7 +2140,7 @@ class Bundle(pulumi.CustomResource):
     @pulumi.getter(name="dontSeparateSubmissionsByFolder")
     def dont_separate_submissions_by_folder(self) -> pulumi.Output[_builtins.bool]:
         """
-        Do not create subfolders for files uploaded to this share. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
+        Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
         """
         return pulumi.get(self, "dont_separate_submissions_by_folder")
 
@@ -2129,6 +2151,14 @@ class Bundle(pulumi.CustomResource):
         Read-only expiration date/time, using the explicit expiration or the site-wide setting when applicable. Null when the Share Link does not expire.
         """
         return pulumi.get(self, "effective_expires_at")
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveMaxUses")
+    def effective_max_uses(self) -> pulumi.Output[_builtins.int]:
+        """
+        Read-only visitor limit actually enforced for this Share Link. Uses the lower of the link limit and the Site-wide cap when both are set. Null means unlimited.
+        """
+        return pulumi.get(self, "effective_max_uses")
 
     @_builtins.property
     @pulumi.getter(name="expiresAt")
@@ -2143,7 +2173,7 @@ class Bundle(pulumi.CustomResource):
     def finalize_snapshot(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        If true, finalize the snapshot of this bundle's contents. Note that <span pulumi-lang-nodejs="`createSnapshot`" pulumi-lang-dotnet="`CreateSnapshot`" pulumi-lang-go="`createSnapshot`" pulumi-lang-python="`create_snapshot`" pulumi-lang-yaml="`createSnapshot`" pulumi-lang-java="`createSnapshot`" pulumi-lang-hcl="`create_snapshot`">`createSnapshot`</span> must also be true.
+        Has no effect. A Share Link's snapshot is always finalized when the link is created.
         """
         return pulumi.get(self, "finalize_snapshot")
 
@@ -2200,7 +2230,7 @@ class Bundle(pulumi.CustomResource):
     @pulumi.getter(name="maxUses")
     def max_uses(self) -> pulumi.Output[_builtins.int]:
         """
-        Maximum number of times bundle can be accessed
+        Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
         """
         return pulumi.get(self, "max_uses")
 

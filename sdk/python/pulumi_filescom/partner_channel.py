@@ -25,6 +25,7 @@ class PartnerChannelArgs:
                  from_partner_folder_name: pulumi.Input[Optional[_builtins.str]] = None,
                  from_partner_managed_folder_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  from_partner_route_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 from_partner_upload_forms: Optional[Any] = None,
                  to_partner_folder_name: pulumi.Input[Optional[_builtins.str]] = None,
                  to_partner_managed_folder_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  to_partner_route_path: pulumi.Input[Optional[_builtins.str]] = None,
@@ -39,6 +40,7 @@ class PartnerChannelArgs:
         :param pulumi.Input[_builtins.str] from_partner_folder_name: Optional Channel-level from-Partner folder name override.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] from_partner_managed_folder_paths: Managed folder paths inside the from-Partner folder.
         :param pulumi.Input[_builtins.str] from_partner_route_path: Optional route path for files uploaded by the Partner.
+        :param Any from_partner_upload_forms: Form Field Sets attached to From Partner upload destinations.
         :param pulumi.Input[_builtins.str] to_partner_folder_name: Optional Channel-level to-Partner folder name override.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] to_partner_managed_folder_paths: Managed folder paths inside the to-Partner folder.
         :param pulumi.Input[_builtins.str] to_partner_route_path: Optional route path for files delivered to the Partner.
@@ -55,6 +57,8 @@ class PartnerChannelArgs:
             pulumi.set(__self__, "from_partner_managed_folder_paths", from_partner_managed_folder_paths)
         if from_partner_route_path is not None:
             pulumi.set(__self__, "from_partner_route_path", from_partner_route_path)
+        if from_partner_upload_forms is not None:
+            pulumi.set(__self__, "from_partner_upload_forms", from_partner_upload_forms)
         if to_partner_folder_name is not None:
             pulumi.set(__self__, "to_partner_folder_name", to_partner_folder_name)
         if to_partner_managed_folder_paths is not None:
@@ -139,6 +143,18 @@ class PartnerChannelArgs:
         pulumi.set(self, "from_partner_route_path", value)
 
     @_builtins.property
+    @pulumi.getter(name="fromPartnerUploadForms")
+    def from_partner_upload_forms(self) -> Optional[Any]:
+        """
+        Form Field Sets attached to From Partner upload destinations.
+        """
+        return pulumi.get(self, "from_partner_upload_forms")
+
+    @from_partner_upload_forms.setter
+    def from_partner_upload_forms(self, value: Optional[Any]):
+        pulumi.set(self, "from_partner_upload_forms", value)
+
+    @_builtins.property
     @pulumi.getter(name="toPartnerFolderName")
     def to_partner_folder_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -210,6 +226,7 @@ class _PartnerChannelState:
                  from_partner_folder_path: pulumi.Input[Optional[_builtins.str]] = None,
                  from_partner_managed_folder_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  from_partner_route_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 from_partner_upload_forms: Optional[Any] = None,
                  partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
                  partner_id: pulumi.Input[Optional[_builtins.int]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
@@ -230,6 +247,7 @@ class _PartnerChannelState:
         :param pulumi.Input[_builtins.str] from_partner_folder_path: Resolved from-Partner folder path.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] from_partner_managed_folder_paths: Managed folder paths inside the from-Partner folder.
         :param pulumi.Input[_builtins.str] from_partner_route_path: Optional route path for files uploaded by the Partner.
+        :param Any from_partner_upload_forms: Form Field Sets attached to From Partner upload destinations.
         :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template that manages this Channel, if any.
         :param pulumi.Input[_builtins.int] partner_id: ID of the Partner this Channel belongs to.
         :param pulumi.Input[_builtins.str] path: Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -256,6 +274,8 @@ class _PartnerChannelState:
             pulumi.set(__self__, "from_partner_managed_folder_paths", from_partner_managed_folder_paths)
         if from_partner_route_path is not None:
             pulumi.set(__self__, "from_partner_route_path", from_partner_route_path)
+        if from_partner_upload_forms is not None:
+            pulumi.set(__self__, "from_partner_upload_forms", from_partner_upload_forms)
         if partner_channel_template_id is not None:
             pulumi.set(__self__, "partner_channel_template_id", partner_channel_template_id)
         if partner_id is not None:
@@ -370,6 +390,18 @@ class _PartnerChannelState:
     @from_partner_route_path.setter
     def from_partner_route_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_partner_route_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPartnerUploadForms")
+    def from_partner_upload_forms(self) -> Optional[Any]:
+        """
+        Form Field Sets attached to From Partner upload destinations.
+        """
+        return pulumi.get(self, "from_partner_upload_forms")
+
+    @from_partner_upload_forms.setter
+    def from_partner_upload_forms(self, value: Optional[Any]):
+        pulumi.set(self, "from_partner_upload_forms", value)
 
     @_builtins.property
     @pulumi.getter(name="partnerChannelTemplateId")
@@ -490,6 +522,7 @@ class PartnerChannel(pulumi.CustomResource):
                  from_partner_folder_name: pulumi.Input[Optional[_builtins.str]] = None,
                  from_partner_managed_folder_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  from_partner_route_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 from_partner_upload_forms: Optional[Any] = None,
                  partner_id: pulumi.Input[Optional[_builtins.int]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  to_partner_folder_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -513,6 +546,10 @@ class PartnerChannel(pulumi.CustomResource):
             use_channel_root=False,
             from_partner_folder_name="incoming",
             from_partner_managed_folder_paths=["claims/received"],
+            from_partner_upload_forms=[{
+                "path": "reports/monthly",
+                "formFieldSetId": 1,
+            }],
             from_partner_route_path="processing/from-partner",
             to_partner_folder_name="outgoing",
             to_partner_managed_folder_paths=["reports/monthly"],
@@ -540,6 +577,7 @@ class PartnerChannel(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] from_partner_folder_name: Optional Channel-level from-Partner folder name override.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] from_partner_managed_folder_paths: Managed folder paths inside the from-Partner folder.
         :param pulumi.Input[_builtins.str] from_partner_route_path: Optional route path for files uploaded by the Partner.
+        :param Any from_partner_upload_forms: Form Field Sets attached to From Partner upload destinations.
         :param pulumi.Input[_builtins.int] partner_id: ID of the Partner this Channel belongs to.
         :param pulumi.Input[_builtins.str] path: Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
         :param pulumi.Input[_builtins.str] to_partner_folder_name: Optional Channel-level to-Partner folder name override.
@@ -569,6 +607,10 @@ class PartnerChannel(pulumi.CustomResource):
             use_channel_root=False,
             from_partner_folder_name="incoming",
             from_partner_managed_folder_paths=["claims/received"],
+            from_partner_upload_forms=[{
+                "path": "reports/monthly",
+                "formFieldSetId": 1,
+            }],
             from_partner_route_path="processing/from-partner",
             to_partner_folder_name="outgoing",
             to_partner_managed_folder_paths=["reports/monthly"],
@@ -609,6 +651,7 @@ class PartnerChannel(pulumi.CustomResource):
                  from_partner_folder_name: pulumi.Input[Optional[_builtins.str]] = None,
                  from_partner_managed_folder_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  from_partner_route_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 from_partner_upload_forms: Optional[Any] = None,
                  partner_id: pulumi.Input[Optional[_builtins.int]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  to_partner_folder_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -629,6 +672,7 @@ class PartnerChannel(pulumi.CustomResource):
             __props__.__dict__["from_partner_folder_name"] = from_partner_folder_name
             __props__.__dict__["from_partner_managed_folder_paths"] = from_partner_managed_folder_paths
             __props__.__dict__["from_partner_route_path"] = from_partner_route_path
+            __props__.__dict__["from_partner_upload_forms"] = from_partner_upload_forms
             if partner_id is None and not opts.urn:
                 raise TypeError("Missing required property 'partner_id'")
             __props__.__dict__["partner_id"] = partner_id
@@ -664,6 +708,7 @@ class PartnerChannel(pulumi.CustomResource):
             from_partner_folder_path: pulumi.Input[Optional[_builtins.str]] = None,
             from_partner_managed_folder_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             from_partner_route_path: pulumi.Input[Optional[_builtins.str]] = None,
+            from_partner_upload_forms: Optional[Any] = None,
             partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
             partner_id: pulumi.Input[Optional[_builtins.int]] = None,
             path: pulumi.Input[Optional[_builtins.str]] = None,
@@ -688,6 +733,7 @@ class PartnerChannel(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] from_partner_folder_path: Resolved from-Partner folder path.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] from_partner_managed_folder_paths: Managed folder paths inside the from-Partner folder.
         :param pulumi.Input[_builtins.str] from_partner_route_path: Optional route path for files uploaded by the Partner.
+        :param Any from_partner_upload_forms: Form Field Sets attached to From Partner upload destinations.
         :param pulumi.Input[_builtins.int] partner_channel_template_id: ID of the Partner Channel Template that manages this Channel, if any.
         :param pulumi.Input[_builtins.int] partner_id: ID of the Partner this Channel belongs to.
         :param pulumi.Input[_builtins.str] path: Channel path relative to the Partner root folder. This must be slash-delimited, but it must neither start nor end with a slash. Maximum of 5000 characters.
@@ -710,6 +756,7 @@ class PartnerChannel(pulumi.CustomResource):
         __props__.__dict__["from_partner_folder_path"] = from_partner_folder_path
         __props__.__dict__["from_partner_managed_folder_paths"] = from_partner_managed_folder_paths
         __props__.__dict__["from_partner_route_path"] = from_partner_route_path
+        __props__.__dict__["from_partner_upload_forms"] = from_partner_upload_forms
         __props__.__dict__["partner_channel_template_id"] = partner_channel_template_id
         __props__.__dict__["partner_id"] = partner_id
         __props__.__dict__["path"] = path
@@ -732,6 +779,7 @@ class PartnerChannel(pulumi.CustomResource):
             from_partner_folder_path: pulumi.Input[Optional[_builtins.str]] = None,
             from_partner_managed_folder_paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             from_partner_route_path: pulumi.Input[Optional[_builtins.str]] = None,
+            from_partner_upload_forms: Optional[Any] = None,
             partner_channel_template_id: pulumi.Input[Optional[_builtins.int]] = None,
             partner_id: pulumi.Input[Optional[_builtins.int]] = None,
             path: pulumi.Input[Optional[_builtins.str]] = None,
@@ -750,6 +798,7 @@ class PartnerChannel(pulumi.CustomResource):
         __props__["fromPartnerFolderPath"] = from_partner_folder_path
         __props__["fromPartnerManagedFolderPaths"] = from_partner_managed_folder_paths
         __props__["fromPartnerRoutePath"] = from_partner_route_path
+        __props__["fromPartnerUploadForms"] = from_partner_upload_forms
         __props__["partnerChannelTemplateId"] = partner_channel_template_id
         __props__["partnerId"] = partner_id
         __props__["path"] = path
@@ -824,6 +873,14 @@ class PartnerChannel(pulumi.CustomResource):
         Optional route path for files uploaded by the Partner.
         """
         return pulumi.get(self, "from_partner_route_path")
+
+    @_builtins.property
+    @pulumi.getter(name="fromPartnerUploadForms")
+    def from_partner_upload_forms(self) -> pulumi.Output[Any]:
+        """
+        Form Field Sets attached to From Partner upload destinations.
+        """
+        return pulumi.get(self, "from_partner_upload_forms")
 
     @_builtins.property
     @pulumi.getter(name="partnerChannelTemplateId")

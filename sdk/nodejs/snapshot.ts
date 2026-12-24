@@ -20,6 +20,7 @@ import * as utilities from "./utilities";
  *     expiresAt: "2000-01-01T01:00:00Z",
  *     name: "My Snapshot",
  *     workspaceId: 0,
+ *     sharedWorkflowId: 1,
  * });
  * ```
  * <!--End PulumiCodeChooser -->
@@ -95,6 +96,10 @@ export class Snapshot extends pulumi.CustomResource {
      */
     declare public readonly paths: pulumi.Output<string[] | undefined>;
     /**
+     * Shared Workflow for which the Snapshot was created.
+     */
+    declare public readonly sharedWorkflowId: pulumi.Output<number>;
+    /**
      * The user that created this snapshot, if applicable.
      */
     declare public /*out*/ readonly userId: pulumi.Output<number>;
@@ -121,6 +126,7 @@ export class Snapshot extends pulumi.CustomResource {
             resourceInputs["finalizedAt"] = state?.finalizedAt;
             resourceInputs["name"] = state?.name;
             resourceInputs["paths"] = state?.paths;
+            resourceInputs["sharedWorkflowId"] = state?.sharedWorkflowId;
             resourceInputs["userId"] = state?.userId;
             resourceInputs["workspaceId"] = state?.workspaceId;
         } else {
@@ -128,6 +134,7 @@ export class Snapshot extends pulumi.CustomResource {
             resourceInputs["expiresAt"] = args?.expiresAt;
             resourceInputs["name"] = args?.name;
             resourceInputs["paths"] = args?.paths ? pulumi.secret(args.paths) : undefined;
+            resourceInputs["sharedWorkflowId"] = args?.sharedWorkflowId;
             resourceInputs["workspaceId"] = args?.workspaceId;
             resourceInputs["bundleId"] = undefined /*out*/;
             resourceInputs["finalizedAt"] = undefined /*out*/;
@@ -166,6 +173,10 @@ export interface SnapshotState {
      */
     paths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * Shared Workflow for which the Snapshot was created.
+     */
+    sharedWorkflowId?: pulumi.Input<number | undefined>;
+    /**
      * The user that created this snapshot, if applicable.
      */
     userId?: pulumi.Input<number | undefined>;
@@ -192,6 +203,10 @@ export interface SnapshotArgs {
      * An array of paths to add to the snapshot.
      */
     paths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Shared Workflow for which the Snapshot was created.
+     */
+    sharedWorkflowId?: pulumi.Input<number | undefined>;
     /**
      * Workspace ID. <span pulumi-lang-nodejs="`0`" pulumi-lang-dotnet="`0`" pulumi-lang-go="`0`" pulumi-lang-python="`0`" pulumi-lang-yaml="`0`" pulumi-lang-java="`0`" pulumi-lang-hcl="`0`">`0`</span> means the default workspace.
      */
