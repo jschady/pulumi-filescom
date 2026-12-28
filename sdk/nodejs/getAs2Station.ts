@@ -62,10 +62,6 @@ export interface GetAs2StationResult {
      */
     readonly privateKeyMd5: string;
     /**
-     * MD5 hash of private key password used for message security.
-     */
-    readonly privateKeyPasswordMd5: string;
-    /**
      * Public certificate used for message security.
      */
     readonly publicCertificate: string;

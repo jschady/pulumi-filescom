@@ -156,7 +156,7 @@ class GetFileResult:
     @pulumi.getter(name="createdByApiKeyId")
     def created_by_api_key_id(self) -> _builtins.int:
         """
-        ID of the API key that created the file/folder
+        ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_api_key_id")
 
@@ -164,7 +164,7 @@ class GetFileResult:
     @pulumi.getter(name="createdByAs2IncomingMessageId")
     def created_by_as2_incoming_message_id(self) -> _builtins.int:
         """
-        ID of the AS2 Incoming Message that created the file/folder
+        ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_as2_incoming_message_id")
 
@@ -172,7 +172,7 @@ class GetFileResult:
     @pulumi.getter(name="createdByAutomationId")
     def created_by_automation_id(self) -> _builtins.int:
         """
-        ID of the Automation that created the file/folder
+        ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_automation_id")
 
@@ -180,7 +180,7 @@ class GetFileResult:
     @pulumi.getter(name="createdByBundleRegistrationId")
     def created_by_bundle_registration_id(self) -> _builtins.int:
         """
-        ID of the Bundle Registration that created the file/folder
+        ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_bundle_registration_id")
 
@@ -188,7 +188,7 @@ class GetFileResult:
     @pulumi.getter(name="createdById")
     def created_by_id(self) -> _builtins.int:
         """
-        User ID of the User who created the file/folder
+        User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_id")
 
@@ -196,7 +196,7 @@ class GetFileResult:
     @pulumi.getter(name="createdByInboxId")
     def created_by_inbox_id(self) -> _builtins.int:
         """
-        ID of the Inbox that created the file/folder
+        ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_inbox_id")
 
@@ -204,7 +204,7 @@ class GetFileResult:
     @pulumi.getter(name="createdByRemoteServerId")
     def created_by_remote_server_id(self) -> _builtins.int:
         """
-        ID of the Remote Server that created the file/folder
+        ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_remote_server_id")
 
@@ -212,7 +212,7 @@ class GetFileResult:
     @pulumi.getter(name="createdBySyncId")
     def created_by_sync_id(self) -> _builtins.int:
         """
-        ID of the Sync that created the file/folder
+        ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_sync_id")
 
@@ -260,7 +260,7 @@ class GetFileResult:
     @pulumi.getter(name="lastModifiedByApiKeyId")
     def last_modified_by_api_key_id(self) -> _builtins.int:
         """
-        ID of the API key that last modified the file/folder
+        ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_api_key_id")
 
@@ -268,7 +268,7 @@ class GetFileResult:
     @pulumi.getter(name="lastModifiedByAutomationId")
     def last_modified_by_automation_id(self) -> _builtins.int:
         """
-        ID of the Automation that last modified the file/folder
+        ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_automation_id")
 
@@ -276,7 +276,7 @@ class GetFileResult:
     @pulumi.getter(name="lastModifiedByBundleRegistrationId")
     def last_modified_by_bundle_registration_id(self) -> _builtins.int:
         """
-        ID of the Bundle Registration that last modified the file/folder
+        ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_bundle_registration_id")
 
@@ -284,7 +284,7 @@ class GetFileResult:
     @pulumi.getter(name="lastModifiedById")
     def last_modified_by_id(self) -> _builtins.int:
         """
-        User ID of the User who last modified the file/folder
+        User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_id")
 
@@ -292,7 +292,7 @@ class GetFileResult:
     @pulumi.getter(name="lastModifiedByRemoteServerId")
     def last_modified_by_remote_server_id(self) -> _builtins.int:
         """
-        ID of the Remote Server that last modified the file/folder
+        ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_remote_server_id")
 
@@ -300,7 +300,7 @@ class GetFileResult:
     @pulumi.getter(name="lastModifiedBySyncId")
     def last_modified_by_sync_id(self) -> _builtins.int:
         """
-        ID of the Sync that last modified the file/folder
+        ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_sync_id")
 

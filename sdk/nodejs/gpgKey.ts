@@ -145,10 +145,6 @@ export class GpgKey extends pulumi.CustomResource {
      */
     declare public readonly privateKeyPassword: pulumi.Output<string | undefined>;
     /**
-     * GPG private key password. Only required for password protected keys.
-     */
-    declare public /*out*/ readonly privateKeyPasswordMd5: pulumi.Output<string>;
-    /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * The GPG public key
      */
@@ -201,7 +197,6 @@ export class GpgKey extends pulumi.CustomResource {
             resourceInputs["privateKey"] = state?.privateKey;
             resourceInputs["privateKeyMd5"] = state?.privateKeyMd5;
             resourceInputs["privateKeyPassword"] = state?.privateKeyPassword;
-            resourceInputs["privateKeyPasswordMd5"] = state?.privateKeyPasswordMd5;
             resourceInputs["publicKey"] = state?.publicKey;
             resourceInputs["publicKeyMd5"] = state?.publicKeyMd5;
             resourceInputs["status"] = state?.status;
@@ -227,7 +222,6 @@ export class GpgKey extends pulumi.CustomResource {
             resourceInputs["generatedPublicKey"] = undefined /*out*/;
             resourceInputs["partnerName"] = undefined /*out*/;
             resourceInputs["privateKeyMd5"] = undefined /*out*/;
-            resourceInputs["privateKeyPasswordMd5"] = undefined /*out*/;
             resourceInputs["publicKeyMd5"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["statusMessage"] = undefined /*out*/;
@@ -306,10 +300,6 @@ export interface GpgKeyState {
      * The GPG private key password
      */
     privateKeyPassword?: pulumi.Input<string | undefined>;
-    /**
-     * GPG private key password. Only required for password protected keys.
-     */
-    privateKeyPasswordMd5?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * The GPG public key

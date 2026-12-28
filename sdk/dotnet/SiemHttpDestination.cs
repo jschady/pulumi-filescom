@@ -194,7 +194,7 @@ namespace Jschady.Filescom
         public Output<string> DestinationType { get; private set; } = null!;
 
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         [Output("destinationUrl")]
         public Output<string> DestinationUrl { get; private set; } = null!;
@@ -623,7 +623,7 @@ namespace Jschady.Filescom
         public Input<string> DestinationType { get; set; } = null!;
 
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         [Input("destinationUrl")]
         public Input<string>? DestinationUrl { get; set; }
@@ -958,7 +958,7 @@ namespace Jschady.Filescom
         public Input<string>? DestinationType { get; set; }
 
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         [Input("destinationUrl")]
         public Input<string>? DestinationUrl { get; set; }

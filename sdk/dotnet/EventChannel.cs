@@ -27,10 +27,10 @@ namespace Jschady.Filescom
     ///     var exampleEventChannel = new Filescom.EventChannel("example_event_channel", new()
     ///     {
     ///         Name = "example",
-    ///         WorkspaceId = 1,
     ///         Description = "example",
     ///         Enabled = true,
     ///         DefaultChannel = true,
+    ///         WorkspaceId = 1,
     ///     });
     /// 
     /// });

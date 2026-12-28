@@ -2073,6 +2073,9 @@
                 },
                 "overwriteFiles": {
                     "type": "boolean"
+                },
+                "renameOnConflict": {
+                    "type": "boolean"
                 }
             },
             "type": "object"
@@ -6293,6 +6296,9 @@
                 },
                 "overwriteFiles": {
                     "type": "boolean"
+                },
+                "renameOnConflict": {
+                    "type": "boolean"
                 }
             },
             "type": "object",
@@ -6304,7 +6310,8 @@
                 "flattenDestinationStructure",
                 "ignoreLockedFolders",
                 "onErrors",
-                "overwriteFiles"
+                "overwriteFiles",
+                "renameOnConflict"
             ],
             "language": {
                 "nodejs": {
@@ -10669,6 +10676,9 @@
                 },
                 "overwriteFiles": {
                     "type": "boolean"
+                },
+                "renameOnConflict": {
+                    "type": "boolean"
                 }
             },
             "type": "object",
@@ -10680,7 +10690,8 @@
                 "flattenDestinationStructure",
                 "ignoreLockedFolders",
                 "onErrors",
-                "overwriteFiles"
+                "overwriteFiles",
+                "renameOnConflict"
             ],
             "language": {
                 "nodejs": {
@@ -12928,7 +12939,8 @@
                 },
                 "workspaceId": {
                     "type": "integer",
-                    "description": "Workspace ID. \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e means the default workspace.\n"
+                    "description": "Workspace ID. \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e means the default workspace.\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "requiredInputs": [
@@ -13683,7 +13695,7 @@
                 },
                 "mdnValidationLevel": {
                     "type": "string",
-                    "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from self-signed or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received."
+                    "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from expired or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received."
                 },
                 "name": {
                     "type": "string",
@@ -13794,7 +13806,7 @@
                 },
                 "mdnValidationLevel": {
                     "type": "string",
-                    "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from self-signed or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received."
+                    "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from expired or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received."
                 },
                 "name": {
                     "type": "string",
@@ -13865,7 +13877,7 @@
                     },
                     "mdnValidationLevel": {
                         "type": "string",
-                        "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from self-signed or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received."
+                        "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from expired or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received."
                     },
                     "name": {
                         "type": "string",
@@ -13968,10 +13980,6 @@
                     "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nPassword for the PEM-encoded private key.",
                     "secret": true
                 },
-                "privateKeyPasswordMd5": {
-                    "type": "string",
-                    "description": "MD5 hash of private key password used for message security."
-                },
                 "publicCertificate": {
                     "type": "string",
                     "description": "Public certificate used for message security."
@@ -14014,7 +14022,6 @@
                 "hexPublicCertificateSerial",
                 "name",
                 "privateKeyMd5",
-                "privateKeyPasswordMd5",
                 "publicCertificate",
                 "publicCertificateIssuer",
                 "publicCertificateMd5",
@@ -14098,10 +14105,6 @@
                         "type": "string",
                         "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nPassword for the PEM-encoded private key.",
                         "secret": true
-                    },
-                    "privateKeyPasswordMd5": {
-                        "type": "string",
-                        "description": "MD5 hash of private key password used for message security."
                     },
                     "publicCertificate": {
                         "type": "string",
@@ -16794,7 +16797,8 @@
                 },
                 "workspaceId": {
                     "type": "integer",
-                    "description": "Workspace ID\n"
+                    "description": "Workspace ID\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "requiredInputs": [
@@ -16828,7 +16832,7 @@
             }
         },
         "filescom:index/eventChannel:EventChannel": {
-            "description": "An EventChannel is a named grouping of EventSubscriptions.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleEventChannel = new filescom.EventChannel(\"example_event_channel\", {\n    name: \"example\",\n    workspaceId: 1,\n    description: \"example\",\n    enabled: true,\n    defaultChannel: true,\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_event_channel = filescom.EventChannel(\"example_event_channel\",\n    name=\"example\",\n    workspace_id=1,\n    description=\"example\",\n    enabled=True,\n    default_channel=True)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleEventChannel = new Filescom.EventChannel(\"example_event_channel\", new()\n    {\n        Name = \"example\",\n        WorkspaceId = 1,\n        Description = \"example\",\n        Enabled = true,\n        DefaultChannel = true,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.NewEventChannel(ctx, \"example_event_channel\", \u0026filescom.EventChannelArgs{\n\t\t\tName:           pulumi.String(\"example\"),\n\t\t\tWorkspaceId:    pulumi.Int(1),\n\t\t\tDescription:    pulumi.String(\"example\"),\n\t\t\tEnabled:        pulumi.Bool(true),\n\t\t\tDefaultChannel: pulumi.Bool(true),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\nresource \"filescom_event_channel\" \"example_event_channel\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name            = \"example\"\n  workspace_id    = 1\n  description     = \"example\"\n  enabled         = true\n  default_channel = true\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.EventChannel;\nimport com.pulumi.filescom.EventChannelArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var exampleEventChannel = new EventChannel(\"exampleEventChannel\", EventChannelArgs.builder()\n            .name(\"example\")\n            .workspaceId(1)\n            .description(\"example\")\n            .enabled(true)\n            .defaultChannel(true)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleEventChannel:\n    type: filescom:EventChannel\n    name: example_event_channel\n    properties:\n      name: example\n      workspaceId: 1\n      description: example\n      enabled: true\n      defaultChannel: true\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nEvent Channels can be imported by specifying the id.\n\n```sh\n$ pulumi import filescom:index/eventChannel:EventChannel example_event_channel 1\n```\n\n",
+            "description": "An EventChannel is a named grouping of EventSubscriptions.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleEventChannel = new filescom.EventChannel(\"example_event_channel\", {\n    name: \"example\",\n    description: \"example\",\n    enabled: true,\n    defaultChannel: true,\n    workspaceId: 1,\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_event_channel = filescom.EventChannel(\"example_event_channel\",\n    name=\"example\",\n    description=\"example\",\n    enabled=True,\n    default_channel=True,\n    workspace_id=1)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleEventChannel = new Filescom.EventChannel(\"example_event_channel\", new()\n    {\n        Name = \"example\",\n        Description = \"example\",\n        Enabled = true,\n        DefaultChannel = true,\n        WorkspaceId = 1,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.NewEventChannel(ctx, \"example_event_channel\", \u0026filescom.EventChannelArgs{\n\t\t\tName:           pulumi.String(\"example\"),\n\t\t\tDescription:    pulumi.String(\"example\"),\n\t\t\tEnabled:        pulumi.Bool(true),\n\t\t\tDefaultChannel: pulumi.Bool(true),\n\t\t\tWorkspaceId:    pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\nresource \"filescom_event_channel\" \"example_event_channel\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name            = \"example\"\n  description     = \"example\"\n  enabled         = true\n  default_channel = true\n  workspace_id    = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.EventChannel;\nimport com.pulumi.filescom.EventChannelArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var exampleEventChannel = new EventChannel(\"exampleEventChannel\", EventChannelArgs.builder()\n            .name(\"example\")\n            .description(\"example\")\n            .enabled(true)\n            .defaultChannel(true)\n            .workspaceId(1)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleEventChannel:\n    type: filescom:EventChannel\n    name: example_event_channel\n    properties:\n      name: example\n      description: example\n      enabled: true\n      defaultChannel: true\n      workspaceId: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nEvent Channels can be imported by specifying the id.\n\n```sh\n$ pulumi import filescom:index/eventChannel:EventChannel example_event_channel 1\n```\n\n",
             "properties": {
                 "createdAt": {
                     "type": "string",
@@ -16887,7 +16891,8 @@
                 },
                 "workspaceId": {
                     "type": "integer",
-                    "description": "Workspace ID. 0 means the default workspace.\n"
+                    "description": "Workspace ID. 0 means the default workspace.\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "stateInputs": {
@@ -17690,35 +17695,35 @@
                 },
                 "createdByApiKeyId": {
                     "type": "integer",
-                    "description": "ID of the API key that created the file/folder\n"
+                    "description": "ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "createdByAs2IncomingMessageId": {
                     "type": "integer",
-                    "description": "ID of the AS2 Incoming Message that created the file/folder\n"
+                    "description": "ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "createdByAutomationId": {
                     "type": "integer",
-                    "description": "ID of the Automation that created the file/folder\n"
+                    "description": "ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "createdByBundleRegistrationId": {
                     "type": "integer",
-                    "description": "ID of the Bundle Registration that created the file/folder\n"
+                    "description": "ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "createdById": {
                     "type": "integer",
-                    "description": "User ID of the User who created the file/folder\n"
+                    "description": "User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "createdByInboxId": {
                     "type": "integer",
-                    "description": "ID of the Inbox that created the file/folder\n"
+                    "description": "ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "createdByRemoteServerId": {
                     "type": "integer",
-                    "description": "ID of the Remote Server that created the file/folder\n"
+                    "description": "ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "createdBySyncId": {
                     "type": "integer",
-                    "description": "ID of the Sync that created the file/folder\n"
+                    "description": "ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "customMetadata": {
                     "$ref": "pulumi.json#/Any",
@@ -17742,27 +17747,27 @@
                 },
                 "lastModifiedByApiKeyId": {
                     "type": "integer",
-                    "description": "ID of the API key that last modified the file/folder\n"
+                    "description": "ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "lastModifiedByAutomationId": {
                     "type": "integer",
-                    "description": "ID of the Automation that last modified the file/folder\n"
+                    "description": "ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "lastModifiedByBundleRegistrationId": {
                     "type": "integer",
-                    "description": "ID of the Bundle Registration that last modified the file/folder\n"
+                    "description": "ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "lastModifiedById": {
                     "type": "integer",
-                    "description": "User ID of the User who last modified the file/folder\n"
+                    "description": "User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "lastModifiedByRemoteServerId": {
                     "type": "integer",
-                    "description": "ID of the Remote Server that last modified the file/folder\n"
+                    "description": "ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "lastModifiedBySyncId": {
                     "type": "integer",
-                    "description": "ID of the Sync that last modified the file/folder\n"
+                    "description": "ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                 },
                 "md5": {
                     "type": "string",
@@ -17918,35 +17923,35 @@
                     },
                     "createdByApiKeyId": {
                         "type": "integer",
-                        "description": "ID of the API key that created the file/folder\n"
+                        "description": "ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "createdByAs2IncomingMessageId": {
                         "type": "integer",
-                        "description": "ID of the AS2 Incoming Message that created the file/folder\n"
+                        "description": "ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "createdByAutomationId": {
                         "type": "integer",
-                        "description": "ID of the Automation that created the file/folder\n"
+                        "description": "ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "createdByBundleRegistrationId": {
                         "type": "integer",
-                        "description": "ID of the Bundle Registration that created the file/folder\n"
+                        "description": "ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "createdById": {
                         "type": "integer",
-                        "description": "User ID of the User who created the file/folder\n"
+                        "description": "User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "createdByInboxId": {
                         "type": "integer",
-                        "description": "ID of the Inbox that created the file/folder\n"
+                        "description": "ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "createdByRemoteServerId": {
                         "type": "integer",
-                        "description": "ID of the Remote Server that created the file/folder\n"
+                        "description": "ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "createdBySyncId": {
                         "type": "integer",
-                        "description": "ID of the Sync that created the file/folder\n"
+                        "description": "ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "customMetadata": {
                         "$ref": "pulumi.json#/Any",
@@ -17970,27 +17975,27 @@
                     },
                     "lastModifiedByApiKeyId": {
                         "type": "integer",
-                        "description": "ID of the API key that last modified the file/folder\n"
+                        "description": "ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "lastModifiedByAutomationId": {
                         "type": "integer",
-                        "description": "ID of the Automation that last modified the file/folder\n"
+                        "description": "ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "lastModifiedByBundleRegistrationId": {
                         "type": "integer",
-                        "description": "ID of the Bundle Registration that last modified the file/folder\n"
+                        "description": "ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "lastModifiedById": {
                         "type": "integer",
-                        "description": "User ID of the User who last modified the file/folder\n"
+                        "description": "User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "lastModifiedByRemoteServerId": {
                         "type": "integer",
-                        "description": "ID of the Remote Server that last modified the file/folder\n"
+                        "description": "ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "lastModifiedBySyncId": {
                         "type": "integer",
-                        "description": "ID of the Sync that last modified the file/folder\n"
+                        "description": "ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n"
                     },
                     "md5": {
                         "type": "string",
@@ -18131,35 +18136,35 @@
                 },
                 "createdByApiKeyId": {
                     "type": "integer",
-                    "description": "ID of the API key that created the file/folder"
+                    "description": "ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "createdByAs2IncomingMessageId": {
                     "type": "integer",
-                    "description": "ID of the AS2 Incoming Message that created the file/folder"
+                    "description": "ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "createdByAutomationId": {
                     "type": "integer",
-                    "description": "ID of the Automation that created the file/folder"
+                    "description": "ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "createdByBundleRegistrationId": {
                     "type": "integer",
-                    "description": "ID of the Bundle Registration that created the file/folder"
+                    "description": "ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "createdById": {
                     "type": "integer",
-                    "description": "User ID of the User who created the file/folder"
+                    "description": "User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "createdByInboxId": {
                     "type": "integer",
-                    "description": "ID of the Inbox that created the file/folder"
+                    "description": "ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "createdByRemoteServerId": {
                     "type": "integer",
-                    "description": "ID of the Remote Server that created the file/folder"
+                    "description": "ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "createdBySyncId": {
                     "type": "integer",
-                    "description": "ID of the Sync that created the file/folder"
+                    "description": "ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "customMetadata": {
                     "$ref": "pulumi.json#/Any",
@@ -18183,27 +18188,27 @@
                 },
                 "lastModifiedByApiKeyId": {
                     "type": "integer",
-                    "description": "ID of the API key that last modified the file/folder"
+                    "description": "ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "lastModifiedByAutomationId": {
                     "type": "integer",
-                    "description": "ID of the Automation that last modified the file/folder"
+                    "description": "ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "lastModifiedByBundleRegistrationId": {
                     "type": "integer",
-                    "description": "ID of the Bundle Registration that last modified the file/folder"
+                    "description": "ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "lastModifiedById": {
                     "type": "integer",
-                    "description": "User ID of the User who last modified the file/folder"
+                    "description": "User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "lastModifiedByRemoteServerId": {
                     "type": "integer",
-                    "description": "ID of the Remote Server that last modified the file/folder"
+                    "description": "ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "lastModifiedBySyncId": {
                     "type": "integer",
-                    "description": "ID of the Sync that last modified the file/folder"
+                    "description": "ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                 },
                 "md5": {
                     "type": "string",
@@ -18349,35 +18354,35 @@
                     },
                     "createdByApiKeyId": {
                         "type": "integer",
-                        "description": "ID of the API key that created the file/folder"
+                        "description": "ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "createdByAs2IncomingMessageId": {
                         "type": "integer",
-                        "description": "ID of the AS2 Incoming Message that created the file/folder"
+                        "description": "ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "createdByAutomationId": {
                         "type": "integer",
-                        "description": "ID of the Automation that created the file/folder"
+                        "description": "ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "createdByBundleRegistrationId": {
                         "type": "integer",
-                        "description": "ID of the Bundle Registration that created the file/folder"
+                        "description": "ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "createdById": {
                         "type": "integer",
-                        "description": "User ID of the User who created the file/folder"
+                        "description": "User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "createdByInboxId": {
                         "type": "integer",
-                        "description": "ID of the Inbox that created the file/folder"
+                        "description": "ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "createdByRemoteServerId": {
                         "type": "integer",
-                        "description": "ID of the Remote Server that created the file/folder"
+                        "description": "ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "createdBySyncId": {
                         "type": "integer",
-                        "description": "ID of the Sync that created the file/folder"
+                        "description": "ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "customMetadata": {
                         "$ref": "pulumi.json#/Any",
@@ -18401,27 +18406,27 @@
                     },
                     "lastModifiedByApiKeyId": {
                         "type": "integer",
-                        "description": "ID of the API key that last modified the file/folder"
+                        "description": "ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "lastModifiedByAutomationId": {
                         "type": "integer",
-                        "description": "ID of the Automation that last modified the file/folder"
+                        "description": "ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "lastModifiedByBundleRegistrationId": {
                         "type": "integer",
-                        "description": "ID of the Bundle Registration that last modified the file/folder"
+                        "description": "ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "lastModifiedById": {
                         "type": "integer",
-                        "description": "User ID of the User who last modified the file/folder"
+                        "description": "User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "lastModifiedByRemoteServerId": {
                         "type": "integer",
-                        "description": "ID of the Remote Server that last modified the file/folder"
+                        "description": "ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "lastModifiedBySyncId": {
                         "type": "integer",
-                        "description": "ID of the Sync that last modified the file/folder"
+                        "description": "ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server."
                     },
                     "md5": {
                         "type": "string",
@@ -18493,7 +18498,7 @@
             }
         },
         "filescom:index/formFieldSet:FormFieldSet": {
-            "description": "A Form Field Set is a custom form that can be used for Share Link and Inbox registrations, Partner Channel uploads, and Shared Workflows.\n\nEach Form Field Set contains one or more Form Fields. A form and all of its form fields are submitted in a single create request. The order of form fields in the array is the order they will be displayed.\n\nOnce created, a form field set can then be associated with one or more bundle(s) and/or inbox(s). Once associated, you will be required to submit well-formatted form-data when creating a bundle-registration or inbox registration.\n\nCustom answers saved on a registration are saved as Custom Metadata on each file uploaded through that registration, with field labels as keys. This applies to existing registrations as well as new ones. Unanswered optional fields and values exceeding 1024 characters are omitted; the first 32 remaining answers in saved form-answer order are captured. Dates use YYYY-MM-DD. Existing answers with unavailable field definitions or unparseable dates are omitted. Built-in name, email, and company fields are excluded. Form answers take precedence over explicit upload metadata. Explicit upload metadata cannot set any label the form has used, including labels of edited or removed fields, so a label without a captured answer stays absent.\n\nMulti-select answers are single CSV records without headers. The complete CSV value, including separators and quoting, counts toward the 1024-character limit. An oversized answer is omitted in full rather than capturing only some selections.\n\nEnable\u003cspan pulumi-lang-nodejs=\" requireCompleteMetadataCapture \" pulumi-lang-dotnet=\" RequireCompleteMetadataCapture \" pulumi-lang-go=\" requireCompleteMetadataCapture \" pulumi-lang-python=\" require_complete_metadata_capture \" pulumi-lang-yaml=\" requireCompleteMetadataCapture \" pulumi-lang-java=\" requireCompleteMetadataCapture \" pulumi-lang-hcl=\" require_complete_metadata_capture \"\u003e requireCompleteMetadataCapture \u003c/span\u003eto reject answers exceeding these value or count limits instead of omitting them. Uploaded files use the labels and answers accepted at registration even if the form is edited later.\n\nEditing a field definition creates a replacement field with a new ID and preserves the original definition for existing registration answers. Unchanged fields and fields moved within the layout retain their IDs. Use the returned\u003cspan pulumi-lang-nodejs=\" formLayout \" pulumi-lang-dotnet=\" FormLayout \" pulumi-lang-go=\" formLayout \" pulumi-lang-python=\" form_layout \" pulumi-lang-yaml=\" formLayout \" pulumi-lang-java=\" formLayout \" pulumi-lang-hcl=\" form_layout \"\u003e formLayout \u003c/span\u003ewhen submitting new answers or editing the form again.\n\nAuthenticated form field set responses include historical definitions in\u003cspan pulumi-lang-nodejs=\" formFields \" pulumi-lang-dotnet=\" FormFields \" pulumi-lang-go=\" formFields \" pulumi-lang-python=\" form_fields \" pulumi-lang-yaml=\" formFields \" pulumi-lang-java=\" formFields \" pulumi-lang-hcl=\" form_fields \"\u003e formFields \u003c/span\u003eso existing answers can still be interpreted. Only IDs in\u003cspan pulumi-lang-nodejs=\" formLayout \" pulumi-lang-dotnet=\" FormLayout \" pulumi-lang-go=\" formLayout \" pulumi-lang-python=\" form_layout \" pulumi-lang-yaml=\" formLayout \" pulumi-lang-java=\" formLayout \" pulumi-lang-hcl=\" form_layout \"\u003e formLayout \u003c/span\u003eare current fields. Forms embedded in Share Link and Inbox responses contain current definitions only.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleFormFieldSet = new filescom.FormFieldSet(\"example_form_field_set\", {\n    userId: 1,\n    title: \"Sample Form Title\",\n    requireCompleteMetadataCapture: false,\n    workspaceId: 1,\n    skipEmail: false,\n    skipName: false,\n    skipCompany: false,\n    formFields: [{\n        label: \"Department\",\n        fieldType: \"dropdown\",\n        required: true,\n        optionsForSelect: [\n            \"Finance\",\n            \"Sales\",\n        ],\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_form_field_set = filescom.FormFieldSet(\"example_form_field_set\",\n    user_id=1,\n    title=\"Sample Form Title\",\n    require_complete_metadata_capture=False,\n    workspace_id=1,\n    skip_email=False,\n    skip_name=False,\n    skip_company=False,\n    form_fields=[{\n        \"label\": \"Department\",\n        \"fieldType\": \"dropdown\",\n        \"required\": True,\n        \"optionsForSelect\": [\n            \"Finance\",\n            \"Sales\",\n        ],\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleFormFieldSet = new Filescom.FormFieldSet(\"example_form_field_set\", new()\n    {\n        UserId = 1,\n        Title = \"Sample Form Title\",\n        RequireCompleteMetadataCapture = false,\n        WorkspaceId = 1,\n        SkipEmail = false,\n        SkipName = false,\n        SkipCompany = false,\n        FormFields = new[]\n        {\n            \n            {\n                { \"label\", \"Department\" },\n                { \"fieldType\", \"dropdown\" },\n                { \"required\", true },\n                { \"optionsForSelect\", new[]\n                {\n                    \"Finance\",\n                    \"Sales\",\n                } },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.NewFormFieldSet(ctx, \"example_form_field_set\", \u0026filescom.FormFieldSetArgs{\n\t\t\tUserId:                         pulumi.Int(1),\n\t\t\tTitle:                          pulumi.String(\"Sample Form Title\"),\n\t\t\tRequireCompleteMetadataCapture: pulumi.Bool(false),\n\t\t\tWorkspaceId:                    pulumi.Int(1),\n\t\t\tSkipEmail:                      pulumi.Bool(false),\n\t\t\tSkipName:                       pulumi.Bool(false),\n\t\t\tSkipCompany:                    pulumi.Bool(false),\n\t\t\tFormFields: pulumi.Any{\n\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\"label\":     \"Department\",\n\t\t\t\t\t\"fieldType\": \"dropdown\",\n\t\t\t\t\t\"required\":  true,\n\t\t\t\t\t\"optionsForSelect\": []string{\n\t\t\t\t\t\t\"Finance\",\n\t\t\t\t\t\t\"Sales\",\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\nresource \"filescom_form_field_set\" \"example_form_field_set\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  user_id                           = 1\n  title                             = \"Sample Form Title\"\n  require_complete_metadata_capture = false\n  workspace_id                      = 1\n  skip_email                        = false\n  skip_name                         = false\n  skip_company                      = false\n  form_fields = [{\n    \"label\"            = \"Department\"\n    \"fieldType\"        = \"dropdown\"\n    \"required\"         = true\n    \"optionsForSelect\" = [\"Finance\", \"Sales\"]\n  }]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.FormFieldSet;\nimport com.pulumi.filescom.FormFieldSetArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var exampleFormFieldSet = new FormFieldSet(\"exampleFormFieldSet\", FormFieldSetArgs.builder()\n            .userId(1)\n            .title(\"Sample Form Title\")\n            .requireCompleteMetadataCapture(false)\n            .workspaceId(1)\n            .skipEmail(false)\n            .skipName(false)\n            .skipCompany(false)\n            .formFields(Map.ofEntries(\n                Map.entry(\"label\", \"Department\"),\n                Map.entry(\"fieldType\", \"dropdown\"),\n                Map.entry(\"required\", true),\n                Map.entry(\"optionsForSelect\", Arrays.asList(                \n                    \"Finance\",\n                    \"Sales\"))\n            ))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleFormFieldSet:\n    type: filescom:FormFieldSet\n    name: example_form_field_set\n    properties:\n      userId: 1\n      title: Sample Form Title\n      requireCompleteMetadataCapture: false\n      workspaceId: 1\n      skipEmail: false\n      skipName: false\n      skipCompany: false\n      formFields:\n        - label: Department\n          fieldType: dropdown\n          required: true\n          optionsForSelect:\n            - Finance\n            - Sales\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nForm Field Sets can be imported by specifying the id.\n\n```sh\n$ pulumi import filescom:index/formFieldSet:FormFieldSet example_form_field_set 1\n```\n\n",
+            "description": "A Form Field Set is a custom form that can be used for Share Link and Inbox registrations, Partner Channel uploads, and Shared Workflows.\n\nEach Form Field Set contains one or more Form Fields. A form and all of its form fields are submitted in a single create request. The order of form fields in the array is the order they will be displayed.\n\nOnce created, a form field set can then be associated with one or more bundle(s) and/or inbox(s). Once associated, you will be required to submit well-formatted form-data when creating a bundle-registration or inbox registration.\n\nCustom answers saved on a registration are saved as Custom Metadata on each file uploaded through that registration, with field labels as keys. This applies to existing registrations as well as new ones. Unanswered optional fields and values exceeding 1024 characters are omitted; the first 32 remaining answers in saved form-answer order are captured. Dates use YYYY-MM-DD. Existing answers with unavailable field definitions or unparseable dates are omitted. Built-in name, email, and company fields are excluded. Form answers take precedence over explicit upload metadata. Explicit upload metadata cannot set any label the form has used, including labels of edited or removed fields, so a label without a captured answer stays absent.\n\nMulti-select answers are single CSV records without headers. The complete CSV value, including separators and quoting, counts toward the 1024-character limit. An oversized answer is omitted in full rather than capturing only some selections.\n\nEnable\u003cspan pulumi-lang-nodejs=\" requireCompleteMetadataCapture \" pulumi-lang-dotnet=\" RequireCompleteMetadataCapture \" pulumi-lang-go=\" requireCompleteMetadataCapture \" pulumi-lang-python=\" require_complete_metadata_capture \" pulumi-lang-yaml=\" requireCompleteMetadataCapture \" pulumi-lang-java=\" requireCompleteMetadataCapture \" pulumi-lang-hcl=\" require_complete_metadata_capture \"\u003e requireCompleteMetadataCapture \u003c/span\u003eto reject answers exceeding these value or count limits instead of omitting them. Uploaded files use the labels and answers accepted at registration even if the form is edited later.\n\nEditing a field definition creates a replacement field with a new ID and preserves the original definition for existing registration answers. Unchanged fields and fields moved within the layout retain their IDs. Use the returned\u003cspan pulumi-lang-nodejs=\" formLayout \" pulumi-lang-dotnet=\" FormLayout \" pulumi-lang-go=\" formLayout \" pulumi-lang-python=\" form_layout \" pulumi-lang-yaml=\" formLayout \" pulumi-lang-java=\" formLayout \" pulumi-lang-hcl=\" form_layout \"\u003e formLayout \u003c/span\u003ewhen submitting new answers or editing the form again.\n\nAuthenticated form field set responses include historical definitions in\u003cspan pulumi-lang-nodejs=\" formFields \" pulumi-lang-dotnet=\" FormFields \" pulumi-lang-go=\" formFields \" pulumi-lang-python=\" form_fields \" pulumi-lang-yaml=\" formFields \" pulumi-lang-java=\" formFields \" pulumi-lang-hcl=\" form_fields \"\u003e formFields \u003c/span\u003eso existing answers can still be interpreted. Only IDs in\u003cspan pulumi-lang-nodejs=\" formLayout \" pulumi-lang-dotnet=\" FormLayout \" pulumi-lang-go=\" formLayout \" pulumi-lang-python=\" form_layout \" pulumi-lang-yaml=\" formLayout \" pulumi-lang-java=\" formLayout \" pulumi-lang-hcl=\" form_layout \"\u003e formLayout \u003c/span\u003eare current fields. Forms embedded in Share Link and Inbox responses contain current definitions only.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleFormFieldSet = new filescom.FormFieldSet(\"example_form_field_set\", {\n    userId: 1,\n    title: \"Sample Form Title\",\n    requireCompleteMetadataCapture: false,\n    skipEmail: false,\n    skipName: false,\n    skipCompany: false,\n    formFields: [{\n        label: \"Department\",\n        fieldType: \"dropdown\",\n        required: true,\n        optionsForSelect: [\n            \"Finance\",\n            \"Sales\",\n        ],\n    }],\n    workspaceId: 1,\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_form_field_set = filescom.FormFieldSet(\"example_form_field_set\",\n    user_id=1,\n    title=\"Sample Form Title\",\n    require_complete_metadata_capture=False,\n    skip_email=False,\n    skip_name=False,\n    skip_company=False,\n    form_fields=[{\n        \"label\": \"Department\",\n        \"fieldType\": \"dropdown\",\n        \"required\": True,\n        \"optionsForSelect\": [\n            \"Finance\",\n            \"Sales\",\n        ],\n    }],\n    workspace_id=1)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleFormFieldSet = new Filescom.FormFieldSet(\"example_form_field_set\", new()\n    {\n        UserId = 1,\n        Title = \"Sample Form Title\",\n        RequireCompleteMetadataCapture = false,\n        SkipEmail = false,\n        SkipName = false,\n        SkipCompany = false,\n        FormFields = new[]\n        {\n            \n            {\n                { \"label\", \"Department\" },\n                { \"fieldType\", \"dropdown\" },\n                { \"required\", true },\n                { \"optionsForSelect\", new[]\n                {\n                    \"Finance\",\n                    \"Sales\",\n                } },\n            },\n        },\n        WorkspaceId = 1,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.NewFormFieldSet(ctx, \"example_form_field_set\", \u0026filescom.FormFieldSetArgs{\n\t\t\tUserId:                         pulumi.Int(1),\n\t\t\tTitle:                          pulumi.String(\"Sample Form Title\"),\n\t\t\tRequireCompleteMetadataCapture: pulumi.Bool(false),\n\t\t\tSkipEmail:                      pulumi.Bool(false),\n\t\t\tSkipName:                       pulumi.Bool(false),\n\t\t\tSkipCompany:                    pulumi.Bool(false),\n\t\t\tFormFields: pulumi.Any{\n\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\"label\":     \"Department\",\n\t\t\t\t\t\"fieldType\": \"dropdown\",\n\t\t\t\t\t\"required\":  true,\n\t\t\t\t\t\"optionsForSelect\": []string{\n\t\t\t\t\t\t\"Finance\",\n\t\t\t\t\t\t\"Sales\",\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tWorkspaceId: pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\nresource \"filescom_form_field_set\" \"example_form_field_set\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  user_id                           = 1\n  title                             = \"Sample Form Title\"\n  require_complete_metadata_capture = false\n  skip_email                        = false\n  skip_name                         = false\n  skip_company                      = false\n  form_fields = [{\n    \"label\"            = \"Department\"\n    \"fieldType\"        = \"dropdown\"\n    \"required\"         = true\n    \"optionsForSelect\" = [\"Finance\", \"Sales\"]\n  }]\n  workspace_id = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.FormFieldSet;\nimport com.pulumi.filescom.FormFieldSetArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var exampleFormFieldSet = new FormFieldSet(\"exampleFormFieldSet\", FormFieldSetArgs.builder()\n            .userId(1)\n            .title(\"Sample Form Title\")\n            .requireCompleteMetadataCapture(false)\n            .skipEmail(false)\n            .skipName(false)\n            .skipCompany(false)\n            .formFields(Map.ofEntries(\n                Map.entry(\"label\", \"Department\"),\n                Map.entry(\"fieldType\", \"dropdown\"),\n                Map.entry(\"required\", true),\n                Map.entry(\"optionsForSelect\", Arrays.asList(                \n                    \"Finance\",\n                    \"Sales\"))\n            ))\n            .workspaceId(1)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleFormFieldSet:\n    type: filescom:FormFieldSet\n    name: example_form_field_set\n    properties:\n      userId: 1\n      title: Sample Form Title\n      requireCompleteMetadataCapture: false\n      skipEmail: false\n      skipName: false\n      skipCompany: false\n      formFields:\n        - label: Department\n          fieldType: dropdown\n          required: true\n          optionsForSelect:\n            - Finance\n            - Sales\n      workspaceId: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nForm Field Sets can be imported by specifying the id.\n\n```sh\n$ pulumi import filescom:index/formFieldSet:FormFieldSet example_form_field_set 1\n```\n\n",
             "properties": {
                 "formFields": {
                     "$ref": "pulumi.json#/Any",
@@ -18585,7 +18590,8 @@
                 "workspaceId": {
                     "type": "integer",
                     "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWorkspace ID",
-                    "secret": true
+                    "secret": true,
+                    "willReplaceOnChanges": true
                 }
             },
             "stateInputs": {
@@ -18707,10 +18713,6 @@
                     "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe GPG private key password",
                     "secret": true
                 },
-                "privateKeyPasswordMd5": {
-                    "type": "string",
-                    "description": "GPG private key password. Only required for password protected keys."
-                },
                 "publicKey": {
                     "type": "string",
                     "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe GPG public key",
@@ -18745,7 +18747,6 @@
                 "partnerId",
                 "partnerName",
                 "privateKeyMd5",
-                "privateKeyPasswordMd5",
                 "publicKeyMd5",
                 "status",
                 "statusMessage",
@@ -18883,10 +18884,6 @@
                         "type": "string",
                         "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe GPG private key password",
                         "secret": true
-                    },
-                    "privateKeyPasswordMd5": {
-                        "type": "string",
-                        "description": "GPG private key password. Only required for password protected keys."
                     },
                     "publicKey": {
                         "type": "string",
@@ -19328,7 +19325,8 @@
                 },
                 "workspaceId": {
                     "type": "integer",
-                    "description": "Workspace ID\n"
+                    "description": "Workspace ID\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "requiredInputs": [
@@ -19451,7 +19449,7 @@
             }
         },
         "filescom:index/lock:Lock": {
-            "description": "A Lock can be used by your custom-developed applications to implement file locking and concurrency features. These locks are advisory, meaning that while a lock can be created, it does not prevent other API requests from being processed concurrently.  You are responsible for checking locks prior to accessing a file.\n\nThe lock feature is designed to emulate the locking functionality provided by WebDAV. For a deeper understanding of how the lock mechanism works, refer to the WebDAV specification, which outlines how these endpoints function.\n\nFiles.com's WebDAV offering and desktop app leverage this locking API to manage concurrent file operations, ensuring consistency when multiple users or systems interact with the same files.  It is not used within the Files.com web interface.\n\nListing locks requires Write permission at the requested path. Without List permission, the caller's own locks are returned in full. Other users' locks on the requested path and its parent folders are returned with a blank token and no owner, user_id, or username; their locks below the requested path are omitted. Lock-conflict errors omit conflicting paths and tokens.\n\nThe optional owner parameter is a descriptive label, not the lock creator or a grant of permission. It can be set when creating a lock; refreshing a lock or replacing its token preserves it.\n\nTo refresh only an existing lock or replace its token, send expected_token, token, and timeout to the create endpoint. Set token to\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eto refresh, or to a different value to replace. The expected token must identify an existing, unexpired lock on that path, and the caller must have permission to modify it. The token check and update happen together; invalid replacement values leave the stored lock unchanged.\n\nA missing, expired, or mismatched expected token returns processing-failure/resource-locked with data.lock_token containing an active token on that path, or an empty string when none exists or the caller lacks List permission. Omitting\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eretains the existing acquire-or-refresh behavior. Shared locks retain their existing semantics.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleLock = new filescom.Lock(\"example_lock\", {\n    path: \"locked_file\",\n    token: \"17c54824e9931a4688ca032d03f6663c\",\n    allowAccessByAnyUser: false,\n    exclusive: false,\n    recursive: true,\n    owner: \"user\",\n    timeout: 1,\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_lock = filescom.Lock(\"example_lock\",\n    path=\"locked_file\",\n    token=\"17c54824e9931a4688ca032d03f6663c\",\n    allow_access_by_any_user=False,\n    exclusive=False,\n    recursive=True,\n    owner=\"user\",\n    timeout=1)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleLock = new Filescom.Lock(\"example_lock\", new()\n    {\n        Path = \"locked_file\",\n        Token = \"17c54824e9931a4688ca032d03f6663c\",\n        AllowAccessByAnyUser = false,\n        Exclusive = false,\n        Recursive = true,\n        Owner = \"user\",\n        Timeout = 1,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.NewLock(ctx, \"example_lock\", \u0026filescom.LockArgs{\n\t\t\tPath:                 pulumi.String(\"locked_file\"),\n\t\t\tToken:                pulumi.String(\"17c54824e9931a4688ca032d03f6663c\"),\n\t\t\tAllowAccessByAnyUser: pulumi.Bool(false),\n\t\t\tExclusive:            pulumi.Bool(false),\n\t\t\tRecursive:            pulumi.Bool(true),\n\t\t\tOwner:                pulumi.String(\"user\"),\n\t\t\tTimeout:              pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\nresource \"filescom_lock\" \"example_lock\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  path                     = \"locked_file\"\n  token                    = \"17c54824e9931a4688ca032d03f6663c\"\n  allow_access_by_any_user = false\n  exclusive                = false\n  recursive                = true\n  owner                    = \"user\"\n  timeout                  = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.Lock;\nimport com.pulumi.filescom.LockArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var exampleLock = new Lock(\"exampleLock\", LockArgs.builder()\n            .path(\"locked_file\")\n            .token(\"17c54824e9931a4688ca032d03f6663c\")\n            .allowAccessByAnyUser(false)\n            .exclusive(false)\n            .recursive(true)\n            .owner(\"user\")\n            .timeout(1)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleLock:\n    type: filescom:Lock\n    name: example_lock\n    properties:\n      path: locked_file\n      token: 17c54824e9931a4688ca032d03f6663c\n      allowAccessByAnyUser: false\n      exclusive: false\n      recursive: true\n      owner: user\n      timeout: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nLocks can be imported by specifying the path.\n\n```sh\n$ pulumi import filescom:index/lock:Lock example_lock path\n```\n\n",
+            "description": "A Lock can be used by your custom-developed applications to implement file locking and concurrency features. These locks are advisory, meaning that while a lock can be created, it does not prevent other API requests from being processed concurrently.  You are responsible for checking locks prior to accessing a file.\n\nThe lock feature is designed to emulate the locking functionality provided by WebDAV. For a deeper understanding of how the lock mechanism works, refer to the WebDAV specification, which outlines how these endpoints function.\n\nFiles.com's WebDAV offering and desktop app leverage this locking API to manage concurrent file operations, ensuring consistency when multiple users or systems interact with the same files.  It is not used within the Files.com web interface.\n\nListing locks requires Write permission at the requested path. The caller's own locks are returned in full. With include_children, another user's lock below the requested path is returned only when the caller has List permission on the locked path itself, so a Permission Fence or a non-recursive permission on the parent folder keeps locks on its subfolders private. Without List permission on the requested path, other users' locks on that path and its parent folders are returned with a blank token and no owner, user_id, or username, and their locks below it are omitted. Lock-conflict errors include the conflicting lock's token only when the caller has List permission on the requested path and, for a lock below it, on the locked path.\n\nThe optional owner parameter is a descriptive label, not the lock creator or a grant of permission. It can be set when creating a lock; refreshing a lock or replacing its token preserves it.\n\nTo refresh only an existing lock or replace its token, send expected_token, token, and timeout to the create endpoint. Set token to\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eto refresh, or to a different value to replace. The expected token must identify an existing, unexpired lock on that path, and the caller must have permission to modify it. The token check and update happen together; invalid replacement values leave the stored lock unchanged.\n\nA missing, expired, or mismatched expected token returns processing-failure/resource-locked with data.lock_token containing an active token on that path, or an empty string when none exists or the caller lacks List permission. Omitting\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eretains the existing acquire-or-refresh behavior. Shared locks retain their existing semantics.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleLock = new filescom.Lock(\"example_lock\", {\n    path: \"locked_file\",\n    token: \"17c54824e9931a4688ca032d03f6663c\",\n    allowAccessByAnyUser: false,\n    exclusive: false,\n    recursive: true,\n    owner: \"user\",\n    timeout: 1,\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_lock = filescom.Lock(\"example_lock\",\n    path=\"locked_file\",\n    token=\"17c54824e9931a4688ca032d03f6663c\",\n    allow_access_by_any_user=False,\n    exclusive=False,\n    recursive=True,\n    owner=\"user\",\n    timeout=1)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleLock = new Filescom.Lock(\"example_lock\", new()\n    {\n        Path = \"locked_file\",\n        Token = \"17c54824e9931a4688ca032d03f6663c\",\n        AllowAccessByAnyUser = false,\n        Exclusive = false,\n        Recursive = true,\n        Owner = \"user\",\n        Timeout = 1,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.NewLock(ctx, \"example_lock\", \u0026filescom.LockArgs{\n\t\t\tPath:                 pulumi.String(\"locked_file\"),\n\t\t\tToken:                pulumi.String(\"17c54824e9931a4688ca032d03f6663c\"),\n\t\t\tAllowAccessByAnyUser: pulumi.Bool(false),\n\t\t\tExclusive:            pulumi.Bool(false),\n\t\t\tRecursive:            pulumi.Bool(true),\n\t\t\tOwner:                pulumi.String(\"user\"),\n\t\t\tTimeout:              pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\nresource \"filescom_lock\" \"example_lock\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  path                     = \"locked_file\"\n  token                    = \"17c54824e9931a4688ca032d03f6663c\"\n  allow_access_by_any_user = false\n  exclusive                = false\n  recursive                = true\n  owner                    = \"user\"\n  timeout                  = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.Lock;\nimport com.pulumi.filescom.LockArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var exampleLock = new Lock(\"exampleLock\", LockArgs.builder()\n            .path(\"locked_file\")\n            .token(\"17c54824e9931a4688ca032d03f6663c\")\n            .allowAccessByAnyUser(false)\n            .exclusive(false)\n            .recursive(true)\n            .owner(\"user\")\n            .timeout(1)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  exampleLock:\n    type: filescom:Lock\n    name: example_lock\n    properties:\n      path: locked_file\n      token: 17c54824e9931a4688ca032d03f6663c\n      allowAccessByAnyUser: false\n      exclusive: false\n      recursive: true\n      owner: user\n      timeout: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nLocks can be imported by specifying the path.\n\n```sh\n$ pulumi import filescom:index/lock:Lock example_lock path\n```\n\n",
             "properties": {
                 "allowAccessByAnyUser": {
                     "type": "boolean",
@@ -21887,7 +21885,7 @@
                 },
                 "remoteServerCredentialId": {
                     "type": "integer",
-                    "description": "ID of Remote Server Credential, if applicable."
+                    "description": "ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change."
                 },
                 "resetAuthentication": {
                     "type": "boolean",
@@ -22359,7 +22357,7 @@
                 },
                 "remoteServerCredentialId": {
                     "type": "integer",
-                    "description": "ID of Remote Server Credential, if applicable."
+                    "description": "ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change."
                 },
                 "resetAuthentication": {
                     "type": "boolean",
@@ -22790,7 +22788,7 @@
                     },
                     "remoteServerCredentialId": {
                         "type": "integer",
-                        "description": "ID of Remote Server Credential, if applicable."
+                        "description": "ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change."
                     },
                     "resetAuthentication": {
                         "type": "boolean",
@@ -24386,7 +24384,7 @@
                 },
                 "destinationUrl": {
                     "type": "string",
-                    "description": "Destination Url"
+                    "description": "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change."
                 },
                 "emailEntriesSent": {
                     "type": "integer",
@@ -24668,7 +24666,7 @@
                 },
                 "destinationUrl": {
                     "type": "string",
-                    "description": "Destination Url"
+                    "description": "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change."
                 },
                 "emailSendEnabled": {
                     "type": "boolean",
@@ -24843,7 +24841,7 @@
                     },
                     "destinationUrl": {
                         "type": "string",
-                        "description": "Destination Url"
+                        "description": "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change."
                     },
                     "emailEntriesSent": {
                         "type": "integer",
@@ -30412,7 +30410,7 @@
                         "type": "integer"
                     },
                     "mdnValidationLevel": {
-                        "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from self-signed or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received.\n",
+                        "description": "How should Files.com evaluate message transfer success based on a partner's MDN response?  This setting does not affect MDN storage; all MDNs received from a partner are always stored. \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e: MDN is stored for informational purposes only, a successful HTTPS transfer is a successful AS2 transfer. \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e: Inspect the MDN for MIC and Disposition only. \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`weak`\" pulumi-lang-dotnet=\"`Weak`\" pulumi-lang-go=\"`weak`\" pulumi-lang-python=\"`weak`\" pulumi-lang-yaml=\"`weak`\" pulumi-lang-java=\"`weak`\" pulumi-lang-hcl=\"`weak`\"\u003e`weak`\u003c/span\u003e plus validate MDN signature matches body, \u003cspan pulumi-lang-nodejs=\"`strict`\" pulumi-lang-dotnet=\"`Strict`\" pulumi-lang-go=\"`strict`\" pulumi-lang-python=\"`strict`\" pulumi-lang-yaml=\"`strict`\" pulumi-lang-java=\"`strict`\" pulumi-lang-hcl=\"`strict`\"\u003e`strict`\u003c/span\u003e: \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e but do not allow signatures from expired or incorrectly purposed certificates. \u003cspan pulumi-lang-nodejs=\"`auto`\" pulumi-lang-dotnet=\"`Auto`\" pulumi-lang-go=\"`auto`\" pulumi-lang-python=\"`auto`\" pulumi-lang-yaml=\"`auto`\" pulumi-lang-java=\"`auto`\" pulumi-lang-hcl=\"`auto`\"\u003e`auto`\u003c/span\u003e: Automatically set the correct value for this setting based on next mdn received.\n",
                         "type": "string"
                     },
                     "name": {
@@ -30527,10 +30525,6 @@
                         "description": "MD5 hash of private key used for message security.\n",
                         "type": "string"
                     },
-                    "privateKeyPasswordMd5": {
-                        "description": "MD5 hash of private key password used for message security.\n",
-                        "type": "string"
-                    },
                     "publicCertificate": {
                         "description": "Public certificate used for message security.\n",
                         "type": "string"
@@ -30574,7 +30568,6 @@
                     "id",
                     "name",
                     "privateKeyMd5",
-                    "privateKeyPasswordMd5",
                     "publicCertificate",
                     "publicCertificateIssuer",
                     "publicCertificateMd5",
@@ -30975,7 +30968,7 @@
             }
         },
         "filescom:index/getAutomationRun:getAutomationRun": {
-            "description": "An AutomationRun is a record with information about a single execution of a given Automation.\n\nAutomation Runs can be retried upon \u003cspan pulumi-lang-nodejs=\"`failure`\" pulumi-lang-dotnet=\"`Failure`\" pulumi-lang-go=\"`failure`\" pulumi-lang-python=\"`failure`\" pulumi-lang-yaml=\"`failure`\" pulumi-lang-java=\"`failure`\" pulumi-lang-hcl=\"`failure`\"\u003e`failure`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`partialFailure`\" pulumi-lang-dotnet=\"`PartialFailure`\" pulumi-lang-go=\"`partialFailure`\" pulumi-lang-python=\"`partial_failure`\" pulumi-lang-yaml=\"`partialFailure`\" pulumi-lang-java=\"`partialFailure`\" pulumi-lang-hcl=\"`partial_failure`\"\u003e`partialFailure`\u003c/span\u003e by setting the \u003cspan pulumi-lang-nodejs=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-dotnet=\"`RetryOnFailureIntervalInMinutes`\" pulumi-lang-go=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-python=\"`retry_on_failure_interval_in_minutes`\" pulumi-lang-yaml=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-java=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-hcl=\"`retry_on_failure_interval_in_minutes`\"\u003e`retryOnFailureIntervalInMinutes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-dotnet=\"`RetryOnFailureNumberOfAttempts`\" pulumi-lang-go=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-python=\"`retry_on_failure_number_of_attempts`\" pulumi-lang-yaml=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-java=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-hcl=\"`retry_on_failure_number_of_attempts`\"\u003e`retryOnFailureNumberOfAttempts`\u003c/span\u003e settings on the associated Automation.\n\nWhen retries occur, a new AutomationRun will be created for each retry.  The property \u003cspan pulumi-lang-nodejs=\"`retryAt`\" pulumi-lang-dotnet=\"`RetryAt`\" pulumi-lang-go=\"`retryAt`\" pulumi-lang-python=\"`retry_at`\" pulumi-lang-yaml=\"`retryAt`\" pulumi-lang-java=\"`retryAt`\" pulumi-lang-hcl=\"`retry_at`\"\u003e`retryAt`\u003c/span\u003e on the original run, if set, represents when that run will be retried next.  The properties \u003cspan pulumi-lang-nodejs=\"`retriedAt`\" pulumi-lang-dotnet=\"`RetriedAt`\" pulumi-lang-go=\"`retriedAt`\" pulumi-lang-python=\"`retried_at`\" pulumi-lang-yaml=\"`retriedAt`\" pulumi-lang-java=\"`retriedAt`\" pulumi-lang-hcl=\"`retried_at`\"\u003e`retriedAt`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`retriedInRunId`\" pulumi-lang-dotnet=\"`RetriedInRunId`\" pulumi-lang-go=\"`retriedInRunId`\" pulumi-lang-python=\"`retried_in_run_id`\" pulumi-lang-yaml=\"`retriedInRunId`\" pulumi-lang-java=\"`retriedInRunId`\" pulumi-lang-hcl=\"`retried_in_run_id`\"\u003e`retriedInRunId`\u003c/span\u003e will be set in the original run that failed, at the time of retry.  The property \u003cspan pulumi-lang-nodejs=\"`retryOfRunId`\" pulumi-lang-dotnet=\"`RetryOfRunId`\" pulumi-lang-go=\"`retryOfRunId`\" pulumi-lang-python=\"`retry_of_run_id`\" pulumi-lang-yaml=\"`retryOfRunId`\" pulumi-lang-java=\"`retryOfRunId`\" pulumi-lang-hcl=\"`retry_of_run_id`\"\u003e`retryOfRunId`\u003c/span\u003e will be set in the new run.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleAutomationRun = filescom.getAutomationRun({\n    id: 1,\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_automation_run = filescom.get_automation_run(id=1)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleAutomationRun = Filescom.GetAutomationRun.Invoke(new()\n    {\n        Id = 1,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.GetAutomationRun(ctx, \u0026filescom.GetAutomationRunArgs{\n\t\t\tId: 1,\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\ndata \"filescom_automation_run\" \"exampleAutomationRun\" {\n  id = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.FilescomFunctions;\nimport com.pulumi.filescom.inputs.GetAutomationRunArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var exampleAutomationRun = FilescomFunctions.getAutomationRun(GetAutomationRunArgs.builder()\n            .id(1)\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  exampleAutomationRun:\n    fn::invoke:\n      function: filescom:getAutomationRun\n      arguments:\n        id: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "description": "An AutomationRun is a record with information about a single execution of a given Automation.\n\nAutomation Runs can be retried upon \u003cspan pulumi-lang-nodejs=\"`failure`\" pulumi-lang-dotnet=\"`Failure`\" pulumi-lang-go=\"`failure`\" pulumi-lang-python=\"`failure`\" pulumi-lang-yaml=\"`failure`\" pulumi-lang-java=\"`failure`\" pulumi-lang-hcl=\"`failure`\"\u003e`failure`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`partialFailure`\" pulumi-lang-dotnet=\"`PartialFailure`\" pulumi-lang-go=\"`partialFailure`\" pulumi-lang-python=\"`partial_failure`\" pulumi-lang-yaml=\"`partialFailure`\" pulumi-lang-java=\"`partialFailure`\" pulumi-lang-hcl=\"`partial_failure`\"\u003e`partialFailure`\u003c/span\u003e by setting the \u003cspan pulumi-lang-nodejs=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-dotnet=\"`RetryOnFailureIntervalInMinutes`\" pulumi-lang-go=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-python=\"`retry_on_failure_interval_in_minutes`\" pulumi-lang-yaml=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-java=\"`retryOnFailureIntervalInMinutes`\" pulumi-lang-hcl=\"`retry_on_failure_interval_in_minutes`\"\u003e`retryOnFailureIntervalInMinutes`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-dotnet=\"`RetryOnFailureNumberOfAttempts`\" pulumi-lang-go=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-python=\"`retry_on_failure_number_of_attempts`\" pulumi-lang-yaml=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-java=\"`retryOnFailureNumberOfAttempts`\" pulumi-lang-hcl=\"`retry_on_failure_number_of_attempts`\"\u003e`retryOnFailureNumberOfAttempts`\u003c/span\u003e settings on the associated Automation.\n\nWhen retries occur, a new AutomationRun will be created for each retry.  The property \u003cspan pulumi-lang-nodejs=\"`retryAt`\" pulumi-lang-dotnet=\"`RetryAt`\" pulumi-lang-go=\"`retryAt`\" pulumi-lang-python=\"`retry_at`\" pulumi-lang-yaml=\"`retryAt`\" pulumi-lang-java=\"`retryAt`\" pulumi-lang-hcl=\"`retry_at`\"\u003e`retryAt`\u003c/span\u003e on the original run, if set, represents when that run will be retried next.  The properties \u003cspan pulumi-lang-nodejs=\"`retriedAt`\" pulumi-lang-dotnet=\"`RetriedAt`\" pulumi-lang-go=\"`retriedAt`\" pulumi-lang-python=\"`retried_at`\" pulumi-lang-yaml=\"`retriedAt`\" pulumi-lang-java=\"`retriedAt`\" pulumi-lang-hcl=\"`retried_at`\"\u003e`retriedAt`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`retriedInRunId`\" pulumi-lang-dotnet=\"`RetriedInRunId`\" pulumi-lang-go=\"`retriedInRunId`\" pulumi-lang-python=\"`retried_in_run_id`\" pulumi-lang-yaml=\"`retriedInRunId`\" pulumi-lang-java=\"`retriedInRunId`\" pulumi-lang-hcl=\"`retried_in_run_id`\"\u003e`retriedInRunId`\u003c/span\u003e will be set in the original run that failed, at the time of retry.  The property \u003cspan pulumi-lang-nodejs=\"`retryOfRunId`\" pulumi-lang-dotnet=\"`RetryOfRunId`\" pulumi-lang-go=\"`retryOfRunId`\" pulumi-lang-python=\"`retry_of_run_id`\" pulumi-lang-yaml=\"`retryOfRunId`\" pulumi-lang-java=\"`retryOfRunId`\" pulumi-lang-hcl=\"`retry_of_run_id`\"\u003e`retryOfRunId`\u003c/span\u003e will be set in the new run.\n\nRe-running an Automation Run from a node takes the place of any retry scheduled for it.  Unless the original run succeeded, the properties \u003cspan pulumi-lang-nodejs=\"`retriedAt`\" pulumi-lang-dotnet=\"`RetriedAt`\" pulumi-lang-go=\"`retriedAt`\" pulumi-lang-python=\"`retried_at`\" pulumi-lang-yaml=\"`retriedAt`\" pulumi-lang-java=\"`retriedAt`\" pulumi-lang-hcl=\"`retried_at`\"\u003e`retriedAt`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`retriedInRunId`\" pulumi-lang-dotnet=\"`RetriedInRunId`\" pulumi-lang-go=\"`retriedInRunId`\" pulumi-lang-python=\"`retried_in_run_id`\" pulumi-lang-yaml=\"`retriedInRunId`\" pulumi-lang-java=\"`retriedInRunId`\" pulumi-lang-hcl=\"`retried_in_run_id`\"\u003e`retriedInRunId`\u003c/span\u003e will be set in the original run.  The property \u003cspan pulumi-lang-nodejs=\"`rerunOfRunId`\" pulumi-lang-dotnet=\"`RerunOfRunId`\" pulumi-lang-go=\"`rerunOfRunId`\" pulumi-lang-python=\"`rerun_of_run_id`\" pulumi-lang-yaml=\"`rerunOfRunId`\" pulumi-lang-java=\"`rerunOfRunId`\" pulumi-lang-hcl=\"`rerun_of_run_id`\"\u003e`rerunOfRunId`\u003c/span\u003e will be set in the new run.  A run with \u003cspan pulumi-lang-nodejs=\"`retriedInRunId`\" pulumi-lang-dotnet=\"`RetriedInRunId`\" pulumi-lang-go=\"`retriedInRunId`\" pulumi-lang-python=\"`retried_in_run_id`\" pulumi-lang-yaml=\"`retriedInRunId`\" pulumi-lang-java=\"`retriedInRunId`\" pulumi-lang-hcl=\"`retried_in_run_id`\"\u003e`retriedInRunId`\u003c/span\u003e set cannot be re-run.  Re-run the latest run instead.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleAutomationRun = filescom.getAutomationRun({\n    id: 1,\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_automation_run = filescom.get_automation_run(id=1)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleAutomationRun = Filescom.GetAutomationRun.Invoke(new()\n    {\n        Id = 1,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.GetAutomationRun(ctx, \u0026filescom.GetAutomationRunArgs{\n\t\t\tId: 1,\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\ndata \"filescom_automation_run\" \"exampleAutomationRun\" {\n  id = 1\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.FilescomFunctions;\nimport com.pulumi.filescom.inputs.GetAutomationRunArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var exampleAutomationRun = FilescomFunctions.getAutomationRun(GetAutomationRunArgs.builder()\n            .id(1)\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  exampleAutomationRun:\n    fn::invoke:\n      function: filescom:getAutomationRun\n      arguments:\n        id: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
                 "description": "A collection of arguments for invoking getAutomationRun.\n",
                 "properties": {
@@ -33125,35 +33118,35 @@
                         "type": "string"
                     },
                     "createdByApiKeyId": {
-                        "description": "ID of the API key that created the file/folder\n",
+                        "description": "ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByAs2IncomingMessageId": {
-                        "description": "ID of the AS2 Incoming Message that created the file/folder\n",
+                        "description": "ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByAutomationId": {
-                        "description": "ID of the Automation that created the file/folder\n",
+                        "description": "ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByBundleRegistrationId": {
-                        "description": "ID of the Bundle Registration that created the file/folder\n",
+                        "description": "ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdById": {
-                        "description": "User ID of the User who created the file/folder\n",
+                        "description": "User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByInboxId": {
-                        "description": "ID of the Inbox that created the file/folder\n",
+                        "description": "ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByRemoteServerId": {
-                        "description": "ID of the Remote Server that created the file/folder\n",
+                        "description": "ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdBySyncId": {
-                        "description": "ID of the Sync that created the file/folder\n",
+                        "description": "ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "customMetadata": {
@@ -33177,27 +33170,27 @@
                         "type": "boolean"
                     },
                     "lastModifiedByApiKeyId": {
-                        "description": "ID of the API key that last modified the file/folder\n",
+                        "description": "ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedByAutomationId": {
-                        "description": "ID of the Automation that last modified the file/folder\n",
+                        "description": "ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedByBundleRegistrationId": {
-                        "description": "ID of the Bundle Registration that last modified the file/folder\n",
+                        "description": "ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedById": {
-                        "description": "User ID of the User who last modified the file/folder\n",
+                        "description": "User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedByRemoteServerId": {
-                        "description": "ID of the Remote Server that last modified the file/folder\n",
+                        "description": "ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedBySyncId": {
-                        "description": "ID of the Sync that last modified the file/folder\n",
+                        "description": "ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "md5": {
@@ -33451,35 +33444,35 @@
                         "type": "string"
                     },
                     "createdByApiKeyId": {
-                        "description": "ID of the API key that created the file/folder\n",
+                        "description": "ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByAs2IncomingMessageId": {
-                        "description": "ID of the AS2 Incoming Message that created the file/folder\n",
+                        "description": "ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByAutomationId": {
-                        "description": "ID of the Automation that created the file/folder\n",
+                        "description": "ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByBundleRegistrationId": {
-                        "description": "ID of the Bundle Registration that created the file/folder\n",
+                        "description": "ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdById": {
-                        "description": "User ID of the User who created the file/folder\n",
+                        "description": "User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByInboxId": {
-                        "description": "ID of the Inbox that created the file/folder\n",
+                        "description": "ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdByRemoteServerId": {
-                        "description": "ID of the Remote Server that created the file/folder\n",
+                        "description": "ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "createdBySyncId": {
-                        "description": "ID of the Sync that created the file/folder\n",
+                        "description": "ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "customMetadata": {
@@ -33503,27 +33496,27 @@
                         "type": "boolean"
                     },
                     "lastModifiedByApiKeyId": {
-                        "description": "ID of the API key that last modified the file/folder\n",
+                        "description": "ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedByAutomationId": {
-                        "description": "ID of the Automation that last modified the file/folder\n",
+                        "description": "ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedByBundleRegistrationId": {
-                        "description": "ID of the Bundle Registration that last modified the file/folder\n",
+                        "description": "ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedById": {
-                        "description": "User ID of the User who last modified the file/folder\n",
+                        "description": "User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedByRemoteServerId": {
-                        "description": "ID of the Remote Server that last modified the file/folder\n",
+                        "description": "ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "lastModifiedBySyncId": {
-                        "description": "ID of the Sync that last modified the file/folder\n",
+                        "description": "ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.\n",
                         "type": "integer"
                     },
                     "md5": {
@@ -33751,10 +33744,6 @@
                         "description": "MD5 hash of the GPG private key.\n",
                         "type": "string"
                     },
-                    "privateKeyPasswordMd5": {
-                        "description": "GPG private key password. Only required for password protected keys.\n",
-                        "type": "string"
-                    },
                     "publicKeyMd5": {
                         "description": "MD5 hash of the GPG public key\n",
                         "type": "string"
@@ -33785,7 +33774,6 @@
                     "partnerId",
                     "partnerName",
                     "privateKeyMd5",
-                    "privateKeyPasswordMd5",
                     "publicKeyMd5",
                     "status",
                     "statusMessage",
@@ -34365,7 +34353,7 @@
             }
         },
         "filescom:index/getLock:getLock": {
-            "description": "A Lock can be used by your custom-developed applications to implement file locking and concurrency features. These locks are advisory, meaning that while a lock can be created, it does not prevent other API requests from being processed concurrently.  You are responsible for checking locks prior to accessing a file.\n\nThe lock feature is designed to emulate the locking functionality provided by WebDAV. For a deeper understanding of how the lock mechanism works, refer to the WebDAV specification, which outlines how these endpoints function.\n\nFiles.com's WebDAV offering and desktop app leverage this locking API to manage concurrent file operations, ensuring consistency when multiple users or systems interact with the same files.  It is not used within the Files.com web interface.\n\nListing locks requires Write permission at the requested path. Without List permission, the caller's own locks are returned in full. Other users' locks on the requested path and its parent folders are returned with a blank token and no owner, user_id, or username; their locks below the requested path are omitted. Lock-conflict errors omit conflicting paths and tokens.\n\nThe optional owner parameter is a descriptive label, not the lock creator or a grant of permission. It can be set when creating a lock; refreshing a lock or replacing its token preserves it.\n\nTo refresh only an existing lock or replace its token, send expected_token, token, and timeout to the create endpoint. Set token to\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eto refresh, or to a different value to replace. The expected token must identify an existing, unexpired lock on that path, and the caller must have permission to modify it. The token check and update happen together; invalid replacement values leave the stored lock unchanged.\n\nA missing, expired, or mismatched expected token returns processing-failure/resource-locked with data.lock_token containing an active token on that path, or an empty string when none exists or the caller lacks List permission. Omitting\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eretains the existing acquire-or-refresh behavior. Shared locks retain their existing semantics.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleLock = filescom.getLock({\n    path: \"locked_file\",\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_lock = filescom.get_lock(path=\"locked_file\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleLock = Filescom.GetLock.Invoke(new()\n    {\n        Path = \"locked_file\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.GetLock(ctx, \u0026filescom.LookupLockArgs{\n\t\t\tPath: \"locked_file\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\ndata \"filescom_lock\" \"exampleLock\" {\n  path = \"locked_file\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.FilescomFunctions;\nimport com.pulumi.filescom.inputs.GetLockArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var exampleLock = FilescomFunctions.getLock(GetLockArgs.builder()\n            .path(\"locked_file\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  exampleLock:\n    fn::invoke:\n      function: filescom:getLock\n      arguments:\n        path: locked_file\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "description": "A Lock can be used by your custom-developed applications to implement file locking and concurrency features. These locks are advisory, meaning that while a lock can be created, it does not prevent other API requests from being processed concurrently.  You are responsible for checking locks prior to accessing a file.\n\nThe lock feature is designed to emulate the locking functionality provided by WebDAV. For a deeper understanding of how the lock mechanism works, refer to the WebDAV specification, which outlines how these endpoints function.\n\nFiles.com's WebDAV offering and desktop app leverage this locking API to manage concurrent file operations, ensuring consistency when multiple users or systems interact with the same files.  It is not used within the Files.com web interface.\n\nListing locks requires Write permission at the requested path. The caller's own locks are returned in full. With include_children, another user's lock below the requested path is returned only when the caller has List permission on the locked path itself, so a Permission Fence or a non-recursive permission on the parent folder keeps locks on its subfolders private. Without List permission on the requested path, other users' locks on that path and its parent folders are returned with a blank token and no owner, user_id, or username, and their locks below it are omitted. Lock-conflict errors include the conflicting lock's token only when the caller has List permission on the requested path and, for a lock below it, on the locked path.\n\nThe optional owner parameter is a descriptive label, not the lock creator or a grant of permission. It can be set when creating a lock; refreshing a lock or replacing its token preserves it.\n\nTo refresh only an existing lock or replace its token, send expected_token, token, and timeout to the create endpoint. Set token to\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eto refresh, or to a different value to replace. The expected token must identify an existing, unexpired lock on that path, and the caller must have permission to modify it. The token check and update happen together; invalid replacement values leave the stored lock unchanged.\n\nA missing, expired, or mismatched expected token returns processing-failure/resource-locked with data.lock_token containing an active token on that path, or an empty string when none exists or the caller lacks List permission. Omitting\u003cspan pulumi-lang-nodejs=\" expectedToken \" pulumi-lang-dotnet=\" ExpectedToken \" pulumi-lang-go=\" expectedToken \" pulumi-lang-python=\" expected_token \" pulumi-lang-yaml=\" expectedToken \" pulumi-lang-java=\" expectedToken \" pulumi-lang-hcl=\" expected_token \"\u003e expectedToken \u003c/span\u003eretains the existing acquire-or-refresh behavior. Shared locks retain their existing semantics.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as filescom from \"pulumi-filescom\";\n\nconst exampleLock = filescom.getLock({\n    path: \"locked_file\",\n});\n```\n```python\nimport pulumi\nimport pulumi_filescom as filescom\n\nexample_lock = filescom.get_lock(path=\"locked_file\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Filescom = Jschady.Filescom;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var exampleLock = Filescom.GetLock.Invoke(new()\n    {\n        Path = \"locked_file\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/jschady/pulumi-filescom/sdk/go/filescom\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filescom.GetLock(ctx, \u0026filescom.LookupLockArgs{\n\t\t\tPath: \"locked_file\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    filescom = {\n      source = \"pulumi/filescom\"\n    }\n  }\n}\n\ndata \"filescom_lock\" \"exampleLock\" {\n  path = \"locked_file\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.filescom.FilescomFunctions;\nimport com.pulumi.filescom.inputs.GetLockArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var exampleLock = FilescomFunctions.getLock(GetLockArgs.builder()\n            .path(\"locked_file\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  exampleLock:\n    fn::invoke:\n      function: filescom:getLock\n      arguments:\n        path: locked_file\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
                 "description": "A collection of arguments for invoking getLock.\n",
                 "properties": {
@@ -35803,7 +35791,7 @@
                         "type": "string"
                     },
                     "remoteServerCredentialId": {
-                        "description": "ID of Remote Server Credential, if applicable.\n",
+                        "description": "ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.\n",
                         "type": "integer"
                     },
                     "s3AssumeRoleArn": {
@@ -36784,7 +36772,7 @@
                         "type": "string"
                     },
                     "destinationUrl": {
-                        "description": "Destination Url\n",
+                        "description": "Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.\n",
                         "type": "string"
                     },
                     "emailEntriesSent": {
@@ -38317,19 +38305,19 @@
                         "type": "string"
                     },
                     "ldapHost": {
-                        "description": "LDAP host\n",
+                        "description": "LDAP host. Changing this to a new host clears the saved LDAP password unless\u003cspan pulumi-lang-nodejs=\" ldapPassword \" pulumi-lang-dotnet=\" LdapPassword \" pulumi-lang-go=\" ldapPassword \" pulumi-lang-python=\" ldap_password \" pulumi-lang-yaml=\" ldapPassword \" pulumi-lang-java=\" ldapPassword \" pulumi-lang-hcl=\" ldap_password \"\u003e ldapPassword \u003c/span\u003eis provided with the change.\n",
                         "type": "string"
                     },
                     "ldapHost2": {
-                        "description": "LDAP backup host\n",
+                        "description": "LDAP backup host. Changing this to a new host clears the saved LDAP password unless\u003cspan pulumi-lang-nodejs=\" ldapPassword \" pulumi-lang-dotnet=\" LdapPassword \" pulumi-lang-go=\" ldapPassword \" pulumi-lang-python=\" ldap_password \" pulumi-lang-yaml=\" ldapPassword \" pulumi-lang-java=\" ldapPassword \" pulumi-lang-hcl=\" ldap_password \"\u003e ldapPassword \u003c/span\u003eis provided with the change.\n",
                         "type": "string"
                     },
                     "ldapHost3": {
-                        "description": "LDAP backup host\n",
+                        "description": "LDAP backup host. Changing this to a new host clears the saved LDAP password unless\u003cspan pulumi-lang-nodejs=\" ldapPassword \" pulumi-lang-dotnet=\" LdapPassword \" pulumi-lang-go=\" ldapPassword \" pulumi-lang-python=\" ldap_password \" pulumi-lang-yaml=\" ldapPassword \" pulumi-lang-java=\" ldapPassword \" pulumi-lang-hcl=\" ldap_password \"\u003e ldapPassword \u003c/span\u003eis provided with the change.\n",
                         "type": "string"
                     },
                     "ldapPort": {
-                        "description": "LDAP port\n",
+                        "description": "LDAP port. Changing this clears the saved LDAP password unless\u003cspan pulumi-lang-nodejs=\" ldapPassword \" pulumi-lang-dotnet=\" LdapPassword \" pulumi-lang-go=\" ldapPassword \" pulumi-lang-python=\" ldap_password \" pulumi-lang-yaml=\" ldapPassword \" pulumi-lang-java=\" ldapPassword \" pulumi-lang-hcl=\" ldap_password \"\u003e ldapPassword \u003c/span\u003eis provided with the change.\n",
                         "type": "integer"
                     },
                     "ldapProvisioningEnabled": {

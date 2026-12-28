@@ -579,7 +579,7 @@ namespace Jschady.Filescom
         public Output<string> RemoteHomePath { get; private set; } = null!;
 
         /// <summary>
-        /// ID of Remote Server Credential, if applicable.
+        /// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         /// </summary>
         [Output("remoteServerCredentialId")]
         public Output<int> RemoteServerCredentialId { get; private set; } = null!;
@@ -1379,7 +1379,7 @@ namespace Jschady.Filescom
         }
 
         /// <summary>
-        /// ID of Remote Server Credential, if applicable.
+        /// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         /// </summary>
         [Input("remoteServerCredentialId")]
         public Input<int>? RemoteServerCredentialId { get; set; }
@@ -2235,7 +2235,7 @@ namespace Jschady.Filescom
         public Input<string>? RemoteHomePath { get; set; }
 
         /// <summary>
-        /// ID of Remote Server Credential, if applicable.
+        /// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         /// </summary>
         [Input("remoteServerCredentialId")]
         public Input<int>? RemoteServerCredentialId { get; set; }

@@ -156,7 +156,6 @@ class _As2StationState:
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
-                 private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
                  public_certificate: pulumi.Input[Optional[_builtins.str]] = None,
                  public_certificate_issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  public_certificate_md5: pulumi.Input[Optional[_builtins.str]] = None,
@@ -181,7 +180,6 @@ class _As2StationState:
         :param pulumi.Input[_builtins.str] private_key_md5: MD5 hash of private key used for message security.
         :param pulumi.Input[_builtins.str] private_key_password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for the PEM-encoded private key.
-        :param pulumi.Input[_builtins.str] private_key_password_md5: MD5 hash of private key password used for message security.
         :param pulumi.Input[_builtins.str] public_certificate: Public certificate used for message security.
         :param pulumi.Input[_builtins.str] public_certificate_issuer: Issuer of public certificate used for message security.
         :param pulumi.Input[_builtins.str] public_certificate_md5: MD5 hash of public certificate used for message security.
@@ -208,8 +206,6 @@ class _As2StationState:
             pulumi.set(__self__, "private_key_md5", private_key_md5)
         if private_key_password is not None:
             pulumi.set(__self__, "private_key_password", private_key_password)
-        if private_key_password_md5 is not None:
-            pulumi.set(__self__, "private_key_password_md5", private_key_password_md5)
         if public_certificate is not None:
             pulumi.set(__self__, "public_certificate", public_certificate)
         if public_certificate_issuer is not None:
@@ -328,18 +324,6 @@ class _As2StationState:
     @private_key_password.setter
     def private_key_password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_key_password", value)
-
-    @_builtins.property
-    @pulumi.getter(name="privateKeyPasswordMd5")
-    def private_key_password_md5(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        MD5 hash of private key password used for message security.
-        """
-        return pulumi.get(self, "private_key_password_md5")
-
-    @private_key_password_md5.setter
-    def private_key_password_md5(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "private_key_password_md5", value)
 
     @_builtins.property
     @pulumi.getter(name="publicCertificate")
@@ -581,7 +565,6 @@ class As2Station(pulumi.CustomResource):
             __props__.__dict__["domain"] = None
             __props__.__dict__["hex_public_certificate_serial"] = None
             __props__.__dict__["private_key_md5"] = None
-            __props__.__dict__["private_key_password_md5"] = None
             __props__.__dict__["public_certificate_issuer"] = None
             __props__.__dict__["public_certificate_md5"] = None
             __props__.__dict__["public_certificate_not_after"] = None
@@ -609,7 +592,6 @@ class As2Station(pulumi.CustomResource):
             private_key: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
-            private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
             public_certificate: pulumi.Input[Optional[_builtins.str]] = None,
             public_certificate_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             public_certificate_md5: pulumi.Input[Optional[_builtins.str]] = None,
@@ -638,7 +620,6 @@ class As2Station(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_key_md5: MD5 hash of private key used for message security.
         :param pulumi.Input[_builtins.str] private_key_password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Password for the PEM-encoded private key.
-        :param pulumi.Input[_builtins.str] private_key_password_md5: MD5 hash of private key password used for message security.
         :param pulumi.Input[_builtins.str] public_certificate: Public certificate used for message security.
         :param pulumi.Input[_builtins.str] public_certificate_issuer: Issuer of public certificate used for message security.
         :param pulumi.Input[_builtins.str] public_certificate_md5: MD5 hash of public certificate used for message security.
@@ -661,7 +642,6 @@ class As2Station(pulumi.CustomResource):
         __props__.__dict__["private_key"] = private_key
         __props__.__dict__["private_key_md5"] = private_key_md5
         __props__.__dict__["private_key_password"] = private_key_password
-        __props__.__dict__["private_key_password_md5"] = private_key_password_md5
         __props__.__dict__["public_certificate"] = public_certificate
         __props__.__dict__["public_certificate_issuer"] = public_certificate_issuer
         __props__.__dict__["public_certificate_md5"] = public_certificate_md5
@@ -684,7 +664,6 @@ class As2Station(pulumi.CustomResource):
             private_key: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
-            private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
             public_certificate: pulumi.Input[Optional[_builtins.str]] = None,
             public_certificate_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             public_certificate_md5: pulumi.Input[Optional[_builtins.str]] = None,
@@ -703,7 +682,6 @@ class As2Station(pulumi.CustomResource):
         __props__["privateKey"] = private_key
         __props__["privateKeyMd5"] = private_key_md5
         __props__["privateKeyPassword"] = private_key_password
-        __props__["privateKeyPasswordMd5"] = private_key_password_md5
         __props__["publicCertificate"] = public_certificate
         __props__["publicCertificateIssuer"] = public_certificate_issuer
         __props__["publicCertificateMd5"] = public_certificate_md5
@@ -782,14 +760,6 @@ class As2Station(pulumi.CustomResource):
         Password for the PEM-encoded private key.
         """
         return pulumi.get(self, "private_key_password")
-
-    @_builtins.property
-    @pulumi.getter(name="privateKeyPasswordMd5")
-    def private_key_password_md5(self) -> pulumi.Output[_builtins.str]:
-        """
-        MD5 hash of private key password used for message security.
-        """
-        return pulumi.get(self, "private_key_password_md5")
 
     @_builtins.property
     @pulumi.getter(name="publicCertificate")

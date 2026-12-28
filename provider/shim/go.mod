@@ -3,12 +3,12 @@ module github.com/Files-com/terraform-provider-files/shim
 go 1.27.5
 
 require (
-	github.com/Files-com/terraform-provider-files v1.0.28
+	github.com/Files-com/terraform-provider-files v1.0.38
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 )
 
 require (
-	github.com/Files-com/files-sdk-go/v3 v3.3.430 // indirect
+	github.com/Files-com/files-sdk-go/v3 v3.3.436 // indirect
 	github.com/appscode/go-querystring v0.0.0-20170504095604-0126cfb3f1dc // indirect
 	github.com/chilts/sid v0.0.0-20190607042430-660e94789ec9 // indirect
 	github.com/fatih/color v1.18.0 // indirect

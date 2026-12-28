@@ -207,7 +207,7 @@ type LookupRemoteServerResult struct {
 	Port int `pulumi:"port"`
 	// Initial home folder on remote server
 	RemoteHomePath string `pulumi:"remoteHomePath"`
-	// ID of Remote Server Credential, if applicable.
+	// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 	RemoteServerCredentialId int `pulumi:"remoteServerCredentialId"`
 	// AWS IAM Role ARN for AssumeRole authentication.
 	S3AssumeRoleArn string `pulumi:"s3AssumeRoleArn"`
@@ -564,7 +564,7 @@ func (o LookupRemoteServerResultOutput) RemoteHomePath() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) string { return v.RemoteHomePath }).(pulumi.StringOutput)
 }
 
-// ID of Remote Server Credential, if applicable.
+// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 func (o LookupRemoteServerResultOutput) RemoteServerCredentialId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupRemoteServerResult) int { return v.RemoteServerCredentialId }).(pulumi.IntOutput)
 }

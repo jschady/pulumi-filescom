@@ -78,8 +78,6 @@ type LookupGpgKeyResult struct {
 	PartnerName string `pulumi:"partnerName"`
 	// MD5 hash of the GPG private key.
 	PrivateKeyMd5 string `pulumi:"privateKeyMd5"`
-	// GPG private key password. Only required for password protected keys.
-	PrivateKeyPasswordMd5 string `pulumi:"privateKeyPasswordMd5"`
 	// MD5 hash of the GPG public key
 	PublicKeyMd5 string `pulumi:"publicKeyMd5"`
 	// Key generation status. Only returned for generated keys.
@@ -160,11 +158,6 @@ func (o LookupGpgKeyResultOutput) PartnerName() pulumi.StringOutput {
 // MD5 hash of the GPG private key.
 func (o LookupGpgKeyResultOutput) PrivateKeyMd5() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGpgKeyResult) string { return v.PrivateKeyMd5 }).(pulumi.StringOutput)
-}
-
-// GPG private key password. Only required for password protected keys.
-func (o LookupGpgKeyResultOutput) PrivateKeyPasswordMd5() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupGpgKeyResult) string { return v.PrivateKeyPasswordMd5 }).(pulumi.StringOutput)
 }
 
 // MD5 hash of the GPG public key

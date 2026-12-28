@@ -418,10 +418,6 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string PrivateKeyMd5;
         /// <summary>
-        /// GPG private key password. Only required for password protected keys.
-        /// </summary>
-        public readonly string PrivateKeyPasswordMd5;
-        /// <summary>
         /// MD5 hash of the GPG public key
         /// </summary>
         public readonly string PublicKeyMd5;
@@ -460,8 +456,6 @@ namespace Jschady.Filescom
 
             string privateKeyMd5,
 
-            string privateKeyPasswordMd5,
-
             string publicKeyMd5,
 
             string status,
@@ -480,7 +474,6 @@ namespace Jschady.Filescom
             PartnerId = partnerId;
             PartnerName = partnerName;
             PrivateKeyMd5 = privateKeyMd5;
-            PrivateKeyPasswordMd5 = privateKeyPasswordMd5;
             PublicKeyMd5 = publicKeyMd5;
             Status = status;
             StatusMessage = statusMessage;

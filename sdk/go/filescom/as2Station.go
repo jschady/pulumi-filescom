@@ -75,8 +75,6 @@ type As2Station struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Password for the PEM-encoded private key.
 	PrivateKeyPassword pulumi.StringPtrOutput `pulumi:"privateKeyPassword"`
-	// MD5 hash of private key password used for message security.
-	PrivateKeyPasswordMd5 pulumi.StringOutput `pulumi:"privateKeyPasswordMd5"`
 	// Public certificate used for message security.
 	PublicCertificate pulumi.StringOutput `pulumi:"publicCertificate"`
 	// Issuer of public certificate used for message security.
@@ -166,8 +164,6 @@ type as2StationState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Password for the PEM-encoded private key.
 	PrivateKeyPassword *string `pulumi:"privateKeyPassword"`
-	// MD5 hash of private key password used for message security.
-	PrivateKeyPasswordMd5 *string `pulumi:"privateKeyPasswordMd5"`
 	// Public certificate used for message security.
 	PublicCertificate *string `pulumi:"publicCertificate"`
 	// Issuer of public certificate used for message security.
@@ -209,8 +205,6 @@ type As2StationState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Password for the PEM-encoded private key.
 	PrivateKeyPassword pulumi.StringPtrInput
-	// MD5 hash of private key password used for message security.
-	PrivateKeyPasswordMd5 pulumi.StringPtrInput
 	// Public certificate used for message security.
 	PublicCertificate pulumi.StringPtrInput
 	// Issuer of public certificate used for message security.
@@ -413,11 +407,6 @@ func (o As2StationOutput) PrivateKeyMd5() pulumi.StringOutput {
 // Password for the PEM-encoded private key.
 func (o As2StationOutput) PrivateKeyPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *As2Station) pulumi.StringPtrOutput { return v.PrivateKeyPassword }).(pulumi.StringPtrOutput)
-}
-
-// MD5 hash of private key password used for message security.
-func (o As2StationOutput) PrivateKeyPasswordMd5() pulumi.StringOutput {
-	return o.ApplyT(func(v *As2Station) pulumi.StringOutput { return v.PrivateKeyPasswordMd5 }).(pulumi.StringOutput)
 }
 
 // Public certificate used for message security.

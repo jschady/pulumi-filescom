@@ -1,7 +1,7 @@
-github.com/Files-com/files-sdk-go/v3 v3.3.430 h1:csO7W9VetRwmhVIyHFH2thE7eEYIuOLf6nrpL+bTwHs=
-github.com/Files-com/files-sdk-go/v3 v3.3.430/go.mod h1:xL4MoA1RQCSTRaM8k5JsHtECXtCWo8tPpBrpBrDmaOU=
-github.com/Files-com/terraform-provider-files v1.0.28 h1:w19KuzDISdJ1JzmAYmBovs+eWC3A0HSmV6dfmwlJLo4=
-github.com/Files-com/terraform-provider-files v1.0.28/go.mod h1:KdC+FstgGZ8LJ77ltmmvv2odjCRyOFPZRfB1tVNc+HA=
+github.com/Files-com/files-sdk-go/v3 v3.3.436 h1:Qq9jXTShnnmVZ7r6ZD39IIbhjhZBfl3J+UEN0QpPpiQ=
+github.com/Files-com/files-sdk-go/v3 v3.3.436/go.mod h1:xL4MoA1RQCSTRaM8k5JsHtECXtCWo8tPpBrpBrDmaOU=
+github.com/Files-com/terraform-provider-files v1.0.38 h1:MNkrfqF/CMQLB6Mrl+1uXpqceb7aQ7pmEnBEPY2Fnp0=
+github.com/Files-com/terraform-provider-files v1.0.38/go.mod h1:diB07Ljeyj9u7xvGeA0FrIogs5vgtQ/kJwTJXnRHzfc=
 github.com/ProtonMail/go-crypto v1.4.1 h1:9RfcZHqEQUvP8RzecWEUafnZVtEvrBVL9BiF67IQOfM=
 github.com/ProtonMail/go-crypto v1.4.1/go.mod h1:e1OaTyu5SYVrO9gKOEhTc+5UcXtTUa+P3uLudwcgPqo=
 github.com/agext/levenshtein v1.2.3 h1:YB2fHEn0UJagG8T1rrWknE3ZQzWM06O8AMAatNn7lmo=

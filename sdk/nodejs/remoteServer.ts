@@ -466,7 +466,7 @@ export class RemoteServer extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly remoteHomePath: pulumi.Output<string>;
     /**
-     * ID of Remote Server Credential, if applicable.
+     * ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
      */
     declare public readonly remoteServerCredentialId: pulumi.Output<number>;
     /**
@@ -1140,7 +1140,7 @@ export interface RemoteServerState {
      */
     remoteHomePath?: pulumi.Input<string | undefined>;
     /**
-     * ID of Remote Server Credential, if applicable.
+     * ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
      */
     remoteServerCredentialId?: pulumi.Input<number | undefined>;
     /**
@@ -1532,7 +1532,7 @@ export interface RemoteServerArgs {
      */
     privateKeyPassphrase?: pulumi.Input<string | undefined>;
     /**
-     * ID of Remote Server Credential, if applicable.
+     * ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
      */
     remoteServerCredentialId?: pulumi.Input<number | undefined>;
     /**

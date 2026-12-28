@@ -419,19 +419,19 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string LdapDomain;
         /// <summary>
-        /// LDAP host
+        /// LDAP host. Changing this to a new host clears the saved LDAP password unless&lt;span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "&gt; ldapPassword &lt;/span&gt;is provided with the change.
         /// </summary>
         public readonly string LdapHost;
         /// <summary>
-        /// LDAP backup host
+        /// LDAP backup host. Changing this to a new host clears the saved LDAP password unless&lt;span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "&gt; ldapPassword &lt;/span&gt;is provided with the change.
         /// </summary>
         public readonly string LdapHost2;
         /// <summary>
-        /// LDAP backup host
+        /// LDAP backup host. Changing this to a new host clears the saved LDAP password unless&lt;span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "&gt; ldapPassword &lt;/span&gt;is provided with the change.
         /// </summary>
         public readonly string LdapHost3;
         /// <summary>
-        /// LDAP port
+        /// LDAP port. Changing this clears the saved LDAP password unless&lt;span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "&gt; ldapPassword &lt;/span&gt;is provided with the change.
         /// </summary>
         public readonly int LdapPort;
         /// <summary>

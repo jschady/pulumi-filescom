@@ -444,7 +444,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string DestinationType;
         /// <summary>
-        /// Destination Url
+        /// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         /// </summary>
         public readonly string DestinationUrl;
         /// <summary>

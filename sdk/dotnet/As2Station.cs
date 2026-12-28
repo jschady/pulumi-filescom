@@ -101,12 +101,6 @@ namespace Jschady.Filescom
         public Output<string?> PrivateKeyPassword { get; private set; } = null!;
 
         /// <summary>
-        /// MD5 hash of private key password used for message security.
-        /// </summary>
-        [Output("privateKeyPasswordMd5")]
-        public Output<string> PrivateKeyPasswordMd5 { get; private set; } = null!;
-
-        /// <summary>
         /// Public certificate used for message security.
         /// </summary>
         [Output("publicCertificate")]
@@ -399,12 +393,6 @@ namespace Jschady.Filescom
                 _privateKeyPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
-
-        /// <summary>
-        /// MD5 hash of private key password used for message security.
-        /// </summary>
-        [Input("privateKeyPasswordMd5")]
-        public Input<string>? PrivateKeyPasswordMd5 { get; set; }
 
         /// <summary>
         /// Public certificate used for message security.

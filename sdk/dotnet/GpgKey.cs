@@ -150,12 +150,6 @@ namespace Jschady.Filescom
         public Output<string?> PrivateKeyPassword { get; private set; } = null!;
 
         /// <summary>
-        /// GPG private key password. Only required for password protected keys.
-        /// </summary>
-        [Output("privateKeyPasswordMd5")]
-        public Output<string> PrivateKeyPasswordMd5 { get; private set; } = null!;
-
-        /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         /// The GPG public key
         /// </summary>
@@ -589,12 +583,6 @@ namespace Jschady.Filescom
                 _privateKeyPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
-
-        /// <summary>
-        /// GPG private key password. Only required for password protected keys.
-        /// </summary>
-        [Input("privateKeyPasswordMd5")]
-        public Input<string>? PrivateKeyPasswordMd5 { get; set; }
 
         [Input("publicKey")]
         private Input<string>? _publicKey;

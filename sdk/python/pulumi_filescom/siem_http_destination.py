@@ -70,7 +70,7 @@ class SiemHttpDestinationArgs:
                Applicable only for destination type: crowdstrike. Authentication token provided by Crowdstrike.
         :param pulumi.Input[_builtins.str] datadog_api_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Applicable only for destination type: datadog. API key provided by Datadog.
-        :param pulumi.Input[_builtins.str] destination_url: Destination Url
+        :param pulumi.Input[_builtins.str] destination_url: Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         :param pulumi.Input[_builtins.bool] email_send_enabled: Whether or not sending is enabled for email logs.
         :param pulumi.Input[_builtins.bool] exavault_api_request_send_enabled: Whether or not sending is enabled for<span pulumi-lang-nodejs=" exavaultApiRequest " pulumi-lang-dotnet=" ExavaultApiRequest " pulumi-lang-go=" exavaultApiRequest " pulumi-lang-python=" exavault_api_request " pulumi-lang-yaml=" exavaultApiRequest " pulumi-lang-java=" exavaultApiRequest " pulumi-lang-hcl=" exavault_api_request "> exavaultApiRequest </span>logs.
         :param pulumi.Input[_builtins.str] file_destination_path: Applicable only for destination type: file. Destination folder path on Files.com.
@@ -313,7 +313,7 @@ class SiemHttpDestinationArgs:
     @pulumi.getter(name="destinationUrl")
     def destination_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination Url
+        Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         """
         return pulumi.get(self, "destination_url")
 
@@ -655,7 +655,7 @@ class _SiemHttpDestinationState:
                Applicable only for destination type: datadog. API key provided by Datadog.
         :param pulumi.Input[_builtins.str] datadog_api_key_masked: Applicable only for destination type: datadog. API key provided by Datadog.
         :param pulumi.Input[_builtins.str] destination_type: Destination Type
-        :param pulumi.Input[_builtins.str] destination_url: Destination Url
+        :param pulumi.Input[_builtins.str] destination_url: Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         :param pulumi.Input[_builtins.int] email_entries_sent: Number of log entries sent for the lifetime of this destination.
         :param pulumi.Input[_builtins.bool] email_send_enabled: Whether or not sending is enabled for email logs.
         :param pulumi.Input[_builtins.int] exavault_api_request_entries_sent: Number of log entries sent for the lifetime of this destination.
@@ -1060,7 +1060,7 @@ class _SiemHttpDestinationState:
     @pulumi.getter(name="destinationUrl")
     def destination_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination Url
+        Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         """
         return pulumi.get(self, "destination_url")
 
@@ -1677,7 +1677,7 @@ class SiemHttpDestination(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] datadog_api_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Applicable only for destination type: datadog. API key provided by Datadog.
         :param pulumi.Input[_builtins.str] destination_type: Destination Type
-        :param pulumi.Input[_builtins.str] destination_url: Destination Url
+        :param pulumi.Input[_builtins.str] destination_url: Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         :param pulumi.Input[_builtins.bool] email_send_enabled: Whether or not sending is enabled for email logs.
         :param pulumi.Input[_builtins.bool] exavault_api_request_send_enabled: Whether or not sending is enabled for<span pulumi-lang-nodejs=" exavaultApiRequest " pulumi-lang-dotnet=" ExavaultApiRequest " pulumi-lang-go=" exavaultApiRequest " pulumi-lang-python=" exavault_api_request " pulumi-lang-yaml=" exavaultApiRequest " pulumi-lang-java=" exavaultApiRequest " pulumi-lang-hcl=" exavault_api_request "> exavaultApiRequest </span>logs.
         :param pulumi.Input[_builtins.str] file_destination_path: Applicable only for destination type: file. Destination folder path on Files.com.
@@ -1986,7 +1986,7 @@ class SiemHttpDestination(pulumi.CustomResource):
                Applicable only for destination type: datadog. API key provided by Datadog.
         :param pulumi.Input[_builtins.str] datadog_api_key_masked: Applicable only for destination type: datadog. API key provided by Datadog.
         :param pulumi.Input[_builtins.str] destination_type: Destination Type
-        :param pulumi.Input[_builtins.str] destination_url: Destination Url
+        :param pulumi.Input[_builtins.str] destination_url: Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         :param pulumi.Input[_builtins.int] email_entries_sent: Number of log entries sent for the lifetime of this destination.
         :param pulumi.Input[_builtins.bool] email_send_enabled: Whether or not sending is enabled for email logs.
         :param pulumi.Input[_builtins.int] exavault_api_request_entries_sent: Number of log entries sent for the lifetime of this destination.
@@ -2387,7 +2387,7 @@ class SiemHttpDestination(pulumi.CustomResource):
     @pulumi.getter(name="destinationUrl")
     def destination_url(self) -> pulumi.Output[_builtins.str]:
         """
-        Destination Url
+        Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         """
         return pulumi.get(self, "destination_url")
 

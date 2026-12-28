@@ -715,7 +715,7 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string RemoteHomePath;
         /// <summary>
-        /// ID of Remote Server Credential, if applicable.
+        /// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         /// </summary>
         public readonly int RemoteServerCredentialId;
         /// <summary>

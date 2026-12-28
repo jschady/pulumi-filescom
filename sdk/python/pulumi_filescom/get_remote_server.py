@@ -705,7 +705,7 @@ class GetRemoteServerResult:
     @pulumi.getter(name="remoteServerCredentialId")
     def remote_server_credential_id(self) -> _builtins.int:
         """
-        ID of Remote Server Credential, if applicable.
+        ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         """
         return pulumi.get(self, "remote_server_credential_id")
 
