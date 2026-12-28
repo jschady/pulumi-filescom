@@ -81,19 +81,19 @@ export interface GetSsoStrategyResult {
      */
     readonly ldapDomain: string;
     /**
-     * LDAP host
+     * LDAP host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
      */
     readonly ldapHost: string;
     /**
-     * LDAP backup host
+     * LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
      */
     readonly ldapHost2: string;
     /**
-     * LDAP backup host
+     * LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
      */
     readonly ldapHost3: string;
     /**
-     * LDAP port
+     * LDAP port. Changing this clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
      */
     readonly ldapPort: number;
     /**

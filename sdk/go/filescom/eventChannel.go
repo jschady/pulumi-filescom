@@ -30,10 +30,10 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := filescom.NewEventChannel(ctx, "example_event_channel", &filescom.EventChannelArgs{
 //				Name:           pulumi.String("example"),
-//				WorkspaceId:    pulumi.Int(1),
 //				Description:    pulumi.String("example"),
 //				Enabled:        pulumi.Bool(true),
 //				DefaultChannel: pulumi.Bool(true),
+//				WorkspaceId:    pulumi.Int(1),
 //			})
 //			if err != nil {
 //				return err

@@ -55,6 +55,9 @@ namespace Jschady.Filescom.Inputs
         [Input("overwriteFiles")]
         public Input<bool>? OverwriteFiles { get; set; }
 
+        [Input("renameOnConflict")]
+        public Input<bool>? RenameOnConflict { get; set; }
+
         public AutomationDefinitionNodeMoveFileConfigArgs()
         {
         }

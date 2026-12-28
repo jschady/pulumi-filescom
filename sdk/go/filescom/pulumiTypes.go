@@ -13724,8 +13724,9 @@ type AutomationDefinitionNodeMoveFileConfig struct {
 	FlattenDestinationStructure *bool    `pulumi:"flattenDestinationStructure"`
 	IgnoreLockedFolders         *bool    `pulumi:"ignoreLockedFolders"`
 	// Error handlers. Each item selects an error pattern and whether to continue or propagate it.
-	OnErrors       []AutomationDefinitionNodeMoveFileConfigOnError `pulumi:"onErrors"`
-	OverwriteFiles *bool                                           `pulumi:"overwriteFiles"`
+	OnErrors         []AutomationDefinitionNodeMoveFileConfigOnError `pulumi:"onErrors"`
+	OverwriteFiles   *bool                                           `pulumi:"overwriteFiles"`
+	RenameOnConflict *bool                                           `pulumi:"renameOnConflict"`
 }
 
 // AutomationDefinitionNodeMoveFileConfigInput is an input type that accepts AutomationDefinitionNodeMoveFileConfigArgs and AutomationDefinitionNodeMoveFileConfigOutput values.
@@ -13748,8 +13749,9 @@ type AutomationDefinitionNodeMoveFileConfigArgs struct {
 	FlattenDestinationStructure pulumi.BoolPtrInput     `pulumi:"flattenDestinationStructure"`
 	IgnoreLockedFolders         pulumi.BoolPtrInput     `pulumi:"ignoreLockedFolders"`
 	// Error handlers. Each item selects an error pattern and whether to continue or propagate it.
-	OnErrors       AutomationDefinitionNodeMoveFileConfigOnErrorArrayInput `pulumi:"onErrors"`
-	OverwriteFiles pulumi.BoolPtrInput                                     `pulumi:"overwriteFiles"`
+	OnErrors         AutomationDefinitionNodeMoveFileConfigOnErrorArrayInput `pulumi:"onErrors"`
+	OverwriteFiles   pulumi.BoolPtrInput                                     `pulumi:"overwriteFiles"`
+	RenameOnConflict pulumi.BoolPtrInput                                     `pulumi:"renameOnConflict"`
 }
 
 func (AutomationDefinitionNodeMoveFileConfigArgs) ElementType() reflect.Type {
@@ -13865,6 +13867,10 @@ func (o AutomationDefinitionNodeMoveFileConfigOutput) OverwriteFiles() pulumi.Bo
 	return o.ApplyT(func(v AutomationDefinitionNodeMoveFileConfig) *bool { return v.OverwriteFiles }).(pulumi.BoolPtrOutput)
 }
 
+func (o AutomationDefinitionNodeMoveFileConfigOutput) RenameOnConflict() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutomationDefinitionNodeMoveFileConfig) *bool { return v.RenameOnConflict }).(pulumi.BoolPtrOutput)
+}
+
 type AutomationDefinitionNodeMoveFileConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (AutomationDefinitionNodeMoveFileConfigPtrOutput) ElementType() reflect.Type {
@@ -13960,6 +13966,15 @@ func (o AutomationDefinitionNodeMoveFileConfigPtrOutput) OverwriteFiles() pulumi
 			return nil
 		}
 		return v.OverwriteFiles
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o AutomationDefinitionNodeMoveFileConfigPtrOutput) RenameOnConflict() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutomationDefinitionNodeMoveFileConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RenameOnConflict
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -33369,8 +33384,9 @@ type GetAutomationDefinitionNodeMoveFileConfig struct {
 	FlattenDestinationStructure bool     `pulumi:"flattenDestinationStructure"`
 	IgnoreLockedFolders         bool     `pulumi:"ignoreLockedFolders"`
 	// Error handlers. Each item selects an error pattern and whether to continue or propagate it.
-	OnErrors       []GetAutomationDefinitionNodeMoveFileConfigOnError `pulumi:"onErrors"`
-	OverwriteFiles bool                                               `pulumi:"overwriteFiles"`
+	OnErrors         []GetAutomationDefinitionNodeMoveFileConfigOnError `pulumi:"onErrors"`
+	OverwriteFiles   bool                                               `pulumi:"overwriteFiles"`
+	RenameOnConflict bool                                               `pulumi:"renameOnConflict"`
 }
 
 // GetAutomationDefinitionNodeMoveFileConfigInput is an input type that accepts GetAutomationDefinitionNodeMoveFileConfigArgs and GetAutomationDefinitionNodeMoveFileConfigOutput values.
@@ -33393,8 +33409,9 @@ type GetAutomationDefinitionNodeMoveFileConfigArgs struct {
 	FlattenDestinationStructure pulumi.BoolInput        `pulumi:"flattenDestinationStructure"`
 	IgnoreLockedFolders         pulumi.BoolInput        `pulumi:"ignoreLockedFolders"`
 	// Error handlers. Each item selects an error pattern and whether to continue or propagate it.
-	OnErrors       GetAutomationDefinitionNodeMoveFileConfigOnErrorArrayInput `pulumi:"onErrors"`
-	OverwriteFiles pulumi.BoolInput                                           `pulumi:"overwriteFiles"`
+	OnErrors         GetAutomationDefinitionNodeMoveFileConfigOnErrorArrayInput `pulumi:"onErrors"`
+	OverwriteFiles   pulumi.BoolInput                                           `pulumi:"overwriteFiles"`
+	RenameOnConflict pulumi.BoolInput                                           `pulumi:"renameOnConflict"`
 }
 
 func (GetAutomationDefinitionNodeMoveFileConfigArgs) ElementType() reflect.Type {
@@ -33457,6 +33474,10 @@ func (o GetAutomationDefinitionNodeMoveFileConfigOutput) OnErrors() GetAutomatio
 
 func (o GetAutomationDefinitionNodeMoveFileConfigOutput) OverwriteFiles() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAutomationDefinitionNodeMoveFileConfig) bool { return v.OverwriteFiles }).(pulumi.BoolOutput)
+}
+
+func (o GetAutomationDefinitionNodeMoveFileConfigOutput) RenameOnConflict() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutomationDefinitionNodeMoveFileConfig) bool { return v.RenameOnConflict }).(pulumi.BoolOutput)
 }
 
 type GetAutomationDefinitionNodeMoveFileConfigOnError struct {
@@ -46059,8 +46080,9 @@ type GetAutomationVersionDefinitionNodeMoveFileConfig struct {
 	FlattenDestinationStructure bool     `pulumi:"flattenDestinationStructure"`
 	IgnoreLockedFolders         bool     `pulumi:"ignoreLockedFolders"`
 	// Error handlers. Each item selects an error pattern and whether to continue or propagate it.
-	OnErrors       []GetAutomationVersionDefinitionNodeMoveFileConfigOnError `pulumi:"onErrors"`
-	OverwriteFiles bool                                                      `pulumi:"overwriteFiles"`
+	OnErrors         []GetAutomationVersionDefinitionNodeMoveFileConfigOnError `pulumi:"onErrors"`
+	OverwriteFiles   bool                                                      `pulumi:"overwriteFiles"`
+	RenameOnConflict bool                                                      `pulumi:"renameOnConflict"`
 }
 
 // GetAutomationVersionDefinitionNodeMoveFileConfigInput is an input type that accepts GetAutomationVersionDefinitionNodeMoveFileConfigArgs and GetAutomationVersionDefinitionNodeMoveFileConfigOutput values.
@@ -46083,8 +46105,9 @@ type GetAutomationVersionDefinitionNodeMoveFileConfigArgs struct {
 	FlattenDestinationStructure pulumi.BoolInput        `pulumi:"flattenDestinationStructure"`
 	IgnoreLockedFolders         pulumi.BoolInput        `pulumi:"ignoreLockedFolders"`
 	// Error handlers. Each item selects an error pattern and whether to continue or propagate it.
-	OnErrors       GetAutomationVersionDefinitionNodeMoveFileConfigOnErrorArrayInput `pulumi:"onErrors"`
-	OverwriteFiles pulumi.BoolInput                                                  `pulumi:"overwriteFiles"`
+	OnErrors         GetAutomationVersionDefinitionNodeMoveFileConfigOnErrorArrayInput `pulumi:"onErrors"`
+	OverwriteFiles   pulumi.BoolInput                                                  `pulumi:"overwriteFiles"`
+	RenameOnConflict pulumi.BoolInput                                                  `pulumi:"renameOnConflict"`
 }
 
 func (GetAutomationVersionDefinitionNodeMoveFileConfigArgs) ElementType() reflect.Type {
@@ -46147,6 +46170,10 @@ func (o GetAutomationVersionDefinitionNodeMoveFileConfigOutput) OnErrors() GetAu
 
 func (o GetAutomationVersionDefinitionNodeMoveFileConfigOutput) OverwriteFiles() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAutomationVersionDefinitionNodeMoveFileConfig) bool { return v.OverwriteFiles }).(pulumi.BoolOutput)
+}
+
+func (o GetAutomationVersionDefinitionNodeMoveFileConfigOutput) RenameOnConflict() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutomationVersionDefinitionNodeMoveFileConfig) bool { return v.RenameOnConflict }).(pulumi.BoolOutput)
 }
 
 type GetAutomationVersionDefinitionNodeMoveFileConfigOnError struct {

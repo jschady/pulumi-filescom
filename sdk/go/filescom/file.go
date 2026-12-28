@@ -65,21 +65,21 @@ type File struct {
 	Crc32 pulumi.StringOutput `pulumi:"crc32"`
 	// File created date/time
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// ID of the API key that created the file/folder
+	// ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByApiKeyId pulumi.IntOutput `pulumi:"createdByApiKeyId"`
-	// ID of the AS2 Incoming Message that created the file/folder
+	// ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByAs2IncomingMessageId pulumi.IntOutput `pulumi:"createdByAs2IncomingMessageId"`
-	// ID of the Automation that created the file/folder
+	// ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByAutomationId pulumi.IntOutput `pulumi:"createdByAutomationId"`
-	// ID of the Bundle Registration that created the file/folder
+	// ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByBundleRegistrationId pulumi.IntOutput `pulumi:"createdByBundleRegistrationId"`
-	// User ID of the User who created the file/folder
+	// User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedById pulumi.IntOutput `pulumi:"createdById"`
-	// ID of the Inbox that created the file/folder
+	// ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByInboxId pulumi.IntOutput `pulumi:"createdByInboxId"`
-	// ID of the Remote Server that created the file/folder
+	// ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByRemoteServerId pulumi.IntOutput `pulumi:"createdByRemoteServerId"`
-	// ID of the Sync that created the file/folder
+	// ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedBySyncId pulumi.IntOutput `pulumi:"createdBySyncId"`
 	// Custom metadata map of keys and values. Limited to 32 keys, 256 characters per key and 1024 characters per value.
 	CustomMetadata pulumi.AnyOutput `pulumi:"customMetadata"`
@@ -91,17 +91,17 @@ type File struct {
 	DownloadUri pulumi.StringOutput `pulumi:"downloadUri"`
 	// Is this folder locked and unable to be modified?
 	IsLocked pulumi.BoolOutput `pulumi:"isLocked"`
-	// ID of the API key that last modified the file/folder
+	// ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByApiKeyId pulumi.IntOutput `pulumi:"lastModifiedByApiKeyId"`
-	// ID of the Automation that last modified the file/folder
+	// ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByAutomationId pulumi.IntOutput `pulumi:"lastModifiedByAutomationId"`
-	// ID of the Bundle Registration that last modified the file/folder
+	// ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByBundleRegistrationId pulumi.IntOutput `pulumi:"lastModifiedByBundleRegistrationId"`
-	// User ID of the User who last modified the file/folder
+	// User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedById pulumi.IntOutput `pulumi:"lastModifiedById"`
-	// ID of the Remote Server that last modified the file/folder
+	// ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByRemoteServerId pulumi.IntOutput `pulumi:"lastModifiedByRemoteServerId"`
-	// ID of the Sync that last modified the file/folder
+	// ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedBySyncId pulumi.IntOutput `pulumi:"lastModifiedBySyncId"`
 	// File MD5 checksum.
 	Md5 pulumi.StringOutput `pulumi:"md5"`
@@ -177,21 +177,21 @@ type fileState struct {
 	Crc32 *string `pulumi:"crc32"`
 	// File created date/time
 	CreatedAt *string `pulumi:"createdAt"`
-	// ID of the API key that created the file/folder
+	// ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByApiKeyId *int `pulumi:"createdByApiKeyId"`
-	// ID of the AS2 Incoming Message that created the file/folder
+	// ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByAs2IncomingMessageId *int `pulumi:"createdByAs2IncomingMessageId"`
-	// ID of the Automation that created the file/folder
+	// ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByAutomationId *int `pulumi:"createdByAutomationId"`
-	// ID of the Bundle Registration that created the file/folder
+	// ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByBundleRegistrationId *int `pulumi:"createdByBundleRegistrationId"`
-	// User ID of the User who created the file/folder
+	// User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedById *int `pulumi:"createdById"`
-	// ID of the Inbox that created the file/folder
+	// ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByInboxId *int `pulumi:"createdByInboxId"`
-	// ID of the Remote Server that created the file/folder
+	// ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByRemoteServerId *int `pulumi:"createdByRemoteServerId"`
-	// ID of the Sync that created the file/folder
+	// ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedBySyncId *int `pulumi:"createdBySyncId"`
 	// Custom metadata map of keys and values. Limited to 32 keys, 256 characters per key and 1024 characters per value.
 	CustomMetadata interface{} `pulumi:"customMetadata"`
@@ -203,17 +203,17 @@ type fileState struct {
 	DownloadUri *string `pulumi:"downloadUri"`
 	// Is this folder locked and unable to be modified?
 	IsLocked *bool `pulumi:"isLocked"`
-	// ID of the API key that last modified the file/folder
+	// ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByApiKeyId *int `pulumi:"lastModifiedByApiKeyId"`
-	// ID of the Automation that last modified the file/folder
+	// ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByAutomationId *int `pulumi:"lastModifiedByAutomationId"`
-	// ID of the Bundle Registration that last modified the file/folder
+	// ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByBundleRegistrationId *int `pulumi:"lastModifiedByBundleRegistrationId"`
-	// User ID of the User who last modified the file/folder
+	// User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedById *int `pulumi:"lastModifiedById"`
-	// ID of the Remote Server that last modified the file/folder
+	// ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByRemoteServerId *int `pulumi:"lastModifiedByRemoteServerId"`
-	// ID of the Sync that last modified the file/folder
+	// ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedBySyncId *int `pulumi:"lastModifiedBySyncId"`
 	// File MD5 checksum.
 	Md5 *string `pulumi:"md5"`
@@ -254,21 +254,21 @@ type FileState struct {
 	Crc32 pulumi.StringPtrInput
 	// File created date/time
 	CreatedAt pulumi.StringPtrInput
-	// ID of the API key that created the file/folder
+	// ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByApiKeyId pulumi.IntPtrInput
-	// ID of the AS2 Incoming Message that created the file/folder
+	// ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByAs2IncomingMessageId pulumi.IntPtrInput
-	// ID of the Automation that created the file/folder
+	// ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByAutomationId pulumi.IntPtrInput
-	// ID of the Bundle Registration that created the file/folder
+	// ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByBundleRegistrationId pulumi.IntPtrInput
-	// User ID of the User who created the file/folder
+	// User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedById pulumi.IntPtrInput
-	// ID of the Inbox that created the file/folder
+	// ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByInboxId pulumi.IntPtrInput
-	// ID of the Remote Server that created the file/folder
+	// ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedByRemoteServerId pulumi.IntPtrInput
-	// ID of the Sync that created the file/folder
+	// ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	CreatedBySyncId pulumi.IntPtrInput
 	// Custom metadata map of keys and values. Limited to 32 keys, 256 characters per key and 1024 characters per value.
 	CustomMetadata pulumi.Input
@@ -280,17 +280,17 @@ type FileState struct {
 	DownloadUri pulumi.StringPtrInput
 	// Is this folder locked and unable to be modified?
 	IsLocked pulumi.BoolPtrInput
-	// ID of the API key that last modified the file/folder
+	// ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByApiKeyId pulumi.IntPtrInput
-	// ID of the Automation that last modified the file/folder
+	// ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByAutomationId pulumi.IntPtrInput
-	// ID of the Bundle Registration that last modified the file/folder
+	// ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByBundleRegistrationId pulumi.IntPtrInput
-	// User ID of the User who last modified the file/folder
+	// User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedById pulumi.IntPtrInput
-	// ID of the Remote Server that last modified the file/folder
+	// ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedByRemoteServerId pulumi.IntPtrInput
-	// ID of the Sync that last modified the file/folder
+	// ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 	LastModifiedBySyncId pulumi.IntPtrInput
 	// File MD5 checksum.
 	Md5 pulumi.StringPtrInput
@@ -468,42 +468,42 @@ func (o FileOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *File) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// ID of the API key that created the file/folder
+// ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedByApiKeyId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedByApiKeyId }).(pulumi.IntOutput)
 }
 
-// ID of the AS2 Incoming Message that created the file/folder
+// ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedByAs2IncomingMessageId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedByAs2IncomingMessageId }).(pulumi.IntOutput)
 }
 
-// ID of the Automation that created the file/folder
+// ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedByAutomationId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedByAutomationId }).(pulumi.IntOutput)
 }
 
-// ID of the Bundle Registration that created the file/folder
+// ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedByBundleRegistrationId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedByBundleRegistrationId }).(pulumi.IntOutput)
 }
 
-// User ID of the User who created the file/folder
+// User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedById() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedById }).(pulumi.IntOutput)
 }
 
-// ID of the Inbox that created the file/folder
+// ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedByInboxId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedByInboxId }).(pulumi.IntOutput)
 }
 
-// ID of the Remote Server that created the file/folder
+// ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedByRemoteServerId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedByRemoteServerId }).(pulumi.IntOutput)
 }
 
-// ID of the Sync that created the file/folder
+// ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) CreatedBySyncId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.CreatedBySyncId }).(pulumi.IntOutput)
 }
@@ -533,32 +533,32 @@ func (o FileOutput) IsLocked() pulumi.BoolOutput {
 	return o.ApplyT(func(v *File) pulumi.BoolOutput { return v.IsLocked }).(pulumi.BoolOutput)
 }
 
-// ID of the API key that last modified the file/folder
+// ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) LastModifiedByApiKeyId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.LastModifiedByApiKeyId }).(pulumi.IntOutput)
 }
 
-// ID of the Automation that last modified the file/folder
+// ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) LastModifiedByAutomationId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.LastModifiedByAutomationId }).(pulumi.IntOutput)
 }
 
-// ID of the Bundle Registration that last modified the file/folder
+// ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) LastModifiedByBundleRegistrationId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.LastModifiedByBundleRegistrationId }).(pulumi.IntOutput)
 }
 
-// User ID of the User who last modified the file/folder
+// User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) LastModifiedById() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.LastModifiedById }).(pulumi.IntOutput)
 }
 
-// ID of the Remote Server that last modified the file/folder
+// ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) LastModifiedByRemoteServerId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.LastModifiedByRemoteServerId }).(pulumi.IntOutput)
 }
 
-// ID of the Sync that last modified the file/folder
+// ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
 func (o FileOutput) LastModifiedBySyncId() pulumi.IntOutput {
 	return o.ApplyT(func(v *File) pulumi.IntOutput { return v.LastModifiedBySyncId }).(pulumi.IntOutput)
 }

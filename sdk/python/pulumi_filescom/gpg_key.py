@@ -250,7 +250,6 @@ class _GpgKeyState:
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
-                 private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
                  public_key: pulumi.Input[Optional[_builtins.str]] = None,
                  public_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -281,7 +280,6 @@ class _GpgKeyState:
         :param pulumi.Input[_builtins.str] private_key_md5: MD5 hash of the GPG private key.
         :param pulumi.Input[_builtins.str] private_key_password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The GPG private key password
-        :param pulumi.Input[_builtins.str] private_key_password_md5: GPG private key password. Only required for password protected keys.
         :param pulumi.Input[_builtins.str] public_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The GPG public key
         :param pulumi.Input[_builtins.str] public_key_md5: MD5 hash of the GPG public key
@@ -318,8 +316,6 @@ class _GpgKeyState:
             pulumi.set(__self__, "private_key_md5", private_key_md5)
         if private_key_password is not None:
             pulumi.set(__self__, "private_key_password", private_key_password)
-        if private_key_password_md5 is not None:
-            pulumi.set(__self__, "private_key_password_md5", private_key_password_md5)
         if public_key is not None:
             pulumi.set(__self__, "public_key", public_key)
         if public_key_md5 is not None:
@@ -507,18 +503,6 @@ class _GpgKeyState:
     @private_key_password.setter
     def private_key_password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_key_password", value)
-
-    @_builtins.property
-    @pulumi.getter(name="privateKeyPasswordMd5")
-    def private_key_password_md5(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        GPG private key password. Only required for password protected keys.
-        """
-        return pulumi.get(self, "private_key_password_md5")
-
-    @private_key_password_md5.setter
-    def private_key_password_md5(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "private_key_password_md5", value)
 
     @_builtins.property
     @pulumi.getter(name="publicKey")
@@ -771,7 +755,6 @@ class GpgKey(pulumi.CustomResource):
             __props__.__dict__["generated_public_key"] = None
             __props__.__dict__["partner_name"] = None
             __props__.__dict__["private_key_md5"] = None
-            __props__.__dict__["private_key_password_md5"] = None
             __props__.__dict__["public_key_md5"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["status_message"] = None
@@ -801,7 +784,6 @@ class GpgKey(pulumi.CustomResource):
             private_key: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
-            private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             public_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -836,7 +818,6 @@ class GpgKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_key_md5: MD5 hash of the GPG private key.
         :param pulumi.Input[_builtins.str] private_key_password: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The GPG private key password
-        :param pulumi.Input[_builtins.str] private_key_password_md5: GPG private key password. Only required for password protected keys.
         :param pulumi.Input[_builtins.str] public_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The GPG public key
         :param pulumi.Input[_builtins.str] public_key_md5: MD5 hash of the GPG public key
@@ -863,7 +844,6 @@ class GpgKey(pulumi.CustomResource):
         __props__.__dict__["private_key"] = private_key
         __props__.__dict__["private_key_md5"] = private_key_md5
         __props__.__dict__["private_key_password"] = private_key_password
-        __props__.__dict__["private_key_password_md5"] = private_key_password_md5
         __props__.__dict__["public_key"] = public_key
         __props__.__dict__["public_key_md5"] = public_key_md5
         __props__.__dict__["status"] = status
@@ -889,7 +869,6 @@ class GpgKey(pulumi.CustomResource):
             private_key: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
             private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
-            private_key_password_md5: pulumi.Input[Optional[_builtins.str]] = None,
             public_key: pulumi.Input[Optional[_builtins.str]] = None,
             public_key_md5: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -911,7 +890,6 @@ class GpgKey(pulumi.CustomResource):
         __props__["privateKey"] = private_key
         __props__["privateKeyMd5"] = private_key_md5
         __props__["privateKeyPassword"] = private_key_password
-        __props__["privateKeyPasswordMd5"] = private_key_password_md5
         __props__["publicKey"] = public_key
         __props__["publicKeyMd5"] = public_key_md5
         __props__["status"] = status
@@ -1038,14 +1016,6 @@ class GpgKey(pulumi.CustomResource):
         The GPG private key password
         """
         return pulumi.get(self, "private_key_password")
-
-    @_builtins.property
-    @pulumi.getter(name="privateKeyPasswordMd5")
-    def private_key_password_md5(self) -> pulumi.Output[_builtins.str]:
-        """
-        GPG private key password. Only required for password protected keys.
-        """
-        return pulumi.get(self, "private_key_password_md5")
 
     @_builtins.property
     @pulumi.getter(name="publicKey")

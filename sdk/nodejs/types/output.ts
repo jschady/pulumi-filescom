@@ -1141,6 +1141,7 @@ export interface AutomationDefinitionNodeMoveFileConfig {
      */
     onErrors?: outputs.AutomationDefinitionNodeMoveFileConfigOnError[];
     overwriteFiles?: boolean;
+    renameOnConflict?: boolean;
 }
 
 export interface AutomationDefinitionNodeMoveFileConfigOnError {
@@ -3004,6 +3005,7 @@ export interface GetAutomationDefinitionNodeMoveFileConfig {
      */
     onErrors: outputs.GetAutomationDefinitionNodeMoveFileConfigOnError[];
     overwriteFiles: boolean;
+    renameOnConflict: boolean;
 }
 
 export interface GetAutomationDefinitionNodeMoveFileConfigOnError {
@@ -4853,6 +4855,7 @@ export interface GetAutomationVersionDefinitionNodeMoveFileConfig {
      */
     onErrors: outputs.GetAutomationVersionDefinitionNodeMoveFileConfigOnError[];
     overwriteFiles: boolean;
+    renameOnConflict: boolean;
 }
 
 export interface GetAutomationVersionDefinitionNodeMoveFileConfigOnError {

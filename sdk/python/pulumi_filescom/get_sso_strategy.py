@@ -266,7 +266,7 @@ class GetSsoStrategyResult:
     @pulumi.getter(name="ldapHost")
     def ldap_host(self) -> _builtins.str:
         """
-        LDAP host
+        LDAP host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
         """
         return pulumi.get(self, "ldap_host")
 
@@ -274,7 +274,7 @@ class GetSsoStrategyResult:
     @pulumi.getter(name="ldapHost2")
     def ldap_host2(self) -> _builtins.str:
         """
-        LDAP backup host
+        LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
         """
         return pulumi.get(self, "ldap_host2")
 
@@ -282,7 +282,7 @@ class GetSsoStrategyResult:
     @pulumi.getter(name="ldapHost3")
     def ldap_host3(self) -> _builtins.str:
         """
-        LDAP backup host
+        LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
         """
         return pulumi.get(self, "ldap_host3")
 
@@ -290,7 +290,7 @@ class GetSsoStrategyResult:
     @pulumi.getter(name="ldapPort")
     def ldap_port(self) -> _builtins.int:
         """
-        LDAP port
+        LDAP port. Changing this clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
         """
         return pulumi.get(self, "ldap_port")
 

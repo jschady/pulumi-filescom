@@ -16,10 +16,10 @@ import * as utilities from "./utilities";
  *
  * const exampleEventChannel = new filescom.EventChannel("example_event_channel", {
  *     name: "example",
- *     workspaceId: 1,
  *     description: "example",
  *     enabled: true,
  *     defaultChannel: true,
+ *     workspaceId: 1,
  * });
  * ```
  * <!--End PulumiCodeChooser -->

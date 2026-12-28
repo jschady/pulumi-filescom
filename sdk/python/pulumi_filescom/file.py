@@ -180,25 +180,25 @@ class _FileState:
 
         :param pulumi.Input[_builtins.str] crc32: File CRC32 checksum. This is sometimes delayed, so if you get a blank response, wait and try again.
         :param pulumi.Input[_builtins.str] created_at: File created date/time
-        :param pulumi.Input[_builtins.int] created_by_api_key_id: ID of the API key that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_as2_incoming_message_id: ID of the AS2 Incoming Message that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_automation_id: ID of the Automation that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_bundle_registration_id: ID of the Bundle Registration that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_id: User ID of the User who created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_inbox_id: ID of the Inbox that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_remote_server_id: ID of the Remote Server that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_sync_id: ID of the Sync that created the file/folder
+        :param pulumi.Input[_builtins.int] created_by_api_key_id: ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_as2_incoming_message_id: ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_automation_id: ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_bundle_registration_id: ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_id: User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_inbox_id: ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_remote_server_id: ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_sync_id: ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         :param Any custom_metadata: Custom metadata map of keys and values. Limited to 32 keys, 256 characters per key and 1024 characters per value.
         :param pulumi.Input[_builtins.str] direct_connection_info: Optional direct connection information for direct Agent transfer attempts
         :param pulumi.Input[_builtins.str] display_name: File/Folder display name
         :param pulumi.Input[_builtins.str] download_uri: Link to download file. Provided only in response to a download request.
         :param pulumi.Input[_builtins.bool] is_locked: Is this folder locked and unable to be modified?
-        :param pulumi.Input[_builtins.int] last_modified_by_api_key_id: ID of the API key that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_automation_id: ID of the Automation that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_bundle_registration_id: ID of the Bundle Registration that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_id: User ID of the User who last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_remote_server_id: ID of the Remote Server that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_sync_id: ID of the Sync that last modified the file/folder
+        :param pulumi.Input[_builtins.int] last_modified_by_api_key_id: ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_automation_id: ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_bundle_registration_id: ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_id: User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_remote_server_id: ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_sync_id: ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         :param pulumi.Input[_builtins.str] md5: File MD5 checksum.
         :param pulumi.Input[_builtins.str] mime_type: MIME Type.  This is determined by the filename extension and is not stored separately internally.
         :param pulumi.Input[_builtins.str] mtime: File last modified date/time, according to the server.  This is the timestamp of the last Files.com operation of the file, regardless of what modified timestamp was sent.
@@ -319,7 +319,7 @@ class _FileState:
     @pulumi.getter(name="createdByApiKeyId")
     def created_by_api_key_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the API key that created the file/folder
+        ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_api_key_id")
 
@@ -331,7 +331,7 @@ class _FileState:
     @pulumi.getter(name="createdByAs2IncomingMessageId")
     def created_by_as2_incoming_message_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the AS2 Incoming Message that created the file/folder
+        ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_as2_incoming_message_id")
 
@@ -343,7 +343,7 @@ class _FileState:
     @pulumi.getter(name="createdByAutomationId")
     def created_by_automation_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Automation that created the file/folder
+        ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_automation_id")
 
@@ -355,7 +355,7 @@ class _FileState:
     @pulumi.getter(name="createdByBundleRegistrationId")
     def created_by_bundle_registration_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Bundle Registration that created the file/folder
+        ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_bundle_registration_id")
 
@@ -367,7 +367,7 @@ class _FileState:
     @pulumi.getter(name="createdById")
     def created_by_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        User ID of the User who created the file/folder
+        User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_id")
 
@@ -379,7 +379,7 @@ class _FileState:
     @pulumi.getter(name="createdByInboxId")
     def created_by_inbox_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Inbox that created the file/folder
+        ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_inbox_id")
 
@@ -391,7 +391,7 @@ class _FileState:
     @pulumi.getter(name="createdByRemoteServerId")
     def created_by_remote_server_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Remote Server that created the file/folder
+        ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_remote_server_id")
 
@@ -403,7 +403,7 @@ class _FileState:
     @pulumi.getter(name="createdBySyncId")
     def created_by_sync_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Sync that created the file/folder
+        ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_sync_id")
 
@@ -475,7 +475,7 @@ class _FileState:
     @pulumi.getter(name="lastModifiedByApiKeyId")
     def last_modified_by_api_key_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the API key that last modified the file/folder
+        ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_api_key_id")
 
@@ -487,7 +487,7 @@ class _FileState:
     @pulumi.getter(name="lastModifiedByAutomationId")
     def last_modified_by_automation_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Automation that last modified the file/folder
+        ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_automation_id")
 
@@ -499,7 +499,7 @@ class _FileState:
     @pulumi.getter(name="lastModifiedByBundleRegistrationId")
     def last_modified_by_bundle_registration_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Bundle Registration that last modified the file/folder
+        ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_bundle_registration_id")
 
@@ -511,7 +511,7 @@ class _FileState:
     @pulumi.getter(name="lastModifiedById")
     def last_modified_by_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        User ID of the User who last modified the file/folder
+        User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_id")
 
@@ -523,7 +523,7 @@ class _FileState:
     @pulumi.getter(name="lastModifiedByRemoteServerId")
     def last_modified_by_remote_server_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Remote Server that last modified the file/folder
+        ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_remote_server_id")
 
@@ -535,7 +535,7 @@ class _FileState:
     @pulumi.getter(name="lastModifiedBySyncId")
     def last_modified_by_sync_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of the Sync that last modified the file/folder
+        ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_sync_id")
 
@@ -960,25 +960,25 @@ class File(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] crc32: File CRC32 checksum. This is sometimes delayed, so if you get a blank response, wait and try again.
         :param pulumi.Input[_builtins.str] created_at: File created date/time
-        :param pulumi.Input[_builtins.int] created_by_api_key_id: ID of the API key that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_as2_incoming_message_id: ID of the AS2 Incoming Message that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_automation_id: ID of the Automation that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_bundle_registration_id: ID of the Bundle Registration that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_id: User ID of the User who created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_inbox_id: ID of the Inbox that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_remote_server_id: ID of the Remote Server that created the file/folder
-        :param pulumi.Input[_builtins.int] created_by_sync_id: ID of the Sync that created the file/folder
+        :param pulumi.Input[_builtins.int] created_by_api_key_id: ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_as2_incoming_message_id: ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_automation_id: ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_bundle_registration_id: ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_id: User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_inbox_id: ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_remote_server_id: ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] created_by_sync_id: ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         :param Any custom_metadata: Custom metadata map of keys and values. Limited to 32 keys, 256 characters per key and 1024 characters per value.
         :param pulumi.Input[_builtins.str] direct_connection_info: Optional direct connection information for direct Agent transfer attempts
         :param pulumi.Input[_builtins.str] display_name: File/Folder display name
         :param pulumi.Input[_builtins.str] download_uri: Link to download file. Provided only in response to a download request.
         :param pulumi.Input[_builtins.bool] is_locked: Is this folder locked and unable to be modified?
-        :param pulumi.Input[_builtins.int] last_modified_by_api_key_id: ID of the API key that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_automation_id: ID of the Automation that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_bundle_registration_id: ID of the Bundle Registration that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_id: User ID of the User who last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_remote_server_id: ID of the Remote Server that last modified the file/folder
-        :param pulumi.Input[_builtins.int] last_modified_by_sync_id: ID of the Sync that last modified the file/folder
+        :param pulumi.Input[_builtins.int] last_modified_by_api_key_id: ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_automation_id: ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_bundle_registration_id: ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_id: User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_remote_server_id: ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
+        :param pulumi.Input[_builtins.int] last_modified_by_sync_id: ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         :param pulumi.Input[_builtins.str] md5: File MD5 checksum.
         :param pulumi.Input[_builtins.str] mime_type: MIME Type.  This is determined by the filename extension and is not stored separately internally.
         :param pulumi.Input[_builtins.str] mtime: File last modified date/time, according to the server.  This is the timestamp of the last Files.com operation of the file, regardless of what modified timestamp was sent.
@@ -1139,7 +1139,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdByApiKeyId")
     def created_by_api_key_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the API key that created the file/folder
+        ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_api_key_id")
 
@@ -1147,7 +1147,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdByAs2IncomingMessageId")
     def created_by_as2_incoming_message_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the AS2 Incoming Message that created the file/folder
+        ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_as2_incoming_message_id")
 
@@ -1155,7 +1155,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdByAutomationId")
     def created_by_automation_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Automation that created the file/folder
+        ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_automation_id")
 
@@ -1163,7 +1163,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdByBundleRegistrationId")
     def created_by_bundle_registration_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Bundle Registration that created the file/folder
+        ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_bundle_registration_id")
 
@@ -1171,7 +1171,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdById")
     def created_by_id(self) -> pulumi.Output[_builtins.int]:
         """
-        User ID of the User who created the file/folder
+        User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_id")
 
@@ -1179,7 +1179,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdByInboxId")
     def created_by_inbox_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Inbox that created the file/folder
+        ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_inbox_id")
 
@@ -1187,7 +1187,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdByRemoteServerId")
     def created_by_remote_server_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Remote Server that created the file/folder
+        ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_remote_server_id")
 
@@ -1195,7 +1195,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="createdBySyncId")
     def created_by_sync_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Sync that created the file/folder
+        ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "created_by_sync_id")
 
@@ -1243,7 +1243,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedByApiKeyId")
     def last_modified_by_api_key_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the API key that last modified the file/folder
+        ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_api_key_id")
 
@@ -1251,7 +1251,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedByAutomationId")
     def last_modified_by_automation_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Automation that last modified the file/folder
+        ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_automation_id")
 
@@ -1259,7 +1259,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedByBundleRegistrationId")
     def last_modified_by_bundle_registration_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Bundle Registration that last modified the file/folder
+        ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_bundle_registration_id")
 
@@ -1267,7 +1267,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedById")
     def last_modified_by_id(self) -> pulumi.Output[_builtins.int]:
         """
-        User ID of the User who last modified the file/folder
+        User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_id")
 
@@ -1275,7 +1275,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedByRemoteServerId")
     def last_modified_by_remote_server_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Remote Server that last modified the file/folder
+        ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_remote_server_id")
 
@@ -1283,7 +1283,7 @@ class File(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedBySyncId")
     def last_modified_by_sync_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of the Sync that last modified the file/folder
+        ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         """
         return pulumi.get(self, "last_modified_by_sync_id")
 

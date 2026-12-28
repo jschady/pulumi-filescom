@@ -250,10 +250,10 @@ class EventChannel(pulumi.CustomResource):
 
         example_event_channel = filescom.EventChannel("example_event_channel",
             name="example",
-            workspace_id=1,
             description="example",
             enabled=True,
-            default_channel=True)
+            default_channel=True,
+            workspace_id=1)
         ```
         <!--End PulumiCodeChooser -->
 
@@ -294,10 +294,10 @@ class EventChannel(pulumi.CustomResource):
 
         example_event_channel = filescom.EventChannel("example_event_channel",
             name="example",
-            workspace_id=1,
             description="example",
             enabled=True,
-            default_channel=True)
+            default_channel=True,
+            workspace_id=1)
         ```
         <!--End PulumiCodeChooser -->
 

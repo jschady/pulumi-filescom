@@ -124,7 +124,7 @@ type SiemHttpDestination struct {
 	DatadogApiKeyMasked pulumi.StringOutput `pulumi:"datadogApiKeyMasked"`
 	// Destination Type
 	DestinationType pulumi.StringOutput `pulumi:"destinationType"`
-	// Destination Url
+	// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 	DestinationUrl pulumi.StringOutput `pulumi:"destinationUrl"`
 	// Number of log entries sent for the lifetime of this destination.
 	EmailEntriesSent pulumi.IntOutput `pulumi:"emailEntriesSent"`
@@ -323,7 +323,7 @@ type siemHttpDestinationState struct {
 	DatadogApiKeyMasked *string `pulumi:"datadogApiKeyMasked"`
 	// Destination Type
 	DestinationType *string `pulumi:"destinationType"`
-	// Destination Url
+	// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 	DestinationUrl *string `pulumi:"destinationUrl"`
 	// Number of log entries sent for the lifetime of this destination.
 	EmailEntriesSent *int `pulumi:"emailEntriesSent"`
@@ -455,7 +455,7 @@ type SiemHttpDestinationState struct {
 	DatadogApiKeyMasked pulumi.StringPtrInput
 	// Destination Type
 	DestinationType pulumi.StringPtrInput
-	// Destination Url
+	// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 	DestinationUrl pulumi.StringPtrInput
 	// Number of log entries sent for the lifetime of this destination.
 	EmailEntriesSent pulumi.IntPtrInput
@@ -583,7 +583,7 @@ type siemHttpDestinationArgs struct {
 	DatadogApiKey *string `pulumi:"datadogApiKey"`
 	// Destination Type
 	DestinationType string `pulumi:"destinationType"`
-	// Destination Url
+	// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 	DestinationUrl *string `pulumi:"destinationUrl"`
 	// Whether or not sending is enabled for email logs.
 	EmailSendEnabled *bool `pulumi:"emailSendEnabled"`
@@ -660,7 +660,7 @@ type SiemHttpDestinationArgs struct {
 	DatadogApiKey pulumi.StringPtrInput
 	// Destination Type
 	DestinationType pulumi.StringInput
-	// Destination Url
+	// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 	DestinationUrl pulumi.StringPtrInput
 	// Whether or not sending is enabled for email logs.
 	EmailSendEnabled pulumi.BoolPtrInput
@@ -895,7 +895,7 @@ func (o SiemHttpDestinationOutput) DestinationType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiemHttpDestination) pulumi.StringOutput { return v.DestinationType }).(pulumi.StringOutput)
 }
 
-// Destination Url
+// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 func (o SiemHttpDestinationOutput) DestinationUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiemHttpDestination) pulumi.StringOutput { return v.DestinationUrl }).(pulumi.StringOutput)
 }

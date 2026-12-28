@@ -79,13 +79,13 @@ type GetSsoStrategyResult struct {
 	LdapBaseDn string `pulumi:"ldapBaseDn"`
 	// Domain name that will be appended to LDAP usernames
 	LdapDomain string `pulumi:"ldapDomain"`
-	// LDAP host
+	// LDAP host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 	LdapHost string `pulumi:"ldapHost"`
-	// LDAP backup host
+	// LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 	LdapHost2 string `pulumi:"ldapHost2"`
-	// LDAP backup host
+	// LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 	LdapHost3 string `pulumi:"ldapHost3"`
-	// LDAP port
+	// LDAP port. Changing this clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 	LdapPort int `pulumi:"ldapPort"`
 	// Use LDAP server settings for scheduled provisioning while using this SSO provider for authentication?
 	LdapProvisioningEnabled bool `pulumi:"ldapProvisioningEnabled"`
@@ -245,22 +245,22 @@ func (o GetSsoStrategyResultOutput) LdapDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSsoStrategyResult) string { return v.LdapDomain }).(pulumi.StringOutput)
 }
 
-// LDAP host
+// LDAP host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 func (o GetSsoStrategyResultOutput) LdapHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSsoStrategyResult) string { return v.LdapHost }).(pulumi.StringOutput)
 }
 
-// LDAP backup host
+// LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 func (o GetSsoStrategyResultOutput) LdapHost2() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSsoStrategyResult) string { return v.LdapHost2 }).(pulumi.StringOutput)
 }
 
-// LDAP backup host
+// LDAP backup host. Changing this to a new host clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 func (o GetSsoStrategyResultOutput) LdapHost3() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSsoStrategyResult) string { return v.LdapHost3 }).(pulumi.StringOutput)
 }
 
-// LDAP port
+// LDAP port. Changing this clears the saved LDAP password unless<span pulumi-lang-nodejs=" ldapPassword " pulumi-lang-dotnet=" LdapPassword " pulumi-lang-go=" ldapPassword " pulumi-lang-python=" ldap_password " pulumi-lang-yaml=" ldapPassword " pulumi-lang-java=" ldapPassword " pulumi-lang-hcl=" ldap_password "> ldapPassword </span>is provided with the change.
 func (o GetSsoStrategyResultOutput) LdapPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSsoStrategyResult) int { return v.LdapPort }).(pulumi.IntOutput)
 }

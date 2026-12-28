@@ -373,7 +373,6 @@ class FormFieldSet(pulumi.CustomResource):
             user_id=1,
             title="Sample Form Title",
             require_complete_metadata_capture=False,
-            workspace_id=1,
             skip_email=False,
             skip_name=False,
             skip_company=False,
@@ -385,7 +384,8 @@ class FormFieldSet(pulumi.CustomResource):
                     "Finance",
                     "Sales",
                 ],
-            }])
+            }],
+            workspace_id=1)
         ```
         <!--End PulumiCodeChooser -->
 
@@ -447,7 +447,6 @@ class FormFieldSet(pulumi.CustomResource):
             user_id=1,
             title="Sample Form Title",
             require_complete_metadata_capture=False,
-            workspace_id=1,
             skip_email=False,
             skip_name=False,
             skip_company=False,
@@ -459,7 +458,8 @@ class FormFieldSet(pulumi.CustomResource):
                     "Finance",
                     "Sales",
                 ],
-            }])
+            }],
+            workspace_id=1)
         ```
         <!--End PulumiCodeChooser -->
 

@@ -26,7 +26,7 @@ class GetAs2StationResult:
     """
     A collection of values returned by getAs2Station.
     """
-    def __init__(__self__, domain=None, hex_public_certificate_serial=None, id=None, name=None, private_key_md5=None, private_key_password_md5=None, public_certificate=None, public_certificate_issuer=None, public_certificate_md5=None, public_certificate_not_after=None, public_certificate_not_before=None, public_certificate_serial=None, public_certificate_subject=None, uri=None, workspace_id=None):
+    def __init__(__self__, domain=None, hex_public_certificate_serial=None, id=None, name=None, private_key_md5=None, public_certificate=None, public_certificate_issuer=None, public_certificate_md5=None, public_certificate_not_after=None, public_certificate_not_before=None, public_certificate_serial=None, public_certificate_subject=None, uri=None, workspace_id=None):
         if domain and not isinstance(domain, str):
             raise TypeError("Expected argument 'domain' to be a str")
         pulumi.set(__self__, "domain", domain)
@@ -42,9 +42,6 @@ class GetAs2StationResult:
         if private_key_md5 and not isinstance(private_key_md5, str):
             raise TypeError("Expected argument 'private_key_md5' to be a str")
         pulumi.set(__self__, "private_key_md5", private_key_md5)
-        if private_key_password_md5 and not isinstance(private_key_password_md5, str):
-            raise TypeError("Expected argument 'private_key_password_md5' to be a str")
-        pulumi.set(__self__, "private_key_password_md5", private_key_password_md5)
         if public_certificate and not isinstance(public_certificate, str):
             raise TypeError("Expected argument 'public_certificate' to be a str")
         pulumi.set(__self__, "public_certificate", public_certificate)
@@ -112,14 +109,6 @@ class GetAs2StationResult:
         MD5 hash of private key used for message security.
         """
         return pulumi.get(self, "private_key_md5")
-
-    @_builtins.property
-    @pulumi.getter(name="privateKeyPasswordMd5")
-    def private_key_password_md5(self) -> _builtins.str:
-        """
-        MD5 hash of private key password used for message security.
-        """
-        return pulumi.get(self, "private_key_password_md5")
 
     @_builtins.property
     @pulumi.getter(name="publicCertificate")
@@ -205,7 +194,6 @@ class AwaitableGetAs2StationResult(GetAs2StationResult):
             id=self.id,
             name=self.name,
             private_key_md5=self.private_key_md5,
-            private_key_password_md5=self.private_key_password_md5,
             public_certificate=self.public_certificate,
             public_certificate_issuer=self.public_certificate_issuer,
             public_certificate_md5=self.public_certificate_md5,
@@ -247,7 +235,6 @@ def get_as2_station(id: Optional[_builtins.int] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         private_key_md5=pulumi.get(__ret__, 'private_key_md5'),
-        private_key_password_md5=pulumi.get(__ret__, 'private_key_password_md5'),
         public_certificate=pulumi.get(__ret__, 'public_certificate'),
         public_certificate_issuer=pulumi.get(__ret__, 'public_certificate_issuer'),
         public_certificate_md5=pulumi.get(__ret__, 'public_certificate_md5'),
@@ -286,7 +273,6 @@ def get_as2_station_output(id: pulumi.Input[Optional[_builtins.int]] = None,
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         private_key_md5=pulumi.get(__response__, 'private_key_md5'),
-        private_key_password_md5=pulumi.get(__response__, 'private_key_password_md5'),
         public_certificate=pulumi.get(__response__, 'public_certificate'),
         public_certificate_issuer=pulumi.get(__response__, 'public_certificate_issuer'),
         public_certificate_md5=pulumi.get(__response__, 'public_certificate_md5'),

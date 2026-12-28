@@ -108,10 +108,6 @@ export class As2Station extends pulumi.CustomResource {
      */
     declare public readonly privateKeyPassword: pulumi.Output<string | undefined>;
     /**
-     * MD5 hash of private key password used for message security.
-     */
-    declare public /*out*/ readonly privateKeyPasswordMd5: pulumi.Output<string>;
-    /**
      * Public certificate used for message security.
      */
     declare public readonly publicCertificate: pulumi.Output<string>;
@@ -169,7 +165,6 @@ export class As2Station extends pulumi.CustomResource {
             resourceInputs["privateKey"] = state?.privateKey;
             resourceInputs["privateKeyMd5"] = state?.privateKeyMd5;
             resourceInputs["privateKeyPassword"] = state?.privateKeyPassword;
-            resourceInputs["privateKeyPasswordMd5"] = state?.privateKeyPasswordMd5;
             resourceInputs["publicCertificate"] = state?.publicCertificate;
             resourceInputs["publicCertificateIssuer"] = state?.publicCertificateIssuer;
             resourceInputs["publicCertificateMd5"] = state?.publicCertificateMd5;
@@ -191,7 +186,6 @@ export class As2Station extends pulumi.CustomResource {
             resourceInputs["domain"] = undefined /*out*/;
             resourceInputs["hexPublicCertificateSerial"] = undefined /*out*/;
             resourceInputs["privateKeyMd5"] = undefined /*out*/;
-            resourceInputs["privateKeyPasswordMd5"] = undefined /*out*/;
             resourceInputs["publicCertificateIssuer"] = undefined /*out*/;
             resourceInputs["publicCertificateMd5"] = undefined /*out*/;
             resourceInputs["publicCertificateNotAfter"] = undefined /*out*/;
@@ -247,10 +241,6 @@ export interface As2StationState {
      * Password for the PEM-encoded private key.
      */
     privateKeyPassword?: pulumi.Input<string | undefined>;
-    /**
-     * MD5 hash of private key password used for message security.
-     */
-    privateKeyPasswordMd5?: pulumi.Input<string | undefined>;
     /**
      * Public certificate used for message security.
      */

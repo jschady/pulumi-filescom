@@ -68,8 +68,6 @@ type LookupAs2StationResult struct {
 	Name string `pulumi:"name"`
 	// MD5 hash of private key used for message security.
 	PrivateKeyMd5 string `pulumi:"privateKeyMd5"`
-	// MD5 hash of private key password used for message security.
-	PrivateKeyPasswordMd5 string `pulumi:"privateKeyPasswordMd5"`
 	// Public certificate used for message security.
 	PublicCertificate string `pulumi:"publicCertificate"`
 	// Issuer of public certificate used for message security.
@@ -143,11 +141,6 @@ func (o LookupAs2StationResultOutput) Name() pulumi.StringOutput {
 // MD5 hash of private key used for message security.
 func (o LookupAs2StationResultOutput) PrivateKeyMd5() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAs2StationResult) string { return v.PrivateKeyMd5 }).(pulumi.StringOutput)
-}
-
-// MD5 hash of private key password used for message security.
-func (o LookupAs2StationResultOutput) PrivateKeyPasswordMd5() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupAs2StationResult) string { return v.PrivateKeyPasswordMd5 }).(pulumi.StringOutput)
 }
 
 // Public certificate used for message security.

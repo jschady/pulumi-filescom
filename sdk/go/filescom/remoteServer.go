@@ -313,7 +313,7 @@ type RemoteServer struct {
 	PrivateKeyPassphrase pulumi.StringPtrOutput `pulumi:"privateKeyPassphrase"`
 	// Initial home folder on remote server
 	RemoteHomePath pulumi.StringOutput `pulumi:"remoteHomePath"`
-	// ID of Remote Server Credential, if applicable.
+	// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 	RemoteServerCredentialId pulumi.IntOutput `pulumi:"remoteServerCredentialId"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Reset authenticated account?
@@ -666,7 +666,7 @@ type remoteServerState struct {
 	PrivateKeyPassphrase *string `pulumi:"privateKeyPassphrase"`
 	// Initial home folder on remote server
 	RemoteHomePath *string `pulumi:"remoteHomePath"`
-	// ID of Remote Server Credential, if applicable.
+	// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 	RemoteServerCredentialId *int `pulumi:"remoteServerCredentialId"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Reset authenticated account?
@@ -899,7 +899,7 @@ type RemoteServerState struct {
 	PrivateKeyPassphrase pulumi.StringPtrInput
 	// Initial home folder on remote server
 	RemoteHomePath pulumi.StringPtrInput
-	// ID of Remote Server Credential, if applicable.
+	// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 	RemoteServerCredentialId pulumi.IntPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Reset authenticated account?
@@ -1116,7 +1116,7 @@ type remoteServerArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Passphrase for private key if needed.
 	PrivateKeyPassphrase *string `pulumi:"privateKeyPassphrase"`
-	// ID of Remote Server Credential, if applicable.
+	// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 	RemoteServerCredentialId *int `pulumi:"remoteServerCredentialId"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Reset authenticated account?
@@ -1316,7 +1316,7 @@ type RemoteServerArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Passphrase for private key if needed.
 	PrivateKeyPassphrase pulumi.StringPtrInput
-	// ID of Remote Server Credential, if applicable.
+	// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 	RemoteServerCredentialId pulumi.IntPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Reset authenticated account?
@@ -1831,7 +1831,7 @@ func (o RemoteServerOutput) RemoteHomePath() pulumi.StringOutput {
 	return o.ApplyT(func(v *RemoteServer) pulumi.StringOutput { return v.RemoteHomePath }).(pulumi.StringOutput)
 }
 
-// ID of Remote Server Credential, if applicable.
+// ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
 func (o RemoteServerOutput) RemoteServerCredentialId() pulumi.IntOutput {
 	return o.ApplyT(func(v *RemoteServer) pulumi.IntOutput { return v.RemoteServerCredentialId }).(pulumi.IntOutput)
 }

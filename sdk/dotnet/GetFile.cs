@@ -382,35 +382,35 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// ID of the API key that created the file/folder
+        /// ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedByApiKeyId;
         /// <summary>
-        /// ID of the AS2 Incoming Message that created the file/folder
+        /// ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedByAs2IncomingMessageId;
         /// <summary>
-        /// ID of the Automation that created the file/folder
+        /// ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedByAutomationId;
         /// <summary>
-        /// ID of the Bundle Registration that created the file/folder
+        /// ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedByBundleRegistrationId;
         /// <summary>
-        /// User ID of the User who created the file/folder
+        /// User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedById;
         /// <summary>
-        /// ID of the Inbox that created the file/folder
+        /// ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedByInboxId;
         /// <summary>
-        /// ID of the Remote Server that created the file/folder
+        /// ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedByRemoteServerId;
         /// <summary>
-        /// ID of the Sync that created the file/folder
+        /// ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int CreatedBySyncId;
         /// <summary>
@@ -434,27 +434,27 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly bool IsLocked;
         /// <summary>
-        /// ID of the API key that last modified the file/folder
+        /// ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int LastModifiedByApiKeyId;
         /// <summary>
-        /// ID of the Automation that last modified the file/folder
+        /// ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int LastModifiedByAutomationId;
         /// <summary>
-        /// ID of the Bundle Registration that last modified the file/folder
+        /// ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int LastModifiedByBundleRegistrationId;
         /// <summary>
-        /// User ID of the User who last modified the file/folder
+        /// User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int LastModifiedById;
         /// <summary>
-        /// ID of the Remote Server that last modified the file/folder
+        /// ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int LastModifiedByRemoteServerId;
         /// <summary>
-        /// ID of the Sync that last modified the file/folder
+        /// ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
         /// </summary>
         public readonly int LastModifiedBySyncId;
         /// <summary>

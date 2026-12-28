@@ -1141,6 +1141,7 @@ export interface AutomationDefinitionNodeMoveFileConfig {
      */
     onErrors?: pulumi.Input<pulumi.Input<inputs.AutomationDefinitionNodeMoveFileConfigOnError>[] | undefined>;
     overwriteFiles?: pulumi.Input<boolean | undefined>;
+    renameOnConflict?: pulumi.Input<boolean | undefined>;
 }
 
 export interface AutomationDefinitionNodeMoveFileConfigOnError {

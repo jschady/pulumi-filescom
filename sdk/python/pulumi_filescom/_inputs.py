@@ -6443,6 +6443,7 @@ class AutomationDefinitionNodeMoveFileConfigArgsDict(TypedDict):
     Error handlers. Each item selects an error pattern and whether to continue or propagate it.
     """
     overwrite_files: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    rename_on_conflict: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class AutomationDefinitionNodeMoveFileConfigArgs:
@@ -6454,7 +6455,8 @@ class AutomationDefinitionNodeMoveFileConfigArgs:
                  flatten_destination_structure: pulumi.Input[Optional[_builtins.bool]] = None,
                  ignore_locked_folders: pulumi.Input[Optional[_builtins.bool]] = None,
                  on_errors: pulumi.Input[Optional[Sequence[pulumi.Input['AutomationDefinitionNodeMoveFileConfigOnErrorArgs']]]] = None,
-                 overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None):
+                 overwrite_files: pulumi.Input[Optional[_builtins.bool]] = None,
+                 rename_on_conflict: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destinations: One or more destination path templates.
         :param pulumi.Input[Sequence[pulumi.Input['AutomationDefinitionNodeMoveFileConfigOnErrorArgs']]] on_errors: Error handlers. Each item selects an error pattern and whether to continue or propagate it.
@@ -6475,6 +6477,8 @@ class AutomationDefinitionNodeMoveFileConfigArgs:
             pulumi.set(__self__, "on_errors", on_errors)
         if overwrite_files is not None:
             pulumi.set(__self__, "overwrite_files", overwrite_files)
+        if rename_on_conflict is not None:
+            pulumi.set(__self__, "rename_on_conflict", rename_on_conflict)
 
     @_builtins.property
     @pulumi.getter(name="destinationReplaceFrom")
@@ -6553,6 +6557,15 @@ class AutomationDefinitionNodeMoveFileConfigArgs:
     @overwrite_files.setter
     def overwrite_files(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite_files", value)
+
+    @_builtins.property
+    @pulumi.getter(name="renameOnConflict")
+    def rename_on_conflict(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "rename_on_conflict")
+
+    @rename_on_conflict.setter
+    def rename_on_conflict(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "rename_on_conflict", value)
 
 
 class AutomationDefinitionNodeMoveFileConfigOnErrorArgsDict(TypedDict):

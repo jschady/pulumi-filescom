@@ -108,7 +108,7 @@ export interface GetSiemHttpDestinationResult {
      */
     readonly destinationType: string;
     /**
-     * Destination Url
+     * Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
      */
     readonly destinationUrl: string;
     /**

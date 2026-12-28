@@ -43,7 +43,6 @@ namespace Jschady.Filescom
     ///         UserId = 1,
     ///         Title = "Sample Form Title",
     ///         RequireCompleteMetadataCapture = false,
-    ///         WorkspaceId = 1,
     ///         SkipEmail = false,
     ///         SkipName = false,
     ///         SkipCompany = false,
@@ -61,6 +60,7 @@ namespace Jschady.Filescom
     ///                 } },
     ///             },
     ///         },
+    ///         WorkspaceId = 1,
     ///     });
     /// 
     /// });

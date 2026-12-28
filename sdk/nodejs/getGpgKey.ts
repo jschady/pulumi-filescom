@@ -78,10 +78,6 @@ export interface GetGpgKeyResult {
      */
     readonly privateKeyMd5: string;
     /**
-     * GPG private key password. Only required for password protected keys.
-     */
-    readonly privateKeyPasswordMd5: string;
-    /**
      * MD5 hash of the GPG public key
      */
     readonly publicKeyMd5: string;

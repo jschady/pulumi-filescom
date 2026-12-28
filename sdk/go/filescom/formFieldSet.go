@@ -46,7 +46,6 @@ import (
 //				UserId:                         pulumi.Int(1),
 //				Title:                          pulumi.String("Sample Form Title"),
 //				RequireCompleteMetadataCapture: pulumi.Bool(false),
-//				WorkspaceId:                    pulumi.Int(1),
 //				SkipEmail:                      pulumi.Bool(false),
 //				SkipName:                       pulumi.Bool(false),
 //				SkipCompany:                    pulumi.Bool(false),
@@ -61,6 +60,7 @@ import (
 //						},
 //					},
 //				},
+//				WorkspaceId: pulumi.Int(1),
 //			})
 //			if err != nil {
 //				return err

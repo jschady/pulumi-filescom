@@ -325,7 +325,7 @@ class GetSiemHttpDestinationResult:
     @pulumi.getter(name="destinationUrl")
     def destination_url(self) -> _builtins.str:
         """
-        Destination Url
+        Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
         """
         return pulumi.get(self, "destination_url")
 

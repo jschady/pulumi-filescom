@@ -178,7 +178,7 @@ export class SiemHttpDestination extends pulumi.CustomResource {
      */
     declare public readonly destinationType: pulumi.Output<string>;
     /**
-     * Destination Url
+     * Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
      */
     declare public readonly destinationUrl: pulumi.Output<string>;
     /**
@@ -582,7 +582,7 @@ export interface SiemHttpDestinationState {
      */
     destinationType?: pulumi.Input<string | undefined>;
     /**
-     * Destination Url
+     * Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
      */
     destinationUrl?: pulumi.Input<string | undefined>;
     /**
@@ -811,7 +811,7 @@ export interface SiemHttpDestinationArgs {
      */
     destinationType: pulumi.Input<string>;
     /**
-     * Destination Url
+     * Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
      */
     destinationUrl?: pulumi.Input<string | undefined>;
     /**

@@ -32,7 +32,6 @@ import * as utilities from "./utilities";
  *     userId: 1,
  *     title: "Sample Form Title",
  *     requireCompleteMetadataCapture: false,
- *     workspaceId: 1,
  *     skipEmail: false,
  *     skipName: false,
  *     skipCompany: false,
@@ -45,6 +44,7 @@ import * as utilities from "./utilities";
  *             "Sales",
  *         ],
  *     }],
+ *     workspaceId: 1,
  * });
  * ```
  * <!--End PulumiCodeChooser -->

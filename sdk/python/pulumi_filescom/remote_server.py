@@ -180,7 +180,7 @@ class RemoteServerArgs:
                Private key, if needed.
         :param pulumi.Input[_builtins.str] private_key_passphrase: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Passphrase for private key if needed.
-        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable.
+        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         :param pulumi.Input[_builtins.bool] reset_authentication: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Reset authenticated account?
         :param pulumi.Input[_builtins.str] s3_assume_role_arn: AWS IAM Role ARN for AssumeRole authentication.
@@ -1074,7 +1074,7 @@ class RemoteServerArgs:
     @pulumi.getter(name="remoteServerCredentialId")
     def remote_server_credential_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of Remote Server Credential, if applicable.
+        ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         """
         return pulumi.get(self, "remote_server_credential_id")
 
@@ -1655,7 +1655,7 @@ class _RemoteServerState:
         :param pulumi.Input[_builtins.str] private_key_passphrase: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Passphrase for private key if needed.
         :param pulumi.Input[_builtins.str] remote_home_path: Initial home folder on remote server
-        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable.
+        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         :param pulumi.Input[_builtins.bool] reset_authentication: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Reset authenticated account?
         :param pulumi.Input[_builtins.str] s3_assume_role_arn: AWS IAM Role ARN for AssumeRole authentication.
@@ -2743,7 +2743,7 @@ class _RemoteServerState:
     @pulumi.getter(name="remoteServerCredentialId")
     def remote_server_credential_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ID of Remote Server Credential, if applicable.
+        ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         """
         return pulumi.get(self, "remote_server_credential_id")
 
@@ -3479,7 +3479,7 @@ class RemoteServer(pulumi.CustomResource):
                Private key, if needed.
         :param pulumi.Input[_builtins.str] private_key_passphrase: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Passphrase for private key if needed.
-        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable.
+        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         :param pulumi.Input[_builtins.bool] reset_authentication: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Reset authenticated account?
         :param pulumi.Input[_builtins.str] s3_assume_role_arn: AWS IAM Role ARN for AssumeRole authentication.
@@ -4080,7 +4080,7 @@ class RemoteServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_key_passphrase: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Passphrase for private key if needed.
         :param pulumi.Input[_builtins.str] remote_home_path: Initial home folder on remote server
-        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable.
+        :param pulumi.Input[_builtins.int] remote_server_credential_id: ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         :param pulumi.Input[_builtins.bool] reset_authentication: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Reset authenticated account?
         :param pulumi.Input[_builtins.str] s3_assume_role_arn: AWS IAM Role ARN for AssumeRole authentication.
@@ -5011,7 +5011,7 @@ class RemoteServer(pulumi.CustomResource):
     @pulumi.getter(name="remoteServerCredentialId")
     def remote_server_credential_id(self) -> pulumi.Output[_builtins.int]:
         """
-        ID of Remote Server Credential, if applicable.
+        ID of Remote Server Credential, if applicable. Except for Agent Remote Servers, changing where the Remote Server connects clears this unless it is provided with the change.
         """
         return pulumi.get(self, "remote_server_credential_id")
 

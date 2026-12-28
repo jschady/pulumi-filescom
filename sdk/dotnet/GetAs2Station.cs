@@ -394,10 +394,6 @@ namespace Jschady.Filescom
         /// </summary>
         public readonly string PrivateKeyMd5;
         /// <summary>
-        /// MD5 hash of private key password used for message security.
-        /// </summary>
-        public readonly string PrivateKeyPasswordMd5;
-        /// <summary>
         /// Public certificate used for message security.
         /// </summary>
         public readonly string PublicCertificate;
@@ -446,8 +442,6 @@ namespace Jschady.Filescom
 
             string privateKeyMd5,
 
-            string privateKeyPasswordMd5,
-
             string publicCertificate,
 
             string publicCertificateIssuer,
@@ -471,7 +465,6 @@ namespace Jschady.Filescom
             Id = id;
             Name = name;
             PrivateKeyMd5 = privateKeyMd5;
-            PrivateKeyPasswordMd5 = privateKeyPasswordMd5;
             PublicCertificate = publicCertificate;
             PublicCertificateIssuer = publicCertificateIssuer;
             PublicCertificateMd5 = publicCertificateMd5;

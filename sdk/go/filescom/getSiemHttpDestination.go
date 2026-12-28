@@ -92,7 +92,7 @@ type LookupSiemHttpDestinationResult struct {
 	DatadogApiKeyMasked string `pulumi:"datadogApiKeyMasked"`
 	// Destination Type
 	DestinationType string `pulumi:"destinationType"`
-	// Destination Url
+	// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 	DestinationUrl string `pulumi:"destinationUrl"`
 	// Number of log entries sent for the lifetime of this destination.
 	EmailEntriesSent int `pulumi:"emailEntriesSent"`
@@ -282,7 +282,7 @@ func (o LookupSiemHttpDestinationResultOutput) DestinationType() pulumi.StringOu
 	return o.ApplyT(func(v LookupSiemHttpDestinationResult) string { return v.DestinationType }).(pulumi.StringOutput)
 }
 
-// Destination Url
+// Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
 func (o LookupSiemHttpDestinationResultOutput) DestinationUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSiemHttpDestinationResult) string { return v.DestinationUrl }).(pulumi.StringOutput)
 }

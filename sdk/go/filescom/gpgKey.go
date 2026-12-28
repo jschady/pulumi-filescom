@@ -100,8 +100,6 @@ type GpgKey struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The GPG private key password
 	PrivateKeyPassword pulumi.StringPtrOutput `pulumi:"privateKeyPassword"`
-	// GPG private key password. Only required for password protected keys.
-	PrivateKeyPasswordMd5 pulumi.StringOutput `pulumi:"privateKeyPasswordMd5"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The GPG public key
 	PublicKey pulumi.StringPtrOutput `pulumi:"publicKey"`
@@ -218,8 +216,6 @@ type gpgKeyState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The GPG private key password
 	PrivateKeyPassword *string `pulumi:"privateKeyPassword"`
-	// GPG private key password. Only required for password protected keys.
-	PrivateKeyPasswordMd5 *string `pulumi:"privateKeyPasswordMd5"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The GPG public key
 	PublicKey *string `pulumi:"publicKey"`
@@ -271,8 +267,6 @@ type GpgKeyState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The GPG private key password
 	PrivateKeyPassword pulumi.StringPtrInput
-	// GPG private key password. Only required for password protected keys.
-	PrivateKeyPasswordMd5 pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The GPG public key
 	PublicKey pulumi.StringPtrInput
@@ -531,11 +525,6 @@ func (o GpgKeyOutput) PrivateKeyMd5() pulumi.StringOutput {
 // The GPG private key password
 func (o GpgKeyOutput) PrivateKeyPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GpgKey) pulumi.StringPtrOutput { return v.PrivateKeyPassword }).(pulumi.StringPtrOutput)
-}
-
-// GPG private key password. Only required for password protected keys.
-func (o GpgKeyOutput) PrivateKeyPasswordMd5() pulumi.StringOutput {
-	return o.ApplyT(func(v *GpgKey) pulumi.StringOutput { return v.PrivateKeyPasswordMd5 }).(pulumi.StringOutput)
 }
 
 // **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.

@@ -28,6 +28,7 @@ namespace Jschady.Filescom.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAutomationDefinitionNodeMoveFileConfigOnErrorResult> OnErrors;
         public readonly bool OverwriteFiles;
+        public readonly bool RenameOnConflict;
 
         [OutputConstructor]
         private GetAutomationDefinitionNodeMoveFileConfigResult(
@@ -45,7 +46,9 @@ namespace Jschady.Filescom.Outputs
 
             ImmutableArray<Outputs.GetAutomationDefinitionNodeMoveFileConfigOnErrorResult> onErrors,
 
-            bool overwriteFiles)
+            bool overwriteFiles,
+
+            bool renameOnConflict)
         {
             DestinationReplaceFrom = destinationReplaceFrom;
             DestinationReplaceTo = destinationReplaceTo;
@@ -55,6 +58,7 @@ namespace Jschady.Filescom.Outputs
             IgnoreLockedFolders = ignoreLockedFolders;
             OnErrors = onErrors;
             OverwriteFiles = overwriteFiles;
+            RenameOnConflict = renameOnConflict;
         }
     }
 }
