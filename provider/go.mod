@@ -23,8 +23,8 @@ require (
 	cloud.google.com/go/storage v1.69.0 // indirect
 	dario.cat/mergo v1.0.2 // indirect
 	github.com/BurntSushi/toml v1.6.0 // indirect
-	github.com/Files-com/files-sdk-go/v3 v3.3.430 // indirect
-	github.com/Files-com/terraform-provider-files v1.0.28 // indirect
+	github.com/Files-com/files-sdk-go/v3 v3.3.436 // indirect
+	github.com/Files-com/terraform-provider-files v1.0.38 // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.62.0 // indirect
 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.62.0 // indirect
 	github.com/Masterminds/goutils v1.1.1 // indirect
